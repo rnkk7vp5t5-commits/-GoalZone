@@ -429,7 +429,7 @@ async function loadScorers(){
 
 /* -------- ترکیب رسمی و ترکیب احتمالی -------- */
 function findLineups(data){
-  const candidates = [data.lineups, data.rosters, data.boxscore?.players, data.gameInfo?.lineups, data.header?.competitions?.[0]?.lineups];
+  const candidates = [data?.lineups, data?.rosters, data?.boxscore?.players, data?.gameInfo?.lineups, data?.header?.competitions?.[0]?.lineups];
   for(const c of candidates) if(Array.isArray(c) && c.length) return c;
   return [];
 }
@@ -457,26 +457,32 @@ function extractPlayers(node, out = [], seen = new Set(), inheritedPosition = ""
 
   const position = directPosition || inherited || "";
   const athlete = node.athlete || node.player || node;
-  const name = athlete.displayName || athlete.fullName || athlete.name || node.displayName || node.fullName;
+  const rawName =
+    athlete.displayName || athlete.fullName || athlete.shortName || athlete.name ||
+    node.displayName || node.fullName || (typeof node.athlete === "string" ? node.athlete : "");
 
   if(
-    name &&
-    typeof name === "string" &&
-    name.length > 1 &&
-    name !== "undefined" &&
-    !/^(goalkeepers?|defenders?|midfielders?|forwards?|players|roster)$/i.test(name)
+    rawName &&
+    typeof rawName === "string" &&
+    rawName.trim().length > 1 &&
+    !/^(undefined|goalkeepers?|defenders?|midfielders?|forwards?|substitutes?|bench|players|roster|lineups?|starters?|team|formation)$/i.test(rawName.trim())
   ){
-    const isPlayer = !!(
-      athlete.id || node.id || node.jersey || athlete.jersey ||
-      node.statistics || node.stats || node.position || node.athlete || node.player
+    const hasPlayerSignals = !!(
+      node.athlete || node.player || athlete.id || athlete.guid || athlete.jersey !== undefined ||
+      node.jersey !== undefined || node.position || athlete.position || node.statistics || node.stats || node.starter !== undefined
     );
-    if(isPlayer){
-      out.push({name, position, jersey:node.jersey || athlete.jersey || ""});
+    const hasTeamSignals = !!(node.abbreviation && node.logos && !node.athlete && !node.player);
+    if(hasPlayerSignals && !hasTeamSignals){
+      out.push({
+        name: rawName.trim(),
+        position: String(position || "").trim(),
+        jersey: node.jersey || athlete.jersey || ""
+      });
     }
   }
 
   Object.keys(node).forEach(key => {
-    if(["links","logos","statistics","stats","team","coach"].includes(key)) return;
+    if(["links","logos","coach","formation"].includes(key)) return;
     extractPlayers(node[key], out, seen, position || inherited);
   });
 
@@ -491,28 +497,39 @@ function positionGroup(pos){
   if(/forward|strik|attack|مهاجم/.test(p) || /\b(cf|st|fw)\b/.test(p)) return "att";
   return "other";
 }
+
 function probableXI(roster){
   const players = extractPlayers(roster), unique = [], seen = new Set();
-  for(const p of players){ const k = p.name.toLowerCase(); if(!seen.has(k)){ seen.add(k); unique.push(p); } }
+  for(const p of players){
+    const k = p.name.toLowerCase();
+    if(!seen.has(k)){ seen.add(k); unique.push(p); }
+  }
   const groups = {gk:[], def:[], mid:[], att:[], other:[]};
   unique.forEach(p => groups[positionGroup(p.position)].push(p));
   const pick = (group, n) => groups[group].slice(0, n);
   let chosen = [...pick("gk", 1), ...pick("def", 4), ...pick("mid", 3), ...pick("att", 3)];
   if(chosen.length < 11){
     chosen = [...chosen, ...groups.other, ...groups.mid, ...groups.def, ...groups.att]
-      .filter((p, i, a) => a.findIndex(x => x.name === p.name) === i)
+      .filter((p, i, a) => a.findIndex(x => x.name.toLowerCase() === p.name.toLowerCase()) === i)
       .slice(0, 11);
   }
   return chosen.slice(0, 11);
 }
-function playerListHTML(players){
-  if(!Array.isArray(players) || !players.length) return '<div class="message">نام بازیکنان در منبع موجود نیست.</div>';
-  const normalized = players.every(p => p && typeof p.name === "string" && p.position !== undefined && !("athlete" in p) && !("player" in p))
-    ? players
-    : extractPlayers(players);
-  if(!normalized.length) return '<div class="message">نام بازیکنان در منبع موجود نیست.</div>';
-  return normalized.map((p, i) => `<div class="player-row"><span>${i + 1}. ${esc(p.name || "بازیکن")}</span><small>${esc(p.position || "")}</small></div>`).join("");
+
+function playerListHTML(source){
+  const rawList = Array.isArray(source) ? source : (source ? [source] : []);
+  if(!rawList.length) return '<div class="message">نام بازیکن در منبع نیست.</div>';
+  const isAlreadyNormalized = rawList.every(p => p && typeof p.name === "string" && p.position !== undefined && !("athlete" in p) && !("player" in p));
+  const extracted = isAlreadyNormalized ? rawList : extractPlayers(rawList);
+  const unique = [], seen = new Set();
+  for(const p of extracted){
+    const k = String(p.name || "").trim().toLowerCase();
+    if(k && !seen.has(k)){ seen.add(k); unique.push(p); }
+  }
+  if(!unique.length) return '<div class="message">نام بازیکن در منبع نیست.</div>';
+  return unique.map((p, i) => `<div class="player-row"><span>${i + 1}. ${esc(p.name || "بازیکن")}</span><small>${esc(p.position || "")}</small></div>`).join("");
 }
+
 async function getProbableRoster(teamId, leagueId){
   if(!teamId) return null;
   const urls = [
@@ -524,6 +541,7 @@ async function getProbableRoster(teamId, leagueId){
   }
   return null;
 }
+
 async function showMatchDetail(id, leagueId){
   const event = allEvents.find(e => String(e.id) === String(id) && e.leagueId === leagueId);
   const modal = document.getElementById("detail"), box = document.getElementById("detailData");
@@ -544,11 +562,12 @@ async function showMatchDetail(id, leagueId){
       : "رویدادی از منبع دریافت نشد.";
 
     let lineupHtml = "", official = findLineups(data);
-    if(official.length){
+    const officialHasPlayers = official.length && official.some(team => extractPlayers(team.roster || team.entries || team.players || team.athletes || team).length > 0);
+    if(officialHasPlayers){
       lineupHtml = official.map(team => {
-        const roster = team.roster || team.players || team.athletes || team;
+        const roster = team.roster || team.entries || team.players || team.athletes || team;
         const name = team.team?.displayName || team.team?.name || team.displayName || "تیم";
-        return `<div class="detail-panel"><h3>${esc(name)} · ترکیب رسمی</h3>${playerListHTML(roster)}</div>`;
+        return `<div class="detail-panel"><h3>${esc(name)} · فهرست / ترکیب</h3>${playerListHTML(roster)}</div>`;
       }).join("");
     }else{
       const homeId = h?.team?.id || h?.id, awayId = a?.team?.id || a?.id;
