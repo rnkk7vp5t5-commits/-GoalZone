@@ -223,7 +223,7 @@ td:first-child,th:first-child{text-align:right}
 .match-subtab.active,.match-subtab:hover{color:#fff;border-bottom-color:var(--green)}
 .match-subpanel{display:none;margin-top:12px}.match-subpanel.active{display:block}
 
-/* زمین چمن ترکیب شبیه ویدیو (عکس گرد + شماره + مربی + نیمکت) */
+/* زمین چمن ترکیب با عکس گرد و نام واضح */
 .lineup-toolbar{
  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
  margin-bottom:10px
@@ -231,9 +231,9 @@ td:first-child,th:first-child{text-align:right}
 .pitch-box{
  position:relative;
  background:
-  repeating-linear-gradient(180deg,rgba(38,145,68,.95) 0px,rgba(38,145,68,.95) 54px,rgba(31,122,56,.95) 54px,rgba(31,122,56,.95) 108px);
- border:2px solid rgba(255,255,255,.42);
- border-radius:16px;padding:16px 8px 18px;margin:8px 0 12px;overflow:hidden
+  repeating-linear-gradient(180deg,rgba(38,145,68,.95) 0px,rgba(38,145,68,.95) 60px,rgba(31,122,56,.95) 60px,rgba(31,122,56,.95) 120px);
+ border:2px solid rgba(255,255,255,.45);
+ border-radius:16px;padding:16px 8px 20px;margin:8px 0 12px;overflow:hidden
 }
 .pitch-box::before{
  content:"";position:absolute;inset:10px;
@@ -245,32 +245,38 @@ td:first-child,th:first-child{text-align:right}
 }
 .pitch-header{
  position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
- color:#fff;font-size:12px;font-weight:800;margin-bottom:14px;padding:0 6px
+ color:#fff;font-size:12px;font-weight:800;margin-bottom:16px;padding:0 6px
 }
-.pitch-lines{position:relative;z-index:2;display:flex;flex-direction:column;gap:16px}
-.pitch-row{display:flex;justify-content:space-around;align-items:flex-start;gap:4px;flex-wrap:nowrap}
+.pitch-lines{position:relative;z-index:2;display:flex;flex-direction:column;gap:18px}
+.pitch-row{display:flex;justify-content:space-around;align-items:flex-start;gap:6px;flex-wrap:nowrap}
 .pitch-player{
  display:flex;flex-direction:column;align-items:center;text-align:center;
- width:74px;cursor:pointer;color:#fff
+ min-width:0;flex:1 1 0;max-width:92px;cursor:pointer;color:#fff
 }
 .pitch-avatar-wrap{
- position:relative;width:48px;height:48px;border-radius:50%;
- background:#0e2238;border:2px solid #fff;
+ position:relative;width:52px;height:52px;border-radius:50%;
+ background:#0d2137;border:2.5px solid #fff;
  display:flex;align-items:center;justify-content:center;
- overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.45)
+ overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.5);flex-shrink:0
 }
 .pitch-avatar-wrap img{
  width:100%;height:100%;object-fit:cover;object-position:top center;display:block
 }
 .pitch-jersey-fallback{
- font-size:13px;font-weight:800;color:var(--gold)
+ width:100%;height:100%;
+ display:flex;align-items:center;justify-content:center;
+ font-size:13px;font-weight:800;color:var(--gold);
+ background:linear-gradient(145deg,#10263f,#081424)
 }
-.pitch-label{
- margin-top:5px;font-size:10.5px;font-weight:700;line-height:1.3;
- text-shadow:0 1px 4px rgba(0,0,0,.95);
- max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+.pitch-name{
+ margin-top:5px;font-size:11px;font-weight:700;line-height:1.25;
+ text-shadow:0 1px 5px rgba(0,0,0,.95);
+ width:100%;word-break:break-word
 }
-.pitch-label b{color:var(--gold);margin-left:3px}
+.pitch-num{
+ margin-top:2px;font-size:10px;font-weight:800;color:var(--gold);
+ background:rgba(5,12,22,.78);padding:1px 6px;border-radius:999px
+}
 .coach-box{
  display:flex;align-items:center;gap:10px;
  background:rgba(9,18,32,.75);border:1px solid var(--line);
@@ -281,6 +287,17 @@ td:first-child,th:first-child{text-align:right}
  background:rgba(46,230,197,.14);border:1.5px solid rgba(46,230,197,.45);
  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0
 }
+
+/* فرم ۵ بازی اخیر تیم */
+.form-strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.form-badge{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:30px;height:30px;padding:0 8px;border-radius:9px;
+ font-size:12px;font-weight:800
+}
+.form-w{background:rgba(16,185,129,.22);color:#34d399;border:1px solid rgba(52,211,153,.45)}
+.form-d{background:rgba(245,194,107,.2);color:var(--gold);border:1px solid rgba(245,194,107,.45)}
+.form-l{background:rgba(255,77,109,.2);color:#ff8f9f;border:1px solid rgba(255,77,109,.45)}
 
 /* مقایسه دو تیم و آمار */
 .compare-picker{
@@ -329,7 +346,7 @@ td:first-child,th:first-child{text-align:right}
 .detail-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .profile-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(145deg,rgba(9,21,36,.95),rgba(17,36,58,.95));border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:14px}
 .profile-identity{display:flex;align-items:center;gap:13px}
-.profile-identity img{width:60px;height:60px;object-fit:contain;background:#07101c;padding:6px;border-radius:12px;border:1px solid var(--line)}
+.profile-identity img{width:64px;height:64px;object-fit:cover;object-position:top center;background:#07101c;border-radius:50%;border:2px solid var(--green)}
 .tv-screen{background:linear-gradient(145deg,rgba(9,21,36,.95),rgba(17,36,58,.95));border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:14px}
 .tv-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px}
 .tv-badge{background:rgba(255,77,109,.16);color:#ff8f9f;border:1px solid rgba(255,77,109,.4);padding:3px 10px;border-radius:999px;font-weight:700}
@@ -366,9 +383,8 @@ footer .logo{justify-content:center;font-size:19px}
  main{width:94%}.section{padding:13px}
  .detail-columns,.compare-picker,.compare-head{grid-template-columns:1fr}
  .detail-box{padding:12px;margin:4px auto}
- .pitch-player{width:60px}
  .pitch-avatar-wrap{width:40px;height:40px}
- .pitch-label{font-size:10px;max-width:60px}
+ .pitch-name{font-size:9.8px}
 }
 </style>
 </head>
@@ -1082,20 +1098,19 @@ function collectGoalLeaders(node, inGoal = false, out = [], seen = new Set()){
 function playerFromLeader(item){
   const athlete = item.athlete || item.player || item, team = item.team || athlete.team || {};
   return {
-    id:athlete.id || "",
+    id:String(athlete.id || ""),
     name:athlete.displayName || athlete.fullName || athlete.name || item.name || "",
     team:team.displayName || team.name || "",
-    teamId:team.id || "",
+    teamId:String(team.id || ""),
     position:athlete.position?.displayName || athlete.position?.name || "",
     goals:item.displayValue ?? item.value ?? item.statistics?.displayValue ?? "-",
     rank:item.rank
   };
 }
-async function loadScorersInto(targetId, league){
-  const box = document.getElementById(targetId);
+async function fetchLeagueScorers(leagueId){
   const urls = [
-    `${API}/${encodeURIComponent(league.id)}/statistics`,
-    `${API}/${encodeURIComponent(league.id)}/leaders`
+    `${API}/${encodeURIComponent(leagueId)}/statistics`,
+    `${API}/${encodeURIComponent(leagueId)}/leaders`
   ];
   let players = [];
   for(const url of urls){
@@ -1106,8 +1121,13 @@ async function loadScorersInto(targetId, league){
   }
   const unique = [], seen = new Set();
   players.forEach(p => { const k = p.name.toLowerCase(); if(!seen.has(k)){ seen.add(k); unique.push(p); } });
-  if(!unique.length){ box.innerHTML = '<div class="message">آماری ثبت نشده است.</div>'; return; }
   unique.sort((a, b) => (parseFloat(String(b.goals).replace(/[^\d.]/g, "")) || 0) - (parseFloat(String(a.goals).replace(/[^\d.]/g, "")) || 0));
+  return unique;
+}
+async function loadScorersInto(targetId, league){
+  const box = document.getElementById(targetId);
+  const unique = await fetchLeagueScorers(league.id);
+  if(!unique.length){ box.innerHTML = '<div class="message">آماری ثبت نشده است.</div>'; return; }
   box.innerHTML = `<h3>🥇 گل‌زنان ${esc(league.name)}</h3><div class="table-wrap"><table><thead><tr><th>رتبه</th><th>بازیکن</th><th>تیم</th><th>گل</th></tr></thead><tbody>${unique.slice(0, 30).map((p, i) => `<tr><td>${esc(p.rank ?? i + 1)}</td><td><span class="clickable-link" data-open-player="${esc(p.name)}" data-player-id="${esc(p.id)}" data-player-team="${esc(p.team)}" data-player-pos="${esc(p.position)}" data-player-goals="${esc(p.goals)}">${esc(p.name)}</span></td><td>${esc(p.team || "-")}</td><td><b>⚽ ${esc(p.goals)}</b></td></tr>`).join("")}</tbody></table></div>`;
 }
 async function loadScorers(){
@@ -1303,14 +1323,16 @@ function pitchCardHTML(players, teamName, formationText, coachName, benchList){
 
   const renderRow = row => `<div class="pitch-row">${row.map(p => {
     const jerseyNum = p.jersey || "";
+    const fallbackLabel = jerseyNum || p.name.slice(0, 2);
     return `<div class="pitch-player" data-open-player="${esc(p.name)}" data-player-id="${esc(p.id)}" data-player-team="${esc(teamName)}" data-player-pos="${esc(p.position)}" data-player-jersey="${esc(jerseyNum)}">
       <div class="pitch-avatar-wrap">
         ${p.photo
-          ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="pitch-jersey-fallback" style="display:none">${esc(jerseyNum || p.name.slice(0, 2))}</span>`
-          : `<span class="pitch-jersey-fallback">${esc(jerseyNum || p.name.slice(0, 2))}</span>`
+          ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="pitch-jersey-fallback" style="display:none">${esc(fallbackLabel)}</span>`
+          : `<span class="pitch-jersey-fallback">${esc(fallbackLabel)}</span>`
         }
       </div>
-      <div class="pitch-label">${jerseyNum ? `<b>${esc(jerseyNum)}</b>` : ""}${esc(p.name)}</div>
+      <div class="pitch-name">${esc(p.name)}</div>
+      ${jerseyNum ? `<div class="pitch-num">#${esc(jerseyNum)}</div>` : ""}
     </div>`;
   }).join("")}</div>`;
 
@@ -1397,6 +1419,49 @@ async function getProbableRoster(teamId, leagueId){
     try{ const data = await api(url, 180000); if(extractPlayers(data).length) return data; }catch(e){}
   }
   return null;
+}
+
+/* فرم ۵ بازی اخیر تیم */
+async function getTeamRecentForm(teamId, leagueId = "eng.1", count = 5){
+  if(!teamId) return [];
+  try{
+    const data = await api(`${API}/${encodeURIComponent(leagueId)}/teams/${encodeURIComponent(teamId)}/schedule`, 180000);
+    const events = Array.isArray(data?.events) ? data.events : [];
+    const completed = [];
+    for(const ev of events){
+      const comp = ev?.competitions?.[0];
+      const state = comp?.status?.type?.state || ev?.status?.type?.state || "";
+      if(state !== "post") continue;
+      const sides = comp?.competitors || [];
+      const mine = sides.find(c => String(c.team?.id || c.id || "") === String(teamId));
+      const opp = sides.find(c => String(c.team?.id || c.id || "") !== String(teamId));
+      if(!mine || !opp) continue;
+      const myScore = numericStatValue(mine.score?.displayValue ?? mine.score?.value ?? mine.score);
+      const oppScore = numericStatValue(opp.score?.displayValue ?? opp.score?.value ?? opp.score);
+      let result = "D";
+      if(myScore > oppScore) result = "W";
+      else if(myScore < oppScore) result = "L";
+      completed.push({
+        result,
+        scoreText: `${myScore}-${oppScore}`,
+        oppName: opp.team?.displayName || opp.team?.name || "حریف",
+        date: ev.date || ""
+      });
+    }
+    completed.sort((a, b) => new Date(b.date) - new Date(a.date));
+    return completed.slice(0, count);
+  }catch(e){
+    return [];
+  }
+}
+
+function renderFormBadges(formList){
+  if(!formList || !formList.length) return '<div class="muted">نتایج ۵ بازی اخیر در فید ثبت نشده است.</div>';
+  return `<div class="form-strip">${formList.map(item => {
+    const cls = item.result === "W" ? "form-w" : item.result === "L" ? "form-l" : "form-d";
+    const label = item.result === "W" ? "برد" : item.result === "L" ? "باخت" : "مساوی";
+    return `<span class="form-badge ${cls}" title="${esc(`${label} (${item.scoreText}) مقابل ${item.oppName}`)}">${esc(item.result)} · ${esc(item.scoreText)}</span>`;
+  }).join("")}</div>`;
 }
 
 function renderFavoriteTeamsBar(){
@@ -1517,8 +1582,10 @@ async function renderTeamComparison(){
   const teamB = compareTeamsCache.find(t => String(t.id) === String(idB)) || {id:idB, name:"تیم دوم", logo:""};
 
   try{
-    const [standMap, dayToday, dayPrev, dayNext] = await Promise.all([
+    const [standMap, formA, formB, dayToday, dayPrev, dayNext] = await Promise.all([
       fetchStandingsMap(leagueId),
+      getTeamRecentForm(idA, leagueId, 5),
+      getTeamRecentForm(idB, leagueId, 5),
       fetchByYyyymmdd(localDate(0)).catch(() => []),
       fetchByYyyymmdd(localDate(-1)).catch(() => []),
       fetchByYyyymmdd(localDate(1)).catch(() => [])
@@ -1587,9 +1654,9 @@ async function renderTeamComparison(){
 
     resBox.innerHTML = `
       <div class="compare-head">
-        <div>${teamA.logo ? `<img src="${esc(teamA.logo)}" alt="">` : ""}<b class="clickable-link" data-open-team="${esc(teamA.id)}" data-team-league="${esc(leagueId)}">${esc(teamA.name)}</b></div>
+        <div>${teamA.logo ? `<img src="${esc(teamA.logo)}" alt="">` : ""}<b class="clickable-link" data-open-team="${esc(teamA.id)}" data-team-league="${esc(leagueId)}">${esc(teamA.name)}</b>${renderFormBadges(formA)}</div>
         <span class="compare-vs">مقایسه مستقیم</span>
-        <div>${teamB.logo ? `<img src="${esc(teamB.logo)}" alt="">` : ""}<b class="clickable-link" data-open-team="${esc(teamB.id)}" data-team-league="${esc(leagueId)}">${esc(teamB.name)}</b></div>
+        <div>${teamB.logo ? `<img src="${esc(teamB.logo)}" alt="">` : ""}<b class="clickable-link" data-open-team="${esc(teamB.id)}" data-team-league="${esc(leagueId)}">${esc(teamB.name)}</b>${renderFormBadges(formB)}</div>
       </div>
       <div class="stats-card">${barsHtml}</div>
       <h3>📜 سابقه بازی‌های بین دو تیم</h3>
@@ -1612,10 +1679,11 @@ async function openTeamProfile(teamId, leagueId = "eng.1"){
   modal.style.display = "block";
 
   try{
-    const [teamData, rosterData, dayEvents] = await Promise.all([
+    const [teamData, rosterData, dayEvents, recentForm] = await Promise.all([
       api(`${API}/${encodeURIComponent(leagueId)}/teams/${encodeURIComponent(teamId)}`, 180000).catch(() => null),
       getProbableRoster(teamId, leagueId),
-      fetchByYyyymmdd(localDate(0)).catch(() => [])
+      fetchByYyyymmdd(localDate(0)).catch(() => []),
+      getTeamRecentForm(teamId, leagueId, 5)
     ]);
 
     const tObj = teamData?.team || teamData || {};
@@ -1624,6 +1692,14 @@ async function openTeamProfile(teamId, leagueId = "eng.1"){
     const leagueName = leagues.find(l => l.id === leagueId)?.name || "فوتبال";
     const record = tObj.record?.items?.[0]?.summary || "";
     const fav = isFavTeam(teamId, leagueId);
+
+    const recentDetailsHtml = recentForm.length
+      ? recentForm.map(f => {
+          const badgeCls = f.result === "W" ? "form-w" : f.result === "L" ? "form-l" : "form-d";
+          const txt = f.result === "W" ? "برد" : f.result === "L" ? "باخت" : "مساوی";
+          return `<div class="player-row"><span>مقابل <b>${esc(f.oppName)}</b> · نتیجه: <b>${esc(f.scoreText)}</b></span><span class="form-badge ${badgeCls}">${esc(txt)}</span></div>`;
+        }).join("")
+      : '<div class="muted">نتایج ۵ بازی اخیر در فید ثبت نشده است.</div>';
 
     const relatedMatches = (dayEvents || []).filter(e =>
       competitors(e).some(c => String(c.team?.id || c.id || "") === String(teamId))
@@ -1649,7 +1725,7 @@ async function openTeamProfile(teamId, leagueId = "eng.1"){
     box.innerHTML = `
       <div class="profile-head">
         <div class="profile-identity">
-          ${teamLogo ? `<img src="${esc(teamLogo)}" alt="${esc(teamName)}">` : ""}
+          ${teamLogo ? `<img src="${esc(teamLogo)}" alt="${esc(teamName)}" style="border-radius:12px;object-fit:contain;padding:6px">` : ""}
           <div>
             <h3 style="margin:0 0 4px">${esc(teamName)}</h3>
             <div class="muted">🏆 ${esc(leagueName)}${record ? ` · ${esc(record)}` : ""}</div>
@@ -1657,6 +1733,8 @@ async function openTeamProfile(teamId, leagueId = "eng.1"){
         </div>
         <button class="btn ${fav ? "fav" : "primary"}" id="toggleFavTeamBtn" data-fav-id="${esc(teamId)}" data-fav-league="${esc(leagueId)}" data-fav-name="${esc(teamName)}" data-fav-logo="${esc(teamLogo)}">${fav ? "⭐ محبوب" : "☆ محبوب"}</button>
       </div>
+      <h3>📊 آمار ۵ بازی اخیر</h3>
+      <div class="detail-panel">${renderFormBadges(recentForm)}${recentDetailsHtml}</div>
       <h3>📅 بازی‌های امروز</h3>
       <div class="detail-panel">${matchesHtml}</div>
       <h3>🏃 بازیکنان (${uniquePlayers.length})</h3>
@@ -1667,33 +1745,142 @@ async function openTeamProfile(teamId, leagueId = "eng.1"){
   }
 }
 
+/* آمار گل‌ها و مسابقات وقتی روی بازیکن می‌زنیم */
+function extractPlayerMatchAndGoalStats(summaryData, playerName, playerId){
+  const stats = { appearances: "", goals: "", assists: "", minutes: "", yellowCards: "", redCards: "", matchEvents: [] };
+  const targetName = String(playerName || "").trim().toLowerCase();
+  const targetId = String(playerId || "").trim();
+
+  const matchesPlayer = pObj => {
+    const ath = pObj?.athlete || pObj?.player || pObj || {};
+    const pid = String(ath.id || pObj?.id || "").trim();
+    const pname = String(ath.displayName || ath.fullName || ath.name || pObj?.name || "").trim().toLowerCase();
+    if(targetId && pid && targetId === pid) return true;
+    return !!(targetName && pname && pname === targetName);
+  };
+
+  const scanForPlayerStats = node => {
+    if(!node || typeof node !== "object") return;
+    if(Array.isArray(node)){ node.forEach(scanForPlayerStats); return; }
+    if(matchesPlayer(node)){
+      const labels = node.labels || node.names || node.keys || [];
+      const vals = node.statistics || node.stats || [];
+      if(Array.isArray(vals)){
+        vals.forEach((v, idx) => {
+          if(typeof v === "object" && v !== null){
+            const k = String(v.name || v.label || v.abbreviation || labels[idx] || "").toLowerCase();
+            const d = String(v.displayValue ?? v.value ?? "");
+            if(/goal/.test(k) && !stats.goals) stats.goals = d;
+            else if(/assist/.test(k) && !stats.assists) stats.assists = d;
+            else if(/min/.test(k) && !stats.minutes) stats.minutes = d;
+            else if(/appear|game|match/.test(k) && !stats.appearances) stats.appearances = d;
+            else if(/yellow/.test(k) && !stats.yellowCards) stats.yellowCards = d;
+            else if(/red/.test(k) && !stats.redCards) stats.redCards = d;
+          }else if(Array.isArray(labels) && labels[idx]){
+            const k = String(labels[idx]).toLowerCase();
+            const d = String(v ?? "");
+            if(/goal/.test(k) && !stats.goals) stats.goals = d;
+            else if(/assist/.test(k) && !stats.assists) stats.assists = d;
+            else if(/min/.test(k) && !stats.minutes) stats.minutes = d;
+            else if(/yellow/.test(k) && !stats.yellowCards) stats.yellowCards = d;
+            else if(/red/.test(k) && !stats.redCards) stats.redCards = d;
+          }
+        });
+      }
+    }
+    Object.values(node).forEach(scanForPlayerStats);
+  };
+
+  scanForPlayerStats(summaryData?.boxscore);
+  scanForPlayerStats(summaryData?.rosters);
+  scanForPlayerStats(summaryData?.lineups);
+
+  const keyEvs = summaryData?.keyEvents || summaryData?.key_events || [];
+  if(Array.isArray(keyEvs)){
+    for(const ev of keyEvs){
+      const txt = String(ev?.text || ev?.type?.text || "");
+      const low = txt.toLowerCase();
+      const mentioned = (targetName && low.includes(targetName)) ||
+        (Array.isArray(ev?.participants) && ev.participants.some(pt => matchesPlayer(pt)));
+      if(mentioned){
+        stats.matchEvents.push({
+          clock: ev?.clock?.displayValue || ev?.time || "",
+          text: txt
+        });
+      }
+    }
+  }
+  return stats;
+}
+
 async function openPlayerProfile(meta){
   const modal = document.getElementById("profileModal");
   const titleEl = document.getElementById("profileModalTitle");
   const box = document.getElementById("profileData");
   const name = meta.name || "بازیکن";
   titleEl.textContent = `🏃 ${name}`;
-  box.innerHTML = '<div class="message">⏳ در حال دریافت...</div>';
+  box.innerHTML = '<div class="message">⏳ در حال دریافت آمار بازیکن...</div>';
   modal.style.display = "block";
 
   let extraBio = "", extraPos = meta.position || "", extraTeam = meta.team || "", extraJersey = meta.jersey || "";
+  let goalsVal = meta.goals && meta.goals !== "-" ? String(meta.goals) : "";
+  let matchesVal = "";
+  let matchDetails = { appearances:"", goals:"", assists:"", minutes:"", yellowCards:"", redCards:"", matchEvents:[] };
+
   if(meta.id){
     try{
       const athData = await api(`https://sports.core.api.espn.com/v2/sports/soccer/athletes/${encodeURIComponent(meta.id)}`, 300000);
       const ath = athData?.athlete || athData || {};
       if(!extraPos) extraPos = ath.position?.displayName || ath.position?.name || "";
       if(!extraJersey) extraJersey = ath.jersey || "";
+      if(!extraTeam && ath.team?.displayName) extraTeam = ath.team.displayName;
       if(ath.age) extraBio += `🎂 ${esc(ath.age)} سال · `;
       if(ath.height) extraBio += `📏 ${esc(ath.height)} · `;
       if(ath.citizenship) extraBio += `🌍 ${esc(ath.citizenship)}`;
     }catch(e){}
   }
 
+  if(currentDetailContext?.id && currentDetailContext?.leagueId){
+    try{
+      const sumData = await api(`${API}/${encodeURIComponent(currentDetailContext.leagueId)}/summary?event=${encodeURIComponent(currentDetailContext.id)}`, 30000);
+      matchDetails = extractPlayerMatchAndGoalStats(sumData, name, meta.id);
+      if(!goalsVal && matchDetails.goals) goalsVal = matchDetails.goals;
+      if(!matchesVal && matchDetails.appearances) matchesVal = matchDetails.appearances;
+    }catch(e){}
+  }
+
+  if(!goalsVal || !matchesVal){
+    for(const lg of leagues.slice(0, 8)){
+      try{
+        const scorers = await fetchLeagueScorers(lg.id);
+        const found = scorers.find(p =>
+          (meta.id && p.id && String(p.id) === String(meta.id)) ||
+          p.name.toLowerCase() === name.toLowerCase()
+        );
+        if(found){
+          if(!goalsVal && found.goals && found.goals !== "-") goalsVal = `${found.goals} (${lg.name})`;
+          if(!extraTeam && found.team) extraTeam = found.team;
+          if(!extraPos && found.position) extraPos = found.position;
+          break;
+        }
+      }catch(e){}
+    }
+  }
+
   const statRows = [];
   if(extraTeam) statRows.push(`<div class="player-row"><span>🛡️ تیم</span><b>${esc(extraTeam)}</b></div>`);
   if(extraPos) statRows.push(`<div class="player-row"><span>🎯 پُست</span><b>${esc(extraPos)}</b></div>`);
   if(extraJersey) statRows.push(`<div class="player-row"><span>👕 شماره</span><b>#${esc(extraJersey)}</b></div>`);
-  if(meta.goals && meta.goals !== "-") statRows.push(`<div class="player-row"><span>⚽ گل</span><b>${esc(meta.goals)}</b></div>`);
+  statRows.push(`<div class="player-row"><span>⚽ آمار گل‌ها</span><b>${esc(goalsVal || "ثبت نشده در فید")}</b></div>`);
+  statRows.push(`<div class="player-row"><span>🏟️ آمار مسابقات / بازی</span><b>${esc(matchesVal || matchDetails.minutes || (currentDetailContext ? "حاضر در این مسابقه" : "ثبت نشده در فید"))}</b></div>`);
+  if(matchDetails.assists) statRows.push(`<div class="player-row"><span>🎯 پاس گل در بازی</span><b>${esc(matchDetails.assists)}</b></div>`);
+  if(matchDetails.minutes) statRows.push(`<div class="player-row"><span>⏱️ دقایق بازی</span><b>${esc(matchDetails.minutes)}'</b></div>`);
+  if(matchDetails.yellowCards) statRows.push(`<div class="player-row"><span>🟨 کارت زرد</span><b>${esc(matchDetails.yellowCards)}</b></div>`);
+  if(matchDetails.redCards) statRows.push(`<div class="player-row"><span>🟥 کارت قرمز</span><b>${esc(matchDetails.redCards)}</b></div>`);
+
+  const eventsHtml = matchDetails.matchEvents.length
+    ? `<h3>📌 رویدادهای بازیکن در این مسابقه</h3><div class="detail-panel">${matchDetails.matchEvents.map(ev => `<div class="player-row"><span>${esc(ev.text)}</span><small><b>${esc(ev.clock)}</b></small></div>`).join("")}</div>`
+    : "";
 
   const photoUrl = playerHeadshot(meta.id);
   box.innerHTML = `
@@ -1708,8 +1895,9 @@ async function openPlayerProfile(meta){
       </div>
       <span class="pill">⭐ بازیکن</span>
     </div>
-    <h3>📊 اطلاعات</h3>
-    <div class="detail-panel">${statRows.length ? statRows.join("") : '<div class="message">ثبت نشده.</div>'}</div>
+    <h3>📊 آمار گل‌ها و مسابقه</h3>
+    <div class="detail-panel">${statRows.join("")}</div>
+    ${eventsHtml}
   `;
 }
 
