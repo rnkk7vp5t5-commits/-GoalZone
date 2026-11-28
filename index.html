@@ -113,7 +113,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
  <div class="logo">GOAL<span>ZONE</span> ⚽</div>
  <nav>
   <button class="active" data-page="home">خانه</button>
-  <button data-page="live">زنده</button>
+  <button data-page="live">گزارش زنده</button>
   <button data-page="fixtures">بازی‌ها</button>
   <button data-page="leagues">لیگ‌ها و جدول</button>
   <button data-page="scorers">گل‌زنان</button>
@@ -128,7 +128,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   <div class="hero-person"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kylian%20Mbapp%C3%A9.jpg?width=480" alt="Mbappe" width="400" height="500" loading="eager" fetchpriority="high" decoding="async"><b>KYLIAN MBAPPÉ</b></div>
   <div class="hero-person"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lamine%20Yamal%20in%202025%20(cropped).jpg?width=480" alt="Yamal" width="400" height="500" loading="eager" fetchpriority="high" decoding="async"><b>LAMINE YAMAL</b></div>
  </div>
- <div class="hero-copy"><h1>دنیای فوتبال در یک‌جا</h1><p>پخش زنده لحظه‌ای، مسابقات مهم، جدول‌ها و خبرهای فوتبال با <strong>GoalZone</strong></p></div>
+ <div class="hero-copy"><h1>دنیای فوتبال در یک‌جا</h1><p>گزارش زنده لحظه‌ای، مسابقات مهم، جدول‌ها و خبرهای فوتبال با <strong>GoalZone</strong></p></div>
 </section>
 
 <main>
@@ -136,7 +136,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
  <div class="section">
   <div class="section-head"><h2>به GoalZone خوش آمدی ⚽</h2><span class="muted">مرکز دنبال‌کردن فوتبال جهان</span></div>
   <div class="grid">
-   <div class="detail-panel"><h3>📺 پخش زنده و بازی‌های مهم</h3><p>تماشای لحظه‌ای رویدادها، دقیقه و ترکیب</p><button class="btn primary" onclick="goPage('live')">ورود به بخش زنده</button></div>
+   <div class="detail-panel"><h3>📺 گزارش زنده و بازی‌های مهم</h3><p>تماشای لحظه‌ای رویدادها، دقیقه، آمار و ترکیب</p><button class="btn primary" onclick="goPage('live')">ورود به گزارش زنده</button></div>
    <div class="detail-panel"><h3>🏆 لیگ‌ها و جدول‌ها</h3><p>وضعیت تیم‌ها در لیگ‌ها</p><button class="btn primary" onclick="goPage('leagues')">دیدن جدول‌ها</button></div>
    <div class="detail-panel"><h3>🥇 گل‌زنان</h3><p>برترین گل‌زنان لیگ‌ها</p><button class="btn primary" onclick="goPage('scorers')">دیدن گل‌زنان</button></div>
   </div>
@@ -147,7 +147,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <section class="page" id="page-live">
  <div class="section">
   <div class="section-head">
-   <h2>📺 پخش زنده و بازی‌های مهم</h2>
+   <h2>📺 گزارش زنده و بازی‌های مهم</h2>
    <div class="actions">
     <select id="liveFilter">
      <option value="all">همه بازی‌های زنده</option>
@@ -190,9 +190,9 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </section>
 </main>
 
-<div id="detail"><div class="detail-box"><div class="detail-top"><strong style="color:var(--green)">📺 استودیو و جزئیات زنده مسابقه</strong><button class="close" id="closeDetail">بستن ✕</button></div><div id="detailData" class="message" style="margin-top:15px">در حال دریافت جزئیات...</div></div></div>
+<div id="detail"><div class="detail-box"><div class="detail-top"><strong style="color:var(--green)">📺 استودیو و گزارش زنده مسابقه</strong><button class="close" id="closeDetail">بستن ✕</button></div><div id="detailData" class="message" style="margin-top:15px">در حال دریافت جزئیات...</div></div></div>
 
-<footer><div class="logo">GOALZONE ⚽</div><p>اطلاعات مسابقات و رویدادها از سرویس عمومی ESPN دریافت می‌شود.</p><p>© 2026 GoalZone</p></footer>
+<footer><div class="logo">GOALZONE ⚽</div><p>گزارش زنده متنی، آمار و اطلاعات مسابقات از سرویس عمومی ESPN دریافت می‌شود؛ پخش تصویر مستقیم مسابقات بدون مجوز حق پخش انجام نمی‌شود.</p><p>© 2026 GoalZone</p></footer>
 
 <script>
 "use strict";
@@ -325,7 +325,7 @@ function matchCard(e){
   const an = a?.team?.displayName || a?.team?.name || "مهمان";
   const league = leagues.find(l => l.id === e.leagueId)?.name || e.leagueName || "فوتبال";
   const important = importanceScore(e) >= 88;
-  return `<article class="match ${important ? "important" : ""} ${live ? "is-live" : ""}" data-event="${esc(e.id)}" data-league="${esc(e.leagueId)}"><div class="match-top"><span class="${important ? "important-label" : ""}">${important ? "⭐ بازی مهم · " : ""}${esc(league)}</span><span class="${live ? "live-dot" : ""}">${esc(statusText(e))}</span></div><div class="teams"><div class="team">${logoOf(h) ? `<img src="${esc(logoOf(h))}" alt="">` : ""}${esc(hn)}</div><div class="score">${done || live ? `${esc(h.score ?? "-")} - ${esc(a.score ?? "-")}` : "VS"}</div><div class="team">${logoOf(a) ? `<img src="${esc(logoOf(a))}" alt="">` : ""}${esc(an)}</div></div><div class="status">${esc(timeText(e.date))} · استودیو و جزئیات</div>${live ? '<div class="tv-cta">📺 تماشای لحظه‌ای و رویدادهای زنده</div>' : ""}</article>`;
+  return `<article class="match ${important ? "important" : ""} ${live ? "is-live" : ""}" data-event="${esc(e.id)}" data-league="${esc(e.leagueId)}"><div class="match-top"><span class="${important ? "important-label" : ""}">${important ? "⭐ بازی مهم · " : ""}${esc(league)}</span><span class="${live ? "live-dot" : ""}">${esc(statusText(e))}</span></div><div class="teams"><div class="team">${logoOf(h) ? `<img src="${esc(logoOf(h))}" alt="">` : ""}${esc(hn)}</div><div class="score">${done || live ? `${esc(h.score ?? "-")} - ${esc(a.score ?? "-")}` : "VS"}</div><div class="team">${logoOf(a) ? `<img src="${esc(logoOf(a))}" alt="">` : ""}${esc(an)}</div></div><div class="status">${esc(timeText(e.date))} · استودیو و گزارش زنده</div>${live ? '<div class="tv-cta">📺 گزارش زنده لحظه‌ای و رویدادها</div>' : ""}</article>`;
 }
 async function mapLimit(items, limit, worker){
   const result = [];
@@ -397,7 +397,7 @@ async function loadFixtures(){
 async function loadLive(forceFresh = false){
   const box = document.getElementById("liveData");
   const filterVal = document.getElementById("liveFilter")?.value || "all";
-  if(!box.querySelector(".grid")) box.innerHTML = '<div class="message">در حال بررسی پخش زنده و بازی‌های مهم...</div>';
+  if(!box.querySelector(".grid")) box.innerHTML = '<div class="message">در حال بررسی گزارش زنده و بازی‌های مهم...</div>';
   try{
     const events = sortEvents(await fetchAllDay(0, forceFresh));
     allEvents = events;
@@ -430,12 +430,12 @@ async function loadLive(forceFresh = false){
 
     const todayHighlights = events.filter(isImportantMatch).slice(0, 8);
     if(todayHighlights.length){
-      box.innerHTML = `<div class="message" style="margin-bottom:14px">در این لحظه بازی زنده‌ای در حال پخش نیست؛ در ادامه <b>بازی‌های مهم امروز</b> نمایش داده شده‌اند:</div><div class="grid">${todayHighlights.map(matchCard).join("")}</div>`;
+      box.innerHTML = `<div class="message" style="margin-bottom:14px">در این لحظه بازی زنده‌ای در حال برگزاری نیست؛ در ادامه <b>بازی‌های مهم امروز</b> نمایش داده شده‌اند:</div><div class="grid">${todayHighlights.map(matchCard).join("")}</div>`;
     }else{
       message("liveData", "در حال حاضر مسابقه زنده‌ای در لیگ‌های بررسی‌شده در حال برگزاری نیست.");
     }
   }catch(e){
-    message("liveData", "اتصال به منبع نتایج زنده موفق نشد.", true);
+    message("liveData", "اتصال به منبع گزارش زنده موفق نشد.", true);
   }
 }
 function fillLeagues(){
@@ -726,19 +726,22 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false){
     const isLive = state === "in";
     const isDone = state === "post";
     const clock = comp?.status?.displayClock || event?.status?.displayClock || "";
-    const detailLabel = localizeStatus(comp?.status?.type?.shortDetail || event?.status?.type?.shortDetail) || (isLive ? "در حال پخش زنده" : isDone ? "پایان‌یافته" : "در انتظار شروع");
+    const detailLabel = localizeStatus(comp?.status?.type?.shortDetail || event?.status?.type?.shortDetail) || (isLive ? "در حال پخش گزارش زنده" : isDone ? "پایان‌یافته" : "در انتظار شروع");
     const venue = data.gameInfo?.venue?.fullName || event?.competitions?.[0]?.venue?.fullName || "";
     const coverageUrl = getOfficialCoverageUrl(data, event);
 
     const events = data.keyEvents || data.key_events || [];
     const latestEvent = events.length ? events[events.length - 1] : null;
     const tickerText = latestEvent
-      ? `آخرین اتفاق بازی (${latestEvent.clock?.displayValue || latestEvent.time || ""}): ${latestEvent.text || latestEvent.type?.text || ""}`
-      : (isLive ? "مسابقه در جریان است؛ منتظر ثبت رویدادهای لحظه‌ای باشید." : "گزارش لحظه‌ای جدیدی ثبت نشده است.");
+      ? `آخرین رویداد ثبت‌شده (${latestEvent.clock?.displayValue || latestEvent.time || ""}): ${latestEvent.text || latestEvent.type?.text || ""}`
+      : (isLive ? "مسابقه در جریان است؛ رویدادهای لحظه‌ای در حال ثبت شدن هستند." : "رویداد متنی جدیدی برای این بازی ثبت نشده است.");
 
-    const eventHtml = events.length
+    const commentaryList = Array.isArray(data.commentary) ? data.commentary : [];
+    const feedItems = events.length
       ? [...events].reverse().map(x => `<div class="player-row"><span>${esc(x.text || x.type?.text || "رویداد")}</span><small>${esc(x.clock?.displayValue || x.time || "")}</small></div>`).join("")
-      : "رویدادی از منبع دریافت نشد.";
+      : (commentaryList.length
+          ? commentaryList.slice(0, 25).map(c => `<div class="player-row"><span>${esc(c.text || c.description || "")}</span><small>${esc(c.time?.displayValue || "")}</small></div>`).join("")
+          : "رویداد متنی از منبع دریافت نشد.");
 
     let lineupHtml = "", official = findLineups(data);
     const officialHasPlayers = official.length && official.some(team => extractPlayers(team.roster || team.entries || team.players || team.athletes || team).length > 0);
@@ -762,7 +765,7 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false){
     }
 
     const badgeHtml = isLive
-      ? `<span class="tv-badge">🔴 پخش زنده ${clock ? `· ${esc(clock)}'` : ""}</span>`
+      ? `<span class="tv-badge">🔴 گزارش زنده ${clock ? `· ${esc(clock)}'` : ""}</span>`
       : `<span class="tv-badge ft">${esc(detailLabel)}</span>`;
 
     const statsHtml = matchStatsHTML(data);
@@ -783,11 +786,11 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false){
         ${isLive ? "<span>🔄 بروزرسانی خودکار هر ۲۰ ثانیه</span>" : ""}
       </div>
       <div class="tv-ticker">${esc(tickerText)}</div>
-      ${coverageUrl ? `<a class="tv-link" href="${esc(coverageUrl)}" target="_blank" rel="noopener noreferrer">مشاهده پوشش رسمی مسابقه ↗</a>` : ""}
+      ${coverageUrl ? `<a class="tv-link" href="${esc(coverageUrl)}" target="_blank" rel="noopener noreferrer">مشاهده صفحه رسمی مسابقه ↗</a>` : ""}
     </div>
     ${statsHtml}
     <h3>ترکیب تیم‌ها</h3><div class="detail-columns">${lineupHtml}</div>
-    <h3>گزارش لحظه‌ای و رویدادهای مسابقه</h3><div class="detail-panel">${eventHtml}</div>`;
+    <h3>گزارش زنده و رویدادهای مسابقه</h3><div class="detail-panel">${feedItems}</div>`;
 
     clearDetailTimer();
     if(isLive){
