@@ -22,11 +22,11 @@ nav button,.btn{border:1px solid var(--line);background:#142d42;color:white;padd
 nav button.active,nav button:hover,.btn:hover{border-color:var(--green);color:var(--green)}
 .btn.primary{background:var(--green);color:#08231f;border:0;font-weight:bold}
 .hero{width:92%;max-width:1450px;margin:20px auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
-.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);height:360px}
+.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);height:370px;gap:2px;background:#091a27}
 .hero-person{position:relative;overflow:hidden;background:#10283a;min-width:0}
-.hero-person img{width:100%;height:100%;object-fit:cover;object-position:center 10%;display:block}
-.hero-person:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(7,21,33,.9))}
-.hero-person b{position:absolute;z-index:2;bottom:15px;left:3px;right:3px;text-align:center;font-size:12px;text-shadow:0 2px 6px black}
+.hero-person img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block;contrast:1.05;saturate:1.08}
+.hero-person:after{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(transparent,rgba(7,21,33,.92))}
+.hero-person b{position:absolute;z-index:2;bottom:14px;left:4px;right:4px;text-align:center;font-size:12px;letter-spacing:.3px;text-shadow:0 2px 8px rgba(0,0,0,.95)}
 .hero-copy{text-align:center;padding:15px;background:linear-gradient(135deg,#0b2031,#153449);border-top:1px solid var(--line)}
 .hero-copy h1{font-size:clamp(23px,4vw,38px);margin:5px}
 .hero-copy p{color:var(--muted);font-size:14px}
@@ -92,7 +92,7 @@ td:first-child,th:first-child{text-align:right}
 .close{background:#71343b;border:0;color:white;padding:9px 14px;border-radius:8px}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 @media(max-width:750px){
- .hero-grid{height:280px}.hero-person img{object-position:center 8%}
+ .hero-grid{height:280px}.hero-person img{object-position:center 10%}
  .hero-person b{font-size:9px}
 }
 @media(max-width:650px){
@@ -123,10 +123,10 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
 <section class="hero">
  <div class="hero-grid">
-  <div class="hero-person"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/C_Ronaldo.jpg?width=480" alt="Cristiano Ronaldo" width="400" height="500" loading="eager" fetchpriority="high" decoding="async"><b>CRISTIANO RONALDO · 2008</b></div>
-  <div class="hero-person"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_close-up.jpg?width=480" alt="Lionel Messi" width="400" height="500" loading="eager" fetchpriority="high" decoding="async"><b>LIONEL MESSI · 2012</b></div>
-  <div class="hero-person"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kylian%20Mbapp%C3%A9.jpg?width=480" alt="Mbappe" width="400" height="500" loading="eager" fetchpriority="high" decoding="async"><b>KYLIAN MBAPPÉ</b></div>
-  <div class="hero-person"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lamine%20Yamal%20in%202025%20(cropped).jpg?width=480" alt="Yamal" width="400" height="500" loading="eager" fetchpriority="high" decoding="async"><b>LAMINE YAMAL</b></div>
+  <div class="hero-person"><img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cristiano Ronaldo" width="400" height="500" loading="eager" fetchpriority="high" decoding="async"><b>CRISTIANO RONALDO</b></div>
+  <div class="hero-person"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Lionel Messi" width="400" height="500" loading="eager" fetchpriority="high" decoding="async"><b>LIONEL MESSI</b></div>
+  <div class="hero-person"><img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Mbappe" width="400" height="500" loading="eager" fetchpriority="high" decoding="async"><b>KYLIAN MBAPPÉ</b></div>
+  <div class="hero-person"><img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Lamine_Yamal_France_v_Spain_7.24.26-142.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Yamal" width="400" height="500" loading="eager" fetchpriority="high" decoding="async"><b>LAMINE YAMAL</b></div>
  </div>
  <div class="hero-copy"><h1>دنیای فوتبال در یک‌جا</h1><p>گزارش زنده لحظه‌ای، مسابقات مهم، جدول‌ها و خبرهای فوتبال با <strong>GoalZone</strong></p></div>
 </section>
