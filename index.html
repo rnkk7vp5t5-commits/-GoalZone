@@ -143,6 +143,7 @@ select,input{
 }
 select:focus,input:focus{outline:none;border-color:var(--green)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:12px}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
 .match{
  background:linear-gradient(160deg,rgba(22,38,60,.9),rgba(11,20,34,.96));
  border:1px solid var(--line);border-radius:14px;padding:13px;
@@ -184,15 +185,122 @@ td:first-child,th:first-child{text-align:right}
 .entity-title{font-weight:700;font-size:13.5px;line-height:1.45}
 .entity-sub{color:var(--muted);font-size:11.5px;margin-top:2px}
 .pill{background:rgba(46,230,197,.12);color:var(--green);border:1px solid rgba(46,230,197,.3);padding:4px 9px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+
 .news-card{
- background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;
- display:flex;flex-direction:column;transition:border-color .2s,transform .15s
+ background:linear-gradient(165deg,rgba(21,36,58,.94),rgba(10,18,31,.98));
+ border:1px solid var(--line);border-radius:16px;overflow:hidden;
+ display:flex;flex-direction:column;
+ transition:border-color .2s,transform .18s,box-shadow .2s;
+ box-shadow:0 10px 24px rgba(0,0,0,.25)
 }
-.news-card:hover{border-color:rgba(46,230,197,.55);transform:translateY(-2px)}
-.news-thumb{width:100%;height:160px;object-fit:cover;object-position:center 20%;border-radius:10px;margin-bottom:10px;display:block;background:#08121f}
-.news-card h3{margin:0 0 7px;line-height:1.6;font-size:14px}
-.news-card p{color:var(--muted);font-size:12.5px;line-height:1.75;margin-top:0}
-.news-card a{color:var(--green);font-size:12.5px;font-weight:600;margin-top:auto}
+.news-card:hover{border-color:rgba(46,230,197,.6);transform:translateY(-3px);box-shadow:0 16px 32px rgba(0,0,0,.38)}
+.news-thumb-wrap{position:relative;width:100%;height:178px;background:#08121f;overflow:hidden}
+.news-thumb{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;transition:transform .35s ease}
+.news-card:hover .news-thumb{transform:scale(1.04)}
+.news-body{padding:14px 15px 15px;display:flex;flex-direction:column;flex:1}
+.news-tag{
+ align-self:flex-start;
+ background:rgba(245,194,107,.12);color:var(--gold);
+ border:1px solid rgba(245,194,107,.32);
+ padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:700;margin-bottom:8px
+}
+.news-card h3{margin:0 0 8px;line-height:1.55;font-size:14.5px;color:var(--text)}
+.news-card p{color:var(--muted);font-size:12.5px;line-height:1.7;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.news-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.news-card a{color:var(--green);font-size:12.5px;font-weight:700;text-decoration:none}
+.news-card a:hover{text-decoration:underline}
+
+/* تب‌های داخلی جزئیات مسابقه مشابه ویدیو */
+.match-subtabs{
+ display:flex;gap:6px;overflow-x:auto;padding:10px 4px;margin-top:12px;
+ border-bottom:1px solid var(--line);scrollbar-width:thin
+}
+.match-subtab{
+ border:0;background:transparent;color:var(--muted);
+ padding:8px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;
+ border-bottom:2px solid transparent;transition:color .2s,border-color .2s
+}
+.match-subtab.active,.match-subtab:hover{color:#fff;border-bottom-color:var(--green)}
+.match-subpanel{display:none;margin-top:12px}.match-subpanel.active{display:block}
+
+/* زمین چمن ترکیب شبیه ویدیو */
+.pitch-box{
+ position:relative;
+ background:
+  repeating-linear-gradient(180deg,rgba(26,118,54,.92) 0px,rgba(26,118,54,.92) 48px,rgba(21,98,44,.92) 48px,rgba(21,98,44,.92) 96px);
+ border:2px solid rgba(255,255,255,.35);
+ border-radius:16px;padding:18px 10px;margin:10px 0;overflow:hidden
+}
+.pitch-box::before{
+ content:"";position:absolute;inset:12px;
+ border:1.5px solid rgba(255,255,255,.28);border-radius:10px;pointer-events:none
+}
+.pitch-box::after{
+ content:"";position:absolute;top:50%;left:12px;right:12px;height:1.5px;
+ background:rgba(255,255,255,.25);pointer-events:none
+}
+.pitch-header{
+ position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+ color:#fff;font-size:12px;font-weight:700;margin-bottom:12px;padding:0 6px
+}
+.pitch-lines{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px}
+.pitch-row{display:flex;justify-content:space-around;align-items:flex-start;gap:6px;flex-wrap:nowrap}
+.pitch-player{
+ display:flex;flex-direction:column;align-items:center;text-align:center;
+ width:76px;cursor:pointer;color:#fff
+}
+.pitch-avatar{
+ width:44px;height:44px;border-radius:50%;
+ background:rgba(9,20,34,.85);border:2px solid rgba(255,255,255,.85);
+ display:flex;align-items:center;justify-content:center;
+ font-size:13px;font-weight:800;color:var(--gold);
+ box-shadow:0 4px 12px rgba(0,0,0,.4)
+}
+.pitch-name{
+ margin-top:4px;font-size:11px;font-weight:700;line-height:1.3;
+ text-shadow:0 1px 4px rgba(0,0,0,.95);
+ max-width:76px;overflow:hidden;text-overflow:ellipsis
+}
+
+/* فرم نتایج اخیر و پیش‌بینی شبیه ویدیو */
+.form-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.form-badge{
+ width:20px;height:20px;border-radius:5px;font-size:10.5px;font-weight:800;
+ display:inline-flex;align-items:center;justify-content:center;color:#fff
+}
+.form-w{background:#16a34a}.form-d{background:#64748b}.form-l{background:#dc2626}
+.pred-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:10px 0}
+.pred-col{background:rgba(8,16,29,.8);border:1px solid var(--line);border-radius:12px;padding:10px}
+.pred-pct{font-size:15px;font-weight:800;color:var(--green);margin-bottom:6px}
+.pred-track{height:68px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden;margin:0 auto 6px;max-width:44px}
+.pred-fill{width:100%;background:linear-gradient(180deg,#2ee6c5,#10b981);border-radius:8px 8px 0 0}
+
+/* طراحی اختصاصی بخش آمار بازی */
+.stats-card{
+ background:linear-gradient(160deg,rgba(15,27,45,.95),rgba(9,16,28,.98));
+ border:1px solid var(--line);border-radius:15px;padding:14px
+}
+.stats-teams-bar{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+ padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line);
+ font-size:12.5px;font-weight:700
+}
+.stats-team-home{color:var(--green);display:flex;align-items:center;gap:6px}
+.stats-team-away{color:var(--gold);display:flex;align-items:center;gap:6px;text-align:left}
+.stats-teams-bar img{width:22px;height:22px;object-fit:contain}
+.stat-block{padding:10px 0;border-bottom:1px solid rgba(148,179,212,.1)}
+.stat-block:last-child{border-bottom:0;padding-bottom:2px}
+.stat-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:6px}
+.stat-val-home{text-align:right;color:var(--green)}
+.stat-label{text-align:center;color:var(--muted);font-size:11.5px;font-weight:600}
+.stat-val-away{text-align:left;color:var(--gold)}
+.stat-bar-track{
+ height:7px;border-radius:999px;background:rgba(255,255,255,.08);
+ overflow:hidden;display:flex;gap:2px
+}
+.stat-bar-home{height:100%;background:linear-gradient(90deg,#10b981,#2ee6c5);border-radius:999px;transition:width .35s ease}
+.stat-bar-away{height:100%;background:linear-gradient(90deg,#eab308,#f5c26b);border-radius:999px;margin-right:auto;transition:width .35s ease}
+
 #detail,#profileModal{display:none;position:fixed;inset:0;background:rgba(2,5,11,.84);backdrop-filter:blur(6px);z-index:30;padding:12px;overflow:auto}
 #profileModal{z-index:40}
 .detail-box{max-width:950px;margin:20px auto;background:#0c1828;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
@@ -210,8 +318,6 @@ td:first-child,th:first-child{text-align:right}
 .tv-meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
 .tv-ticker{margin-top:12px;background:rgba(5,9,17,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px}
 .tv-link{display:inline-block;margin-top:12px;color:#041a15;background:var(--green);padding:8px 13px;border-radius:10px;text-decoration:none;font-weight:700;font-size:12px}
-.stat-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:8px;border-bottom:1px solid var(--line);font-size:12.5px;text-align:center}
-.stat-label{color:var(--muted);font-size:11.5px}
 .detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .detail-panel{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;line-height:1.85;font-size:12.5px;margin:8px 0}
 .player-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px;border-bottom:1px solid var(--line)}
@@ -238,6 +344,9 @@ footer .logo{justify-content:center;font-size:19px}
  main{width:94%}.section{padding:13px}
  .detail-columns{grid-template-columns:1fr}
  .detail-box{padding:12px;margin:4px auto}
+ .pitch-player{width:62px}
+ .pitch-avatar{width:38px;height:38px;font-size:11.5px}
+ .pitch-name{font-size:10px;max-width:62px}
 }
 </style>
 </head>
@@ -437,7 +546,7 @@ footer .logo{justify-content:center;font-size:19px}
  <div class="section">
   <div class="single-photo-slot" data-page-photo="news"></div>
   <div class="section-head"><h2>📰 اخبار فوتبال</h2><button class="btn" id="refreshNews">تازه‌سازی</button></div>
-  <div id="newsData" class="grid"><div class="message">در حال دریافت اخبار...</div></div>
+  <div id="newsData" class="news-grid"><div class="message">در حال دریافت اخبار...</div></div>
  </div>
 </section>
 </main>
@@ -536,7 +645,7 @@ const BIG_TEAMS = [
 
 const cache = new Map(), inFlight = new Map(), dayCache = new Map();
 const dayEventsMap = { prev: [], today: [], next: [], custom: [] };
-let allEvents = [], detailTimer = null;
+let allEvents = [], detailTimer = null, currentDetailContext = null;
 let loadedEntityLeague = "", cachedEntityTeams = [];
 
 function esc(v){
@@ -874,31 +983,49 @@ function getStat(s, names){
   for(const n of names) if(s[n.toLowerCase()] !== undefined) return s[n.toLowerCase()];
   return "-";
 }
+function parseStandingsRows(data){
+  return collectEntries(data).map(e => {
+    const s = statsMap(e), t = e.team || e;
+    return {
+      id:String(t.id || ""),
+      name:t.displayName || t.name || "",
+      logo:t.logos?.[0]?.href || t.logo || "",
+      played:getStat(s, ["gamesplayed","played","gp"]),
+      win:getStat(s, ["wins","w"]),
+      draw:getStat(s, ["ties","draws","d"]),
+      loss:getStat(s, ["losses","l"]),
+      gf:getStat(s, ["pointsfor","goalsfor","gf"]),
+      ga:getStat(s, ["pointsagainst","goalsagainst","ga"]),
+      gd:getStat(s, ["pointdifferential","goaldifference","gd"]),
+      points:getStat(s, ["points","pts"])
+    };
+  }).filter(r => r.name);
+}
+async function fetchLeagueStandingsRows(leagueId){
+  const urls = [
+    `${TABLE_API}/${encodeURIComponent(leagueId)}/standings`,
+    `https://site.web.api.espn.com/apis/v2/sports/soccer/${encodeURIComponent(leagueId)}/standings`,
+    `https://sports.core.api.espn.com/v2/sports/soccer/leagues/${encodeURIComponent(leagueId)}/standings`
+  ];
+  for(const url of urls){
+    try{
+      const data = await api(url, 120000);
+      const parsed = parseStandingsRows(data);
+      if(parsed.length) return parsed;
+    }catch(e){}
+  }
+  return [];
+}
 async function loadStandings(){
   const league = selectedLeague(document.getElementById("leagueSelect").value), box = document.getElementById("leagueData");
   box.innerHTML = '<div class="message">⏳ در حال دریافت جدول...</div>';
-  try{
-    const data = await api(`${TABLE_API}/${encodeURIComponent(league.id)}/standings`, 120000), entries = collectEntries(data);
-    const rows = entries.map(e => {
-      const s = statsMap(e), t = e.team || e;
-      return {
-        id:t.id || "",
-        name:t.displayName || t.name || "",
-        logo:t.logos?.[0]?.href || t.logo || "",
-        played:getStat(s, ["gamesplayed","played","gp"]),
-        win:getStat(s, ["wins","w"]),
-        draw:getStat(s, ["ties","draws","d"]),
-        loss:getStat(s, ["losses","l"]),
-        gf:getStat(s, ["pointsfor","goalsfor","gf"]),
-        ga:getStat(s, ["pointsagainst","goalsagainst","ga"]),
-        gd:getStat(s, ["pointdifferential","goaldifference","gd"]),
-        points:getStat(s, ["points","pts"])
-      };
-    }).filter(r => r.name);
-    if(!rows.length){ message("leagueData", "جدولی برای این لیگ ثبت نشده است."); return; }
-    box.innerHTML = `<h3>🏆 ${esc(league.name)}</h3><div class="table-wrap"><table><thead><tr><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل زده</th><th>گل خورده</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td><div class="team-cell"><b>${i + 1}</b>${r.logo ? `<img src="${esc(r.logo)}" alt="">` : ""}${r.id ? `<span class="clickable-link" data-open-team="${esc(r.id)}" data-team-league="${esc(league.id)}">${esc(r.name)}</span>` : esc(r.name)}</div></td><td>${esc(r.played)}</td><td>${esc(r.win)}</td><td>${esc(r.draw)}</td><td>${esc(r.loss)}</td><td>${esc(r.gf)}</td><td>${esc(r.ga)}</td><td>${esc(r.gd)}</td><td><b>${esc(r.points)}</b></td></tr>`).join("")}</tbody></table></div><div id="inlineScorers" style="margin-top:20px"><div class="message">⏳ در حال دریافت گل‌زنان...</div></div>`;
-    await loadScorersInto("inlineScorers", league);
-  }catch(e){ message("leagueData", "خطا در دریافت جدول.", true); }
+  const rows = await fetchLeagueStandingsRows(league.id);
+  if(!rows.length){
+    message("leagueData", "جدول این لیگ در حال حاضر در دسترس نیست؛ لیگ دیگری را امتحان کنید.");
+    return;
+  }
+  box.innerHTML = `<h3>🏆 ${esc(league.name)}</h3><div class="table-wrap"><table><thead><tr><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل زده</th><th>گل خورده</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td><div class="team-cell"><b>${i + 1}</b>${r.logo ? `<img src="${esc(r.logo)}" alt="">` : ""}${r.id ? `<span class="clickable-link" data-open-team="${esc(r.id)}" data-team-league="${esc(league.id)}">${esc(r.name)}</span>` : esc(r.name)}</div></td><td>${esc(r.played)}</td><td>${esc(r.win)}</td><td>${esc(r.draw)}</td><td>${esc(r.loss)}</td><td>${esc(r.gf)}</td><td>${esc(r.ga)}</td><td>${esc(r.gd)}</td><td><b>${esc(r.points)}</b></td></tr>`).join("")}</tbody></table></div><div id="inlineScorers" style="margin-top:20px"><div class="message">⏳ در حال دریافت گل‌زنان...</div></div>`;
+  await loadScorersInto("inlineScorers", league);
 }
 function collectGoalLeaders(node, inGoal = false, out = [], seen = new Set()){
   if(!node || typeof node !== "object" || seen.has(node)) return out;
@@ -949,10 +1076,20 @@ async function loadScorers(){
   await loadScorersInto("scorerData", league);
 }
 
+function numericStatValue(val){
+  const n = parseFloat(String(val ?? "").replace(/[^\d.]/g, ""));
+  return Number.isFinite(n) ? n : 0;
+}
+
 function matchStatsHTML(data){
   const teams = data?.boxscore?.teams;
   if(!Array.isArray(teams) || teams.length < 2) return "";
   const t0 = teams[0], t1 = teams[1];
+  const n0 = t0?.team?.displayName || t0?.team?.name || "میزبان";
+  const n1 = t1?.team?.displayName || t1?.team?.name || "مهمان";
+  const l0 = t0?.team?.logos?.[0]?.href || t0?.team?.logo || "";
+  const l1 = t1?.team?.logos?.[0]?.href || t1?.team?.logo || "";
+
   const map0 = new Map(), map1 = new Map();
   (t0.statistics || []).forEach(s => map0.set(String(s.name || s.label || s.abbreviation || "").toLowerCase(), s.displayValue ?? s.value ?? ""));
   (t1.statistics || []).forEach(s => map1.set(String(s.name || s.label || s.abbreviation || "").toLowerCase(), s.displayValue ?? s.value ?? ""));
@@ -963,7 +1100,8 @@ function matchStatsHTML(data){
     {label:"🥅 شوت در چارچوب", keys:["shotsontarget"]},
     {label:"🚩 کرنر", keys:["woncorners","corners"]},
     {label:"⚠️ خطا", keys:["foulscommitted","fouls"]},
-    {label:"🟨 کارت زرد", keys:["yellowcards"]}
+    {label:"🟨 کارت زرد", keys:["yellowcards"]},
+    {label:"🟥 کارت قرمز", keys:["redcards"]}
   ];
 
   const items = [];
@@ -977,11 +1115,35 @@ function matchStatsHTML(data){
       }
     }
     if(v0 !== "" || v1 !== ""){
-      items.push(`<div class="stat-row"><b>${esc(v0)}</b><span class="stat-label">${esc(r.label)}</span><b>${esc(v1)}</b></div>`);
+      const num0 = numericStatValue(v0);
+      const num1 = numericStatValue(v1);
+      const total = num0 + num1;
+      const pct0 = total > 0 ? Math.max(8, Math.min(92, Math.round((num0 / total) * 100))) : 50;
+      const pct1 = total > 0 ? Math.max(8, Math.min(92, 100 - pct0)) : 50;
+      items.push(`
+        <div class="stat-block">
+          <div class="stat-top">
+            <span class="stat-val-home">${esc(v0)}</span>
+            <span class="stat-label">${esc(r.label)}</span>
+            <span class="stat-val-away">${esc(v1)}</span>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-home" style="width:${pct0}%"></div>
+            <div class="stat-bar-away" style="width:${pct1}%"></div>
+          </div>
+        </div>
+      `);
     }
   }
   if(!items.length) return "";
-  return `<h3>📊 آمار</h3><div class="detail-panel">${items.join("")}</div>`;
+  return `<h3>📊 آمار</h3><div class="stats-card">
+    <div class="stats-teams-bar">
+      <span class="stats-team-home">${l0 ? `<img src="${esc(l0)}" alt="">` : ""}${esc(n0)}</span>
+      <span class="stat-label">مقایسه آماری</span>
+      <span class="stats-team-away">${esc(n1)}${l1 ? `<img src="${esc(l1)}" alt="">` : ""}</span>
+    </div>
+    ${items.join("")}
+  </div>`;
 }
 
 function findLineups(data){
@@ -1065,6 +1227,39 @@ function probableXI(roster){
       .slice(0, 11);
   }
   return chosen.slice(0, 11);
+}
+
+function pitchLineupHTML(players, teamName, formationText = ""){
+  if(!players.length) return '<div class="message">ترکیب این تیم در دسترس نیست.</div>';
+  const gk = players.filter(p => positionGroup(p.position) === "gk").slice(0, 1);
+  const defs = players.filter(p => positionGroup(p.position) === "def").slice(0, 5);
+  const mids = players.filter(p => positionGroup(p.position) === "mid").slice(0, 5);
+  const atts = players.filter(p => positionGroup(p.position) === "att").slice(0, 4);
+  const used = new Set([...gk, ...defs, ...mids, ...atts]);
+  const rest = players.filter(p => !used.has(p));
+
+  const lines = [];
+  if(gk.length) lines.push(gk);
+  if(defs.length) lines.push(defs);
+  if(mids.length) lines.push(mids);
+  if(atts.length) lines.push(atts);
+  if(!lines.length && rest.length) lines.push(rest.slice(0, 11));
+
+  const renderRow = row => `<div class="pitch-row">${row.map(p => {
+    const label = p.jersey ? `#${p.jersey}` : (p.name.slice(0, 2));
+    return `<div class="pitch-player" data-open-player="${esc(p.name)}" data-player-id="${esc(p.id)}" data-player-team="${esc(teamName)}" data-player-pos="${esc(p.position)}" data-player-jersey="${esc(p.jersey)}">
+      <div class="pitch-avatar">${esc(label)}</div>
+      <div class="pitch-name">${esc(p.name)}</div>
+    </div>`;
+  }).join("")}</div>`;
+
+  return `<div class="pitch-box">
+    <div class="pitch-header">
+      <span>🛡️ ${esc(teamName)}</span>
+      <span>${esc(formationText || "ترکیب")}</span>
+    </div>
+    <div class="pitch-lines">${lines.map(renderRow).join("")}</div>
+  </div>`;
 }
 
 function playerListHTML(source, teamName = ""){
@@ -1256,10 +1451,10 @@ async function openPlayerProfile(meta){
   }
 
   const statRows = [];
-  if(extraTeam) statRows.push(`<div class="stat-row"><span>🛡️ تیم</span><span class="stat-label">تیم</span><b>${esc(extraTeam)}</b></div>`);
-  if(extraPos) statRows.push(`<div class="stat-row"><span>🎯 پُست</span><span class="stat-label">پُست</span><b>${esc(extraPos)}</b></div>`);
-  if(extraJersey) statRows.push(`<div class="stat-row"><span>👕 شماره</span><span class="stat-label">شماره</span><b>#${esc(extraJersey)}</b></div>`);
-  if(meta.goals && meta.goals !== "-") statRows.push(`<div class="stat-row"><span>⚽ گل</span><span class="stat-label">گل</span><b>${esc(meta.goals)}</b></div>`);
+  if(extraTeam) statRows.push(`<div class="player-row"><span>🛡️ تیم</span><b>${esc(extraTeam)}</b></div>`);
+  if(extraPos) statRows.push(`<div class="player-row"><span>🎯 پُست</span><b>${esc(extraPos)}</b></div>`);
+  if(extraJersey) statRows.push(`<div class="player-row"><span>👕 شماره</span><b>#${esc(extraJersey)}</b></div>`);
+  if(meta.goals && meta.goals !== "-") statRows.push(`<div class="player-row"><span>⚽ گل</span><b>${esc(meta.goals)}</b></div>`);
 
   box.innerHTML = `
     <div class="profile-head">
@@ -1278,7 +1473,7 @@ async function openPlayerProfile(meta){
 }
 
 function clearDetailTimer(){ if(detailTimer){ clearInterval(detailTimer); detailTimer = null; } }
-function closeDetailModal(){ clearDetailTimer(); document.getElementById("detail").style.display = "none"; }
+function closeDetailModal(){ clearDetailTimer(); currentDetailContext = null; document.getElementById("detail").style.display = "none"; }
 
 function getOfficialCoverageUrl(data, event){
   const rawLinks = [
@@ -1292,13 +1487,112 @@ function getOfficialCoverageUrl(data, event){
   return "";
 }
 
-async function showMatchDetail(id, leagueId, isBackgroundRefresh = false){
+function formBadgesHTML(formText){
+  const chars = String(formText || "").toUpperCase().split("").filter(c => ["W","D","L"].includes(c)).slice(-5);
+  if(!chars.length) return '<span class="muted">-</span>';
+  return `<div class="form-row">${chars.map(c => {
+    if(c === "W") return '<span class="form-badge form-w">ب</span>';
+    if(c === "D") return '<span class="form-badge form-d">م</span>';
+    return '<span class="form-badge form-l">ش</span>';
+  }).join("")}</div>`;
+}
+
+function renderMatchStandingsTable(rows, hn, an){
+  if(!rows.length) return '<div class="message">جدول لیگ در دسترس نیست.</div>';
+  return `<div class="table-wrap"><table><thead><tr><th>#</th><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody>${rows.map((r, i) => {
+    const highlight = (r.name && (r.name.toLowerCase().includes(hn.toLowerCase()) || r.name.toLowerCase().includes(an.toLowerCase())));
+    return `<tr style="${highlight ? "background:rgba(46,230,197,.08)" : ""}"><td>${i + 1}</td><td><div class="team-cell">${r.logo ? `<img src="${esc(r.logo)}" alt="">` : ""}<b>${esc(r.name)}</b></div></td><td>${esc(r.played)}</td><td>${esc(r.win)}</td><td>${esc(r.draw)}</td><td>${esc(r.loss)}</td><td>${esc(r.gd)}</td><td><b>${esc(r.points)}</b></td></tr>`;
+  }).join("")}</tbody></table></div>`;
+}
+
+function renderMatchH2H(data, hn, an){
+  const h2hArr = data?.headToHeadGames || data?.againstTheSpread || [];
+  const games = [];
+  if(Array.isArray(h2hArr)){
+    for(const grp of h2hArr){
+      const list = grp?.events || grp?.games || (Array.isArray(grp) ? grp : []);
+      for(const g of list){
+        const title = g?.name || g?.shortName || `${hn} vs ${an}`;
+        const dateStr = g?.date ? new Date(g.date).toLocaleDateString("fa-IR") : "";
+        const scoreStr = g?.score || g?.status?.type?.shortDetail || "";
+        games.push(`<div class="player-row"><span>⚽ ${esc(title)}</span><small>${esc(scoreStr)} ${dateStr ? `· ${esc(dateStr)}` : ""}</small></div>`);
+      }
+    }
+  }
+  const pastMatches = allEvents.filter(e => {
+    const names = competitors(e).map(c => (c.team?.displayName || c.team?.name || "").toLowerCase()).join(" ");
+    return names.includes(hn.toLowerCase()) && names.includes(an.toLowerCase());
+  });
+  for(const e of pastMatches){
+    const h = teamOf(e, "home"), a = teamOf(e, "away");
+    games.push(`<div class="player-row"><span>⚽ ${esc(h?.team?.displayName || hn)} ${esc(h.score ?? "-")} - ${esc(a.score ?? "-")} ${esc(a?.team?.displayName || an)}</span><small>${esc(statusText(e))}</small></div>`);
+  }
+  return games.length ? `<div class="detail-panel">${games.slice(0, 10).join("")}</div>` : `<div class="detail-panel"><div class="muted">رکورد مستقیم رو در رو برای <b>${esc(hn)}</b> و <b>${esc(an)}</b> در فید فعلی ثبت نشده است.</div></div>`;
+}
+
+function renderMatchPrediction(data, hn, an){
+  const pred = data?.predictor || {};
+  const homeChance = numericStatValue(pred?.homeTeam?.gameProjection ?? pred?.homeTeam?.teamChanceLoss ?? 42) || 42;
+  const awayChance = numericStatValue(pred?.awayTeam?.gameProjection ?? pred?.awayTeam?.teamChanceWin ?? 33) || 33;
+  const drawChance = Math.max(5, 100 - homeChance - awayChance);
+  return `<div class="detail-panel">
+    <h3>🎯 شانس نتیجه بازی</h3>
+    <div class="pred-bars">
+      <div class="pred-col">
+        <div class="pred-pct">${esc(homeChance)}%</div>
+        <div class="pred-track"><div class="pred-fill" style="height:${Math.min(100, Math.max(12, homeChance))}%"></div></div>
+        <div class="muted">${esc(hn)}</div>
+      </div>
+      <div class="pred-col">
+        <div class="pred-pct">${esc(drawChance)}%</div>
+        <div class="pred-track"><div class="pred-fill" style="height:${Math.min(100, Math.max(12, drawChance))}%"></div></div>
+        <div class="muted">مساوی</div>
+      </div>
+      <div class="pred-col">
+        <div class="pred-pct">${esc(awayChance)}%</div>
+        <div class="pred-track"><div class="pred-fill" style="height:${Math.min(100, Math.max(12, awayChance))}%"></div></div>
+        <div class="muted">${esc(an)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderMatchNewsTab(articles, hn, an){
+  const related = (articles || []).filter(item => {
+    const text = `${item.headline || ""} ${item.title || ""} ${item.description || ""}`.toLowerCase();
+    return text.includes(hn.toLowerCase()) || text.includes(an.toLowerCase());
+  });
+  const list = related.length ? related.slice(0, 6) : (articles || []).slice(0, 6);
+  if(!list.length) return '<div class="message">خبری برای این مسابقه یافت نشد.</div>';
+  return `<div class="news-grid">${list.map(item => {
+    const title = item.headline || item.title || "خبر";
+    const description = item.description || item.summary || "";
+    const imgUrl = newsImageUrl(item) || PHOTO_POOL[0].img;
+    const link = item.links?.web?.href || item.link || item.url || "";
+    const safe = typeof link === "string" && /^https?:\/\//i.test(link) ? link : "";
+    return `<article class="news-card">
+      <div class="news-thumb-wrap"><img class="news-thumb" src="${esc(imgUrl)}" alt="${esc(title)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[1].img)}'"></div>
+      <div class="news-body">
+        <h3>${esc(title)}</h3>
+        <p>${esc(description)}</p>
+        <div class="news-footer"><span class="muted">GoalZone</span>${safe ? `<a href="${esc(safe)}" target="_blank" rel="noopener noreferrer">مشاهده ←</a>` : ""}</div>
+      </div>
+    </article>`;
+  }).join("")}</div>`;
+}
+
+async function showMatchDetail(id, leagueId, isBackgroundRefresh = false, preferredTab = null){
   const event = allEvents.find(e => String(e.id) === String(id) && e.leagueId === leagueId);
   const modal = document.getElementById("detail"), box = document.getElementById("detailData");
+  const activeTab = preferredTab || currentDetailContext?.activeTab || "info";
   modal.style.display = "block";
   if(!isBackgroundRefresh) box.innerHTML = '<div class="message">⏳ در حال دریافت...</div>';
   try{
-    const data = await api(`${API}/${encodeURIComponent(leagueId)}/summary?event=${encodeURIComponent(id)}`, isBackgroundRefresh ? 12000 : 60000);
+    const [data, standingsRows, newsList] = await Promise.all([
+      api(`${API}/${encodeURIComponent(leagueId)}/summary?event=${encodeURIComponent(id)}`, isBackgroundRefresh ? 12000 : 60000),
+      fetchLeagueStandingsRows(leagueId),
+      fetchNewsFeed(false).catch(() => [])
+    ]);
     const comp = data.header?.competitions?.[0] || data.competitions?.[0] || {};
     const sides = comp.competitors || competitors(event || {});
     const h = sides.find(x => x.homeAway === "home") || teamOf(event || {}, "home");
@@ -1315,6 +1609,7 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false){
     const detailLabel = localizeStatus(comp?.status?.type?.shortDetail || event?.status?.type?.shortDetail) || (isLive ? "زنده" : isDone ? "پایان" : "آغاز نشده");
     const venue = data.gameInfo?.venue?.fullName || event?.competitions?.[0]?.venue?.fullName || "";
     const coverageUrl = getOfficialCoverageUrl(data, event);
+    const leagueName = leagues.find(l => l.id === leagueId)?.name || "فوتبال";
 
     const events = data.keyEvents || data.key_events || [];
     const latestEvent = events.length ? events[events.length - 1] : null;
@@ -1335,7 +1630,9 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false){
       lineupHtml = official.map(team => {
         const roster = team.roster || team.entries || team.players || team.athletes || team;
         const name = team.team?.displayName || team.team?.name || team.displayName || "تیم";
-        return `<div class="detail-panel"><h3>🛡️ ${esc(name)}</h3>${playerListHTML(roster, name)}</div>`;
+        const formStr = team.formation || "";
+        const xi = probableXI(roster);
+        return `<div class="detail-panel">${pitchLineupHTML(xi, name, formStr)}<h3 style="margin-top:12px">📋 فهرست ${esc(name)}</h3>${playerListHTML(roster, name)}</div>`;
       }).join("");
     }else{
       const homeId = h?.team?.id || h?.id, awayId = a?.team?.id || a?.id;
@@ -1343,8 +1640,8 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false){
       const homeXI = homeRoster ? probableXI(homeRoster) : [], awayXI = awayRoster ? probableXI(awayRoster) : [];
       if(homeXI.length || awayXI.length){
         lineupHtml = `<div class="message" style="margin-bottom:10px">⚠️ ترکیب احتمالی بر اساس فهرست و پُست بازیکنان</div>
-        <div class="detail-panel"><h3>🛡️ ${esc(hn)}</h3>${playerListHTML(homeXI, hn)}</div>
-        <div class="detail-panel"><h3>🛡️ ${esc(an)}</h3>${playerListHTML(awayXI, an)}</div>`;
+        <div class="detail-panel">${pitchLineupHTML(homeXI, hn, "ترکیب احتمالی")}${playerListHTML(homeXI, hn)}</div>
+        <div class="detail-panel">${pitchLineupHTML(awayXI, an, "ترکیب احتمالی")}${playerListHTML(awayXI, an)}</div>`;
       }else{
         lineupHtml = '<div class="detail-panel">ترکیب ثبت نشده.</div>';
       }
@@ -1354,11 +1651,38 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false){
       ? `<span class="tv-badge">🔴 زنده ${clock ? `· ${esc(clock)}'` : ""}</span>`
       : `<span class="tv-badge ft">${esc(detailLabel)}</span>`;
 
-    const statsHtml = matchStatsHTML(data);
+    const statsHtml = matchStatsHTML(data) || '<div class="message">آمار دقیق این بازی هنوز ثبت نشده است.</div>';
+    const hForm = h?.form || data?.boxscore?.teams?.[0]?.form || "";
+    const aForm = a?.form || data?.boxscore?.teams?.[1]?.form || "";
+
+    const infoTabHtml = `
+      <div class="detail-panel">
+        <h3>📌 مشخصات مسابقه</h3>
+        <div class="player-row"><span>🏆 رقابت</span><b>${esc(leagueName)}</b></div>
+        <div class="player-row"><span>🕒 زمان</span><b>${esc(timeText(event?.date || comp?.date))}</b></div>
+        ${venue ? `<div class="player-row"><span>🏟️ ورزشگاه</span><b>${esc(venue)}</b></div>` : ""}
+        <div class="player-row"><span>📊 فرم ${esc(hn)}</span>${formBadgesHTML(hForm)}</div>
+        <div class="player-row"><span>📊 فرم ${esc(an)}</span>${formBadgesHTML(aForm)}</div>
+      </div>
+      <h3>📝 رویدادها و گزارش</h3>
+      <div class="detail-panel">${feedItems}</div>
+    `;
+
+    const tabs = [
+      {id:"info", label:"اطلاعات"},
+      {id:"stats", label:"آمار"},
+      {id:"table", label:"جدول"},
+      {id:"news", label:"اخبار"},
+      {id:"lineup", label:"ترکیب"},
+      {id:"predict", label:"پیش‌بینی"},
+      {id:"h2h", label:"رو در رو"}
+    ];
+
+    currentDetailContext = { id, leagueId, activeTab };
 
     box.innerHTML = `<div class="tv-screen">
       <div class="tv-bar">
-        <span>🏆 ${esc(leagues.find(l => l.id === leagueId)?.name || "فوتبال")}</span>
+        <span>🏆 ${esc(leagueName)}</span>
         ${badgeHtml}
       </div>
       <div class="detail-score">
@@ -1373,15 +1697,24 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false){
       <div class="tv-ticker">${esc(tickerText)}</div>
       ${coverageUrl ? `<a class="tv-link" href="${esc(coverageUrl)}" target="_blank" rel="noopener noreferrer">صفحه رسمی ↗</a>` : ""}
     </div>
-    ${statsHtml}
-    <h3>👕 ترکیب</h3><div class="detail-columns">${lineupHtml}</div>
-    <h3>📝 رویدادها</h3><div class="detail-panel">${feedItems}</div>`;
+
+    <div class="match-subtabs">
+      ${tabs.map(t => `<button type="button" class="match-subtab ${activeTab === t.id ? "active" : ""}" data-match-tab="${esc(t.id)}">${esc(t.label)}</button>`).join("")}
+    </div>
+
+    <div class="match-subpanel ${activeTab === "info" ? "active" : ""}" data-match-panel="info">${infoTabHtml}</div>
+    <div class="match-subpanel ${activeTab === "stats" ? "active" : ""}" data-match-panel="stats">${statsHtml}</div>
+    <div class="match-subpanel ${activeTab === "table" ? "active" : ""}" data-match-panel="table">${renderMatchStandingsTable(standingsRows, hn, an)}</div>
+    <div class="match-subpanel ${activeTab === "news" ? "active" : ""}" data-match-panel="news">${renderMatchNewsTab(newsList, hn, an)}</div>
+    <div class="match-subpanel ${activeTab === "lineup" ? "active" : ""}" data-match-panel="lineup"><div class="detail-columns">${lineupHtml}</div></div>
+    <div class="match-subpanel ${activeTab === "predict" ? "active" : ""}" data-match-panel="predict">${renderMatchPrediction(data, hn, an)}</div>
+    <div class="match-subpanel ${activeTab === "h2h" ? "active" : ""}" data-match-panel="h2h">${renderMatchH2H(data, hn, an)}</div>`;
 
     clearDetailTimer();
     if(isLive){
       detailTimer = setInterval(() => {
         if(document.getElementById("detail").style.display === "block"){
-          showMatchDetail(id, leagueId, true);
+          showMatchDetail(id, leagueId, true, currentDetailContext?.activeTab);
         }else{
           clearDetailTimer();
         }
@@ -1415,7 +1748,7 @@ async function fetchNewsFeed(bypassCache = false){
   ];
   const results = await mapLimit(urls, 4, async url => {
     const data = await api(url, ttl);
-    return data?.articles || data?.items || data?.feed || [];
+    return (data?.articles || data?.items || data?.feed || []).map(art => ({...art, _sourceUrl: url}));
   });
   for(const list of results){
     if(Array.isArray(list)) collected.push(...list);
@@ -1433,6 +1766,12 @@ async function fetchNewsFeed(bypassCache = false){
   return unique.slice(0, 12);
 }
 
+function detectNewsTag(item){
+  const url = String(item?._sourceUrl || "");
+  const matched = leagues.find(l => url.includes(`/${l.id}/news`));
+  return matched ? matched.name : "اخبار فوتبال";
+}
+
 async function loadNews(bypassCache = false){
   const box = document.getElementById("newsData");
   box.innerHTML = '<div class="message">⏳ در حال دریافت...</div>';
@@ -1443,9 +1782,23 @@ async function loadNews(bypassCache = false){
       const title = item.headline || item.title || "خبر";
       const description = item.description || item.summary || "";
       const imgUrl = newsImageUrl(item);
+      const tag = detectNewsTag(item);
       const link = item.links?.web?.href || item.link || item.url || "";
       const safe = typeof link === "string" && /^https?:\/\//i.test(link) ? link : "";
-      return `<article class="news-card">${imgUrl ? `<img class="news-thumb" src="${esc(imgUrl)}" alt="${esc(title)}" loading="lazy" onerror="this.remove()">` : ""}<h3>📰 ${esc(title)}</h3><p>${esc(description)}</p>${safe ? `<a href="${esc(safe)}" target="_blank" rel="noopener noreferrer">ادامه ←</a>` : ""}</article>`;
+      return `<article class="news-card">
+        <div class="news-thumb-wrap">
+          <img class="news-thumb" src="${esc(imgUrl || PHOTO_POOL[0].img)}" alt="${esc(title)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[1].img)}'">
+        </div>
+        <div class="news-body">
+          <span class="news-tag">⚽ ${esc(tag)}</span>
+          <h3>${esc(title)}</h3>
+          <p>${esc(description)}</p>
+          <div class="news-footer">
+            <span class="muted">GoalZone</span>
+            ${safe ? `<a href="${esc(safe)}" target="_blank" rel="noopener noreferrer">مشاهده خبر ←</a>` : ""}
+          </div>
+        </div>
+      </article>`;
     }).join("");
   }catch(e){
     box.innerHTML = '<div class="message error">خطا در دریافت اخبار.</div>';
@@ -1453,6 +1806,14 @@ async function loadNews(bypassCache = false){
 }
 
 document.addEventListener("click", e => {
+  const subTabBtn = e.target.closest("[data-match-tab]");
+  if(subTabBtn){
+    const tabId = subTabBtn.dataset.matchTab;
+    if(currentDetailContext) currentDetailContext.activeTab = tabId;
+    document.querySelectorAll(".match-subtab").forEach(b => b.classList.toggle("active", b.dataset.matchTab === tabId));
+    document.querySelectorAll(".match-subpanel").forEach(p => p.classList.toggle("active", p.dataset.matchPanel === tabId));
+    return;
+  }
   const favBtn = e.target.closest("#toggleFavTeamBtn");
   if(favBtn){
     e.stopPropagation();
@@ -1490,7 +1851,7 @@ document.addEventListener("click", e => {
     return;
   }
   const card = e.target.closest(".match");
-  if(card) showMatchDetail(card.dataset.event, card.dataset.league);
+  if(card) showMatchDetail(card.dataset.event, card.dataset.league, false, "info");
 });
 
 document.querySelectorAll(".day-league-filter, .day-state-filter").forEach(el => {
