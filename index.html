@@ -130,7 +130,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </section>
 
 <section class="page" id="page-live">
- <div class="section"><div class="section-head"><h2>🔴 مسابقات زنده</h2><button class="btn primary" id="refreshLive">به‌روزرسانی</button></div><p class="muted" id="liveUpdated">نتایج به‌صورت خودکار تازه می‌شوند.</p><div id="liveData" class="message">در حال دریافت...</div></div>
+ <div class="section"><div class="section-head"><h2>🔴 مسابقات زنده</h2><button class="btn primary" id="refreshLive">به‌روزرسانی</button></div><p class="muted" id="liveUpdated">نتایج به‌صورت خودکار هر ۴۵ ثانیه تازه می‌شوند.</p><div id="liveData" class="message">در حال دریافت...</div></div>
 </section>
 
 <section class="page" id="page-fixtures">
@@ -178,6 +178,8 @@ const leagues = [
   {id:"fifa.world", name:"جام جهانی"}
 ];
 
+const NEWS_LEAGUES = ["eng.1", "esp.1", "uefa.champions", "ger.1", "ita.1", "fra.1"];
+
 const BIG_TEAMS = [
   ["real madrid",100],["realmadrid",100],["barcelona",99],
   ["manchester city",96],["man city",96],["manchester united",95],
@@ -200,6 +202,8 @@ function goPage(name){
   document.getElementById("page-" + name).classList.add("active");
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.page === name));
   window.scrollTo({top:0, behavior:"smooth"});
+  if(name === "live") loadLive(true);
+  if(name === "news") loadNews(false);
 }
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => goPage(b.dataset.page)));
 
@@ -244,7 +248,8 @@ function teamOf(e, side){ return competitors(e).find(c => c.homeAway === side) |
 function logoOf(side){ return side?.team?.logos?.[0]?.href || side?.team?.logo || ""; }
 function statusText(e){
   const t = e?.status?.type || {};
-  if(t.state === "in") return "🔴 زنده";
+  const clock = e?.status?.displayClock ? ` (${e.status.displayClock}')` : "";
+  if(t.state === "in") return `🔴 زنده${clock}`;
   if(t.state === "post") return t.shortDetail || "پایان‌یافته";
   return t.shortDetail || "آغاز نشده";
 }
@@ -284,14 +289,15 @@ async function mapLimit(items, limit, worker){
   await Promise.all(Array.from({length:Math.min(limit, items.length)}, run));
   return result;
 }
-async function fetchLeagueDay(l, date){
-  const data = await api(`${API}/${encodeURIComponent(l.id)}/scoreboard?dates=${date}`, 45000);
+async function fetchLeagueDay(l, date, ttl = 45000){
+  const data = await api(`${API}/${encodeURIComponent(l.id)}/scoreboard?dates=${date}`, ttl);
   return (data.events || []).map(e => ({...e, leagueId:l.id, leagueName:l.name}));
 }
-async function fetchAllDay(offset){
+async function fetchAllDay(offset, bypassCache = false){
   const key = localDate(offset), old = dayCache.get(key);
-  if(old && Date.now() - old.time < 55000) return old.data;
-  const data = (await mapLimit(leagues, 5, l => fetchLeagueDay(l, key))).flat();
+  if(!bypassCache && old && Date.now() - old.time < 55000) return old.data;
+  const ttl = bypassCache ? 15000 : 45000;
+  const data = (await mapLimit(leagues, 6, l => fetchLeagueDay(l, key, ttl))).flat();
   dayCache.set(key, {time:Date.now(), data});
   return data;
 }
@@ -318,17 +324,22 @@ async function loadFixtures(){
     if(dayOffset === 0) message("homeMatches", "دریافت مسابقات امروز موفق نشد. دوباره تلاش کن.", true);
   }
 }
-async function loadLive(){
+async function loadLive(forceFresh = false){
   const box = document.getElementById("liveData");
-  box.innerHTML = '<div class="message">در حال بررسی مسابقات زنده...</div>';
+  if(!box.querySelector(".grid")) box.innerHTML = '<div class="message">در حال بررسی مسابقات زنده...</div>';
   try{
-    const events = await fetchAllDay(0);
+    const events = await fetchAllDay(0, forceFresh);
     allEvents = events;
     const live = sortEvents(events.filter(e => e?.status?.type?.state === "in"));
-    document.getElementById("liveUpdated").textContent = "آخرین بررسی: " + new Date().toLocaleTimeString("fa-IR");
-    if(!live.length){ message("liveData", "در حال حاضر مسابقه زنده‌ای در لیگ‌های بررسی‌شده پیدا نشد."); return; }
+    document.getElementById("liveUpdated").textContent = "آخرین بررسی: " + new Date().toLocaleTimeString("fa-IR") + " (به‌روزرسانی خودکار هر ۴۵ ثانیه)";
+    if(!live.length){
+      message("liveData", "در حال حاضر مسابقه زنده‌ای در لیگ‌های بررسی‌شده در حال برگزاری نیست.");
+      return;
+    }
     box.innerHTML = `<div class="grid">${live.map(matchCard).join("")}</div>`;
-  }catch(e){ message("liveData", "اتصال به منبع نتایج زنده موفق نشد.", true); }
+  }catch(e){
+    message("liveData", "اتصال به منبع نتایج زنده موفق نشد.", true);
+  }
 }
 function fillLeagues(){
   const html = leagues.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join("");
@@ -587,23 +598,57 @@ async function showMatchDetail(id, leagueId){
   }catch(e){ box.innerHTML = '<div class="message error">جزئیات این مسابقه فعلاً از منبع دریافت نشد. دوباره تلاش کن.</div>'; }
 }
 
-async function loadNews(){
+async function fetchNewsFeed(bypassCache = false){
+  const ttl = bypassCache ? 15000 : 300000;
+  const collected = [];
+  const urls = [
+    `${API}/news?limit=15`,
+    ...NEWS_LEAGUES.map(id => `${API}/${encodeURIComponent(id)}/news?limit=8`)
+  ];
+  const results = await mapLimit(urls, 4, async url => {
+    const data = await api(url, ttl);
+    return data?.articles || data?.items || data?.feed || [];
+  });
+  for(const list of results){
+    if(Array.isArray(list)) collected.push(...list);
+  }
+  const unique = [], seen = new Set();
+  for(const item of collected){
+    const title = String(item?.headline || item?.title || "").trim();
+    const link = item?.links?.web?.href || item?.link || item?.url || "";
+    const key = `${title.toLowerCase()}|${String(link).toLowerCase()}`;
+    if(title && !seen.has(key)){
+      seen.add(key);
+      unique.push(item);
+    }
+  }
+  return unique.slice(0, 12);
+}
+
+async function loadNews(bypassCache = false){
   const box = document.getElementById("newsData");
   box.innerHTML = '<div class="message">در حال دریافت خبرها...</div>';
   try{
-    const data = await api(`${API}/news?limit=12`, 300000), articles = data.articles || data.items || [];
-    if(!articles.length){ box.innerHTML = '<div class="message">خبر تازه‌ای دریافت نشد.</div>'; return; }
-    box.innerHTML = articles.slice(0, 12).map(item => {
-      const title = item.headline || item.title || "خبر فوتبال", description = item.description || item.summary || "";
-      const link = item.links?.web?.href || item.link || "", safe = typeof link === "string" && /^https?:\/\//i.test(link) ? link : "";
+    const articles = await fetchNewsFeed(bypassCache);
+    if(!articles.length){
+      box.innerHTML = '<div class="message">خبر تازه‌ای در حال حاضر در دسترس نیست.</div>';
+      return;
+    }
+    box.innerHTML = articles.map(item => {
+      const title = item.headline || item.title || "خبر فوتبال";
+      const description = item.description || item.summary || "";
+      const link = item.links?.web?.href || item.link || item.url || "";
+      const safe = typeof link === "string" && /^https?:\/\//i.test(link) ? link : "";
       return `<article class="news-card"><h3>${esc(title)}</h3><p>${esc(description)}</p>${safe ? `<a href="${esc(safe)}" target="_blank" rel="noopener noreferrer">خواندن خبر کامل ←</a>` : ""}</article>`;
     }).join("");
-  }catch(e){ box.innerHTML = '<div class="message error">خبرها فعلاً بارگذاری نشدند.</div>'; }
+  }catch(e){
+    box.innerHTML = '<div class="message error">خبرها فعلاً بارگذاری نشدند. دوباره تلاش کن.</div>';
+  }
 }
 
 document.addEventListener("click", e => { const card = e.target.closest(".match"); if(card) showMatchDetail(card.dataset.event, card.dataset.league); });
-document.getElementById("refreshLive").addEventListener("click", loadLive);
-document.getElementById("refreshNews").addEventListener("click", loadNews);
+document.getElementById("refreshLive").addEventListener("click", () => loadLive(true));
+document.getElementById("refreshNews").addEventListener("click", () => loadNews(true));
 document.getElementById("standingsBtn").addEventListener("click", loadStandings);
 document.getElementById("scorersBtn").addEventListener("click", loadScorers);
 document.getElementById("prevDay").addEventListener("click", () => { dayOffset--; loadFixtures(); });
@@ -614,8 +659,9 @@ document.getElementById("detail").addEventListener("click", e => { if(e.target.i
 
 fillLeagues();
 loadFixtures();
-loadLive();
-loadNews();
+loadLive(false);
+loadNews(false);
+setInterval(() => loadLive(true), 45000);
 </script>
 </body>
 </html>
