@@ -48,7 +48,8 @@ header{
  display:inline-flex;align-items:center;gap:6px;
  padding:5px 11px;border-radius:999px;
  background:rgba(245,194,107,.12);border:1px solid rgba(245,194,107,.38);
- color:var(--gold);font-size:11.5px;font-weight:700;white-space:nowrap
+ color:var(--gold);font-size:11.5px;font-weight:700;white-space:nowrap;
+ letter-spacing:.2px
 }
 .brand-mark{width:36px;height:36px;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(46,230,197,.22))}
 .brand-mark-sm{width:30px;height:30px;flex-shrink:0}
@@ -242,7 +243,7 @@ footer .logo{justify-content:center;font-size:19px}
    </svg>
    <span>GOAL<span>ZONE</span> ⚽</span>
   </div>
-  <span class="top-makers">💻 حسن و جهان · Hassan &amp; Jahan</span>
+  <span class="top-makers">Developed by Hassan</span>
  </div>
  <nav>
   <button class="active" data-page="home">🏠 خانه</button>
@@ -261,7 +262,7 @@ footer .logo{justify-content:center;font-size:19px}
 <section class="hero">
  <div class="hero-copy">
   <h1>⚽ GoalZone · فوتبال لحظه‌به‌لحظه</h1>
-  <p>توسط <strong>حسن و جهان</strong> · صفحهٔ جدا برای هر روز، گزارش زنده، جدول، تیم‌ها و خبرها در <strong>GoalZone</strong></p>
+  <p>صفحهٔ جدا برای هر روز، گزارش زنده، جدول، تیم‌ها و خبرها در <strong>GoalZone</strong></p>
  </div>
 </section>
 
@@ -439,7 +440,7 @@ footer .logo{justify-content:center;font-size:19px}
   </svg>
   <span>GOAL<span>ZONE</span> ⚽</span>
  </div>
- <div class="dev-credit">💻 Developer Hassan &amp; Jahan</div>
+ <div class="dev-credit">💻 Developed by Hassan</div>
  <p>داده‌های زنده، جدول و خبرها از ESPN دریافت می‌شوند.</p>
  <p>© 2026 GoalZone</p>
 </footer>
@@ -450,48 +451,47 @@ const API = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const TABLE_API = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const FAV_STORAGE_KEY = "goalzone_fav_teams_v1";
 
-const PAGE_PHOTOS = {
-  "home": {
+const PHOTO_POOL = [
+  {
+    label: "⭐ Cristiano Ronaldo (2008)",
+    img: "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg"
+  },
+  {
     label: "⭐ Zinedine Zidane",
     img: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
   },
-  "live": {
+  {
     label: "⭐ Ronaldinho",
     img: "https://cdn.britannica.com/22/278122-050-25BC1EA1/Ronaldinho-barcelona-UEFA-champions-league-final-barcelona-arsenal-stade-de-france-may-17-2006.jpg"
   },
-  "day-prev": {
+  {
     label: "⭐ Ronaldo Nazário",
     img: "https://upload.wikimedia.org/wikipedia/commons/3/36/12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
   },
-  "day-today": {
+  {
     label: "⭐ Lionel Messi",
     img: "https://upload.wikimedia.org/wikipedia/commons/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
   },
-  "day-next": {
+  {
     label: "⭐ Cristiano Ronaldo",
     img: "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
   },
-  "day-custom": {
+  {
     label: "⭐ Kylian Mbappé",
     img: "https://upload.wikimedia.org/wikipedia/commons/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
   },
-  "leagues": {
+  {
     label: "⭐ Lamine Yamal",
     img: "https://upload.wikimedia.org/wikipedia/commons/1/13/Lamine_Yamal_France_v_Spain_7.24.26-142.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
-  },
-  "scorers": {
-    label: "⭐ Lionel Messi",
-    img: "https://upload.wikimedia.org/wikipedia/commons/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
-  },
-  "entities": {
-    label: "⭐ Zinedine Zidane",
-    img: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
-  },
-  "news": {
-    label: "⭐ Ronaldinho",
-    img: "https://cdn.britannica.com/22/278122-050-25BC1EA1/Ronaldinho-barcelona-UEFA-champions-league-final-barcelona-arsenal-stade-de-france-may-17-2006.jpg"
   }
+];
+
+const EXTRA_RONALDO_2008 = {
+  label: "⭐ Cristiano Ronaldo · 2008",
+  img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg/800px-Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg"
 };
+
+const ALL_PHOTOS = [EXTRA_RONALDO_2008, ...PHOTO_POOL];
 
 const leagues = [
   {id:"eng.1", name:"لیگ برتر انگلیس"}, {id:"eng.2", name:"چمپیونشیپ انگلیس"},
@@ -536,11 +536,21 @@ function esc(v){
   }[ch]));
 }
 
-function renderSinglePhotosPerPage(){
-  document.querySelectorAll(".single-photo-slot").forEach(slot => {
-    const key = slot.dataset.pagePhoto;
-    const item = PAGE_PHOTOS[key] || PAGE_PHOTOS.home;
-    slot.innerHTML = `<div class="single-photo-banner"><img src="${esc(item.img)}" alt="${esc(item.label)}" loading="lazy"><div class="single-photo-caption">${esc(item.label)}</div></div>`;
+function shuffledPhotos(list){
+  const arr = [...list];
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderRandomPhotosPerPage(){
+  const slots = [...document.querySelectorAll(".single-photo-slot")];
+  const deck = shuffledPhotos(ALL_PHOTOS);
+  slots.forEach((slot, idx) => {
+    const item = deck[idx % deck.length];
+    slot.innerHTML = `<div class="single-photo-banner"><img src="${esc(item.img)}" alt="${esc(item.label)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[0].img)}'"><div class="single-photo-caption">${esc(item.label)}</div></div>`;
   });
 }
 
@@ -1494,7 +1504,7 @@ document.getElementById("detail").addEventListener("click", e => { if(e.target.i
 document.getElementById("closeProfile").addEventListener("click", closeProfileModal);
 document.getElementById("profileModal").addEventListener("click", e => { if(e.target.id === "profileModal") closeProfileModal(); });
 
-renderSinglePhotosPerPage();
+renderRandomPhotosPerPage();
 fillLeagues();
 document.getElementById("customDatePicker").value = isoDateInput(0);
 renderHomeFavorites();
