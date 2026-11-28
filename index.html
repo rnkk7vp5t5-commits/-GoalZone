@@ -41,8 +41,15 @@ header{
  padding:12px 4%;
  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap
 }
+.brand-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{font-size:21px;font-weight:800;color:var(--green);display:inline-flex;align-items:center;gap:10px;letter-spacing:.3px}
 .logo span{color:var(--gold)}
+.top-makers{
+ display:inline-flex;align-items:center;gap:6px;
+ padding:5px 11px;border-radius:999px;
+ background:rgba(245,194,107,.12);border:1px solid rgba(245,194,107,.38);
+ color:var(--gold);font-size:11.5px;font-weight:700;white-space:nowrap
+}
 .brand-mark{width:36px;height:36px;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(46,230,197,.22))}
 .brand-mark-sm{width:30px;height:30px;flex-shrink:0}
 nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -61,32 +68,30 @@ nav button.active{background:rgba(46,230,197,.13)}
 .btn.primary{background:linear-gradient(135deg,#2ee6c5,#10b981);color:#041a15;border:0;font-weight:700}
 .btn.fav{border-color:rgba(245,194,107,.6);color:var(--gold);background:rgba(245,194,107,.1)}
 
-.legends-strip{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
- margin-bottom:18px
-}
-.legend-card{
+.single-photo-banner{
  position:relative;
- height:150px;
- border-radius:15px;
+ width:100%;
+ max-width:560px;
+ height:240px;
+ margin:0 auto 18px;
+ border-radius:16px;
  overflow:hidden;
  border:1px solid var(--line);
- background:#0b1523
+ background:#0b1523;
+ box-shadow:0 14px 32px rgba(0,0,0,.35)
 }
-.legend-card img{
- width:100%;height:100%;object-fit:cover;object-position:center 15%;
- display:block;transition:transform .3s ease
+.single-photo-banner img{
+ width:100%;height:100%;object-fit:cover;object-position:center 16%;
+ display:block;transition:transform .35s ease
 }
-.legend-card:hover img{transform:scale(1.04)}
-.legend-card::after{
- content:"";position:absolute;inset:35% 0 0;
+.single-photo-banner:hover img{transform:scale(1.03)}
+.single-photo-banner::after{
+ content:"";position:absolute;inset:38% 0 0;
  background:linear-gradient(transparent,rgba(5,9,17,.92))
 }
-.legend-card span{
- position:absolute;z-index:2;bottom:9px;right:10px;left:10px;
- font-size:11.5px;font-weight:700;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9)
+.single-photo-caption{
+ position:absolute;z-index:2;bottom:11px;right:14px;left:14px;
+ font-size:12.5px;font-weight:700;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.95)
 }
 
 .hero{
@@ -205,16 +210,13 @@ footer .logo{justify-content:center;font-size:19px}
  background:rgba(245,194,107,.1);border:1px solid rgba(245,194,107,.35);
  color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.4px
 }
-@media(max-width:760px){
- .legends-strip{grid-template-columns:repeat(2,1fr)}
- .legend-card{height:125px}
-}
 @media(max-width:650px){
  header{padding:10px 4%}
  .logo{font-size:19px}
  .brand-mark{width:32px;height:32px}
  nav{width:100%;overflow:auto;flex-wrap:nowrap}
  nav button{white-space:nowrap}
+ .single-photo-banner{height:200px}
  .hero{width:94%}.hero-copy h1{font-size:20px}.hero-copy p{font-size:11.5px}
  main{width:94%}.section{padding:13px}
  .detail-columns{grid-template-columns:1fr}
@@ -224,20 +226,23 @@ footer .logo{justify-content:center;font-size:19px}
 </head>
 <body>
 <header>
- <div class="logo">
-  <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-   <defs>
-    <linearGradient id="gzRing" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#2ee6c5"/>
-     <stop offset="100%" stop-color="#f5c26b"/>
-    </linearGradient>
-   </defs>
-   <rect width="64" height="64" rx="18" fill="#0a1523" stroke="rgba(148,179,212,.22)" stroke-width="2"/>
-   <circle cx="32" cy="32" r="20" fill="none" stroke="url(#gzRing)" stroke-width="3.5"/>
-   <polygon points="32,19 43,26.5 39,40.5 25,40.5 21,26.5" fill="none" stroke="#f5c26b" stroke-width="2.4"/>
-   <circle cx="32" cy="31.5" r="4.5" fill="#2ee6c5"/>
-  </svg>
-  <span>GOAL<span>ZONE</span> ⚽</span>
+ <div class="brand-group">
+  <div class="logo">
+   <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+     <linearGradient id="gzRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2ee6c5"/>
+      <stop offset="100%" stop-color="#f5c26b"/>
+     </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="18" fill="#0a1523" stroke="rgba(148,179,212,.22)" stroke-width="2"/>
+    <circle cx="32" cy="32" r="20" fill="none" stroke="url(#gzRing)" stroke-width="3.5"/>
+    <polygon points="32,19 43,26.5 39,40.5 25,40.5 21,26.5" fill="none" stroke="#f5c26b" stroke-width="2.4"/>
+    <circle cx="32" cy="31.5" r="4.5" fill="#2ee6c5"/>
+   </svg>
+   <span>GOAL<span>ZONE</span> ⚽</span>
+  </div>
+  <span class="top-makers">💻 حسن و جهان · Hassan &amp; Jahan</span>
  </div>
  <nav>
   <button class="active" data-page="home">🏠 خانه</button>
@@ -256,34 +261,26 @@ footer .logo{justify-content:center;font-size:19px}
 <section class="hero">
  <div class="hero-copy">
   <h1>⚽ GoalZone · فوتبال لحظه‌به‌لحظه</h1>
-  <p>صفحهٔ جدا برای هر روز، گزارش زنده، جدول، تیم‌ها و خبرها در <strong>GoalZone</strong></p>
+  <p>توسط <strong>حسن و جهان</strong> · صفحهٔ جدا برای هر روز، گزارش زنده، جدول، تیم‌ها و خبرها در <strong>GoalZone</strong></p>
  </div>
 </section>
 
 <main>
 <section class="page active" id="page-home">
  <div class="section">
-  <div class="legends-slot"></div>
-  <div class="section-head"><h2>⚽ دسترسی سریع</h2><span class="muted">انتخاب سریع بخش‌ها</span></div>
-  <div class="grid">
-   <div class="detail-panel"><h3>📺 گزارش زنده</h3><p>نتایج در حال جریان و رویدادها</p><button class="btn primary" onclick="goPage('live')">باز کردن</button></div>
-   <div class="detail-panel"><h3>📅 بازی‌های امروز</h3><p>صفحه اختصاصی مسابقات امروز</p><button class="btn primary" onclick="goPage('day-today')">مشاهده امروز</button></div>
-   <div class="detail-panel"><h3>⏮ دیروز و ⏭ فردا</h3><p>صفحات جدا برای هر روز</p><div class="actions"><button class="btn" onclick="goPage('day-prev')">دیروز</button><button class="btn" onclick="goPage('day-next')">فردا</button></div></div>
-  </div>
+  <div class="single-photo-slot" data-page-photo="home"></div>
+  <div class="section-head"><h2>🔥 بازی‌های مهم امروز</h2><button class="btn" onclick="goPage('day-today')">صفحه کامل امروز</button></div>
+  <div id="homeMatches" class="message">در حال دریافت مسابقات...</div>
  </div>
  <div class="section" id="homeFavSection" style="display:none">
   <div class="section-head"><h2>⭐ تیم‌های محبوب</h2><button class="btn" onclick="goPage('entities')">مدیریت تیم‌ها</button></div>
   <div id="homeFavList" class="grid"></div>
  </div>
- <div class="section">
-  <div class="section-head"><h2>🔥 بازی‌های مهم امروز</h2><button class="btn" onclick="goPage('day-today')">صفحه کامل امروز</button></div>
-  <div id="homeMatches" class="message">در حال دریافت مسابقات...</div>
- </div>
 </section>
 
 <section class="page" id="page-live">
  <div class="section">
-  <div class="legends-slot"></div>
+  <div class="single-photo-slot" data-page-photo="live"></div>
   <div class="section-head">
    <h2>📺 گزارش زنده</h2>
    <div class="actions">
@@ -301,7 +298,7 @@ footer .logo{justify-content:center;font-size:19px}
 
 <section class="page" id="page-day-prev">
  <div class="section">
-  <div class="legends-slot"></div>
+  <div class="single-photo-slot" data-page-photo="day-prev"></div>
   <div class="section-head">
    <h2>⏮ مسابقات دیروز</h2>
    <div class="actions">
@@ -322,7 +319,7 @@ footer .logo{justify-content:center;font-size:19px}
 
 <section class="page" id="page-day-today">
  <div class="section">
-  <div class="legends-slot"></div>
+  <div class="single-photo-slot" data-page-photo="day-today"></div>
   <div class="section-head">
    <h2>📅 مسابقات امروز</h2>
    <div class="actions">
@@ -343,7 +340,7 @@ footer .logo{justify-content:center;font-size:19px}
 
 <section class="page" id="page-day-next">
  <div class="section">
-  <div class="legends-slot"></div>
+  <div class="single-photo-slot" data-page-photo="day-next"></div>
   <div class="section-head">
    <h2>⏭ مسابقات فردا</h2>
    <div class="actions">
@@ -364,7 +361,7 @@ footer .logo{justify-content:center;font-size:19px}
 
 <section class="page" id="page-day-custom">
  <div class="section">
-  <div class="legends-slot"></div>
+  <div class="single-photo-slot" data-page-photo="day-custom"></div>
   <div class="section-head">
    <h2>🗓️ انتخاب روز دلخواه</h2>
    <div class="actions">
@@ -386,7 +383,7 @@ footer .logo{justify-content:center;font-size:19px}
 
 <section class="page" id="page-leagues">
  <div class="section">
-  <div class="legends-slot"></div>
+  <div class="single-photo-slot" data-page-photo="leagues"></div>
   <div class="section-head"><h2>🏆 جدول لیگ‌ها</h2><select id="leagueSelect"></select></div>
   <button class="btn primary" id="standingsBtn">نمایش جدول</button>
   <div id="leagueData" class="message" style="margin-top:14px">لیگ را انتخاب کنید.</div>
@@ -395,7 +392,7 @@ footer .logo{justify-content:center;font-size:19px}
 
 <section class="page" id="page-scorers">
  <div class="section">
-  <div class="legends-slot"></div>
+  <div class="single-photo-slot" data-page-photo="scorers"></div>
   <div class="section-head"><h2>🥇 برترین گل‌زنان</h2><select id="scorerLeague"></select></div>
   <button class="btn primary" id="scorersBtn">نمایش گل‌زنان</button>
   <div id="scorerData" class="message" style="margin-top:14px">لیگ را انتخاب کنید.</div>
@@ -404,7 +401,7 @@ footer .logo{justify-content:center;font-size:19px}
 
 <section class="page" id="page-entities">
  <div class="section">
-  <div class="legends-slot"></div>
+  <div class="single-photo-slot" data-page-photo="entities"></div>
   <div class="section-head">
    <h2>🛡️ تیم‌ها و بازیکنان</h2>
    <div class="actions">
@@ -421,7 +418,7 @@ footer .logo{justify-content:center;font-size:19px}
 
 <section class="page" id="page-news">
  <div class="section">
-  <div class="legends-slot"></div>
+  <div class="single-photo-slot" data-page-photo="news"></div>
   <div class="section-head"><h2>📰 اخبار فوتبال</h2><button class="btn" id="refreshNews">تازه‌سازی</button></div>
   <div id="newsData" class="grid"><div class="message">در حال دریافت اخبار...</div></div>
  </div>
@@ -453,12 +450,48 @@ const API = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const TABLE_API = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const FAV_STORAGE_KEY = "goalzone_fav_teams_v1";
 
-const LEGENDS = [
-  {name:"Zinedine Zidane", img:"https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"},
-  {name:"Ronaldinho", img:"https://cdn.britannica.com/22/278122-050-25BC1EA1/Ronaldinho-barcelona-UEFA-champions-league-final-barcelona-arsenal-stade-de-france-may-17-2006.jpg"},
-  {name:"Ronaldo Nazário", img:"https://upload.wikimedia.org/wikipedia/commons/3/36/12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"},
-  {name:"Lionel Messi", img:"https://upload.wikimedia.org/wikipedia/commons/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"}
-];
+const PAGE_PHOTOS = {
+  "home": {
+    label: "⭐ Zinedine Zidane",
+    img: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  "live": {
+    label: "⭐ Ronaldinho",
+    img: "https://cdn.britannica.com/22/278122-050-25BC1EA1/Ronaldinho-barcelona-UEFA-champions-league-final-barcelona-arsenal-stade-de-france-may-17-2006.jpg"
+  },
+  "day-prev": {
+    label: "⭐ Ronaldo Nazário",
+    img: "https://upload.wikimedia.org/wikipedia/commons/3/36/12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  "day-today": {
+    label: "⭐ Lionel Messi",
+    img: "https://upload.wikimedia.org/wikipedia/commons/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  "day-next": {
+    label: "⭐ Cristiano Ronaldo",
+    img: "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  "day-custom": {
+    label: "⭐ Kylian Mbappé",
+    img: "https://upload.wikimedia.org/wikipedia/commons/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  "leagues": {
+    label: "⭐ Lamine Yamal",
+    img: "https://upload.wikimedia.org/wikipedia/commons/1/13/Lamine_Yamal_France_v_Spain_7.24.26-142.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  "scorers": {
+    label: "⭐ Lionel Messi",
+    img: "https://upload.wikimedia.org/wikipedia/commons/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  "entities": {
+    label: "⭐ Zinedine Zidane",
+    img: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  "news": {
+    label: "⭐ Ronaldinho",
+    img: "https://cdn.britannica.com/22/278122-050-25BC1EA1/Ronaldinho-barcelona-UEFA-champions-league-final-barcelona-arsenal-stade-de-france-may-17-2006.jpg"
+  }
+};
 
 const leagues = [
   {id:"eng.1", name:"لیگ برتر انگلیس"}, {id:"eng.2", name:"چمپیونشیپ انگلیس"},
@@ -503,11 +536,12 @@ function esc(v){
   }[ch]));
 }
 
-function renderLegendsOnAllPages(){
-  const html = `<div class="legends-strip">${LEGENDS.map(l =>
-    `<div class="legend-card"><img src="${esc(l.img)}" alt="${esc(l.name)}" loading="lazy"><span>⭐ ${esc(l.name)}</span></div>`
-  ).join("")}</div>`;
-  document.querySelectorAll(".legends-slot").forEach(slot => { slot.innerHTML = html; });
+function renderSinglePhotosPerPage(){
+  document.querySelectorAll(".single-photo-slot").forEach(slot => {
+    const key = slot.dataset.pagePhoto;
+    const item = PAGE_PHOTOS[key] || PAGE_PHOTOS.home;
+    slot.innerHTML = `<div class="single-photo-banner"><img src="${esc(item.img)}" alt="${esc(item.label)}" loading="lazy"><div class="single-photo-caption">${esc(item.label)}</div></div>`;
+  });
 }
 
 function goPage(name){
@@ -1460,7 +1494,7 @@ document.getElementById("detail").addEventListener("click", e => { if(e.target.i
 document.getElementById("closeProfile").addEventListener("click", closeProfileModal);
 document.getElementById("profileModal").addEventListener("click", e => { if(e.target.id === "profileModal") closeProfileModal(); });
 
-renderLegendsOnAllPages();
+renderSinglePhotosPerPage();
 fillLeagues();
 document.getElementById("customDatePicker").value = isoDateInput(0);
 renderHomeFavorites();
