@@ -210,7 +210,6 @@ td:first-child,th:first-child{text-align:right}
 .news-card a{color:var(--green);font-size:12.5px;font-weight:700;text-decoration:none}
 .news-card a:hover{text-decoration:underline}
 
-/* تب‌های داخلی جزئیات مسابقه */
 .match-subtabs{
  display:flex;gap:6px;overflow-x:auto;padding:10px 4px;margin-top:12px;
  border-bottom:1px solid var(--line);scrollbar-width:thin
@@ -223,7 +222,6 @@ td:first-child,th:first-child{text-align:right}
 .match-subtab.active,.match-subtab:hover{color:#fff;border-bottom-color:var(--green)}
 .match-subpanel{display:none;margin-top:12px}.match-subpanel.active{display:block}
 
-/* زمین چمن ترکیب با عکس گرد و نام واضح */
 .lineup-toolbar{
  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
  margin-bottom:10px
@@ -231,7 +229,7 @@ td:first-child,th:first-child{text-align:right}
 .pitch-box{
  position:relative;
  background:
-  repeating-linear-gradient(180deg,rgba(38,145,68,.95) 0px,rgba(38,145,68,.95) 60px,rgba(31,122,56,.95) 60px,rgba(31,122,56,.95) 120px);
+  repeating-linear-gradient(180deg,rgba(38,145,68,.95) 0px,rgba(38,145,68,.95) 64px,rgba(31,122,56,.95) 64px,rgba(31,122,56,.95) 128px);
  border:2px solid rgba(255,255,255,.45);
  border-radius:16px;padding:16px 8px 20px;margin:8px 0 12px;overflow:hidden
 }
@@ -247,14 +245,14 @@ td:first-child,th:first-child{text-align:right}
  position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
  color:#fff;font-size:12px;font-weight:800;margin-bottom:16px;padding:0 6px
 }
-.pitch-lines{position:relative;z-index:2;display:flex;flex-direction:column;gap:18px}
-.pitch-row{display:flex;justify-content:space-around;align-items:flex-start;gap:6px;flex-wrap:nowrap}
+.pitch-lines{position:relative;z-index:2;display:flex;flex-direction:column;gap:20px}
+.pitch-row{display:flex;justify-content:space-evenly;align-items:flex-start;gap:4px;flex-wrap:wrap}
 .pitch-player{
  display:flex;flex-direction:column;align-items:center;text-align:center;
- min-width:0;flex:1 1 0;max-width:92px;cursor:pointer;color:#fff
+ width:78px;cursor:pointer;color:#fff
 }
 .pitch-avatar-wrap{
- position:relative;width:52px;height:52px;border-radius:50%;
+ position:relative;width:50px;height:50px;border-radius:50%;
  background:#0d2137;border:2.5px solid #fff;
  display:flex;align-items:center;justify-content:center;
  overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.5);flex-shrink:0
@@ -265,17 +263,17 @@ td:first-child,th:first-child{text-align:right}
 .pitch-jersey-fallback{
  width:100%;height:100%;
  display:flex;align-items:center;justify-content:center;
- font-size:13px;font-weight:800;color:var(--gold);
+ font-size:12.5px;font-weight:800;color:var(--gold);
  background:linear-gradient(145deg,#10263f,#081424)
 }
 .pitch-name{
- margin-top:5px;font-size:11px;font-weight:700;line-height:1.25;
+ margin-top:5px;font-size:10.8px;font-weight:700;line-height:1.25;
  text-shadow:0 1px 5px rgba(0,0,0,.95);
- width:100%;word-break:break-word
+ width:100%;overflow-wrap:anywhere
 }
 .pitch-num{
- margin-top:2px;font-size:10px;font-weight:800;color:var(--gold);
- background:rgba(5,12,22,.78);padding:1px 6px;border-radius:999px
+ margin-top:2px;font-size:9.8px;font-weight:800;color:var(--gold);
+ background:rgba(5,12,22,.82);padding:1px 6px;border-radius:999px
 }
 .coach-box{
  display:flex;align-items:center;gap:10px;
@@ -287,19 +285,28 @@ td:first-child,th:first-child{text-align:right}
  background:rgba(46,230,197,.14);border:1.5px solid rgba(46,230,197,.45);
  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0
 }
+.bench-list{
+ display:flex;flex-direction:column;gap:4px;
+ background:rgba(9,18,32,.65);border:1px solid var(--line);
+ border-radius:12px;padding:6px 10px
+}
+.bench-jersey{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:26px;height:22px;padding:0 5px;border-radius:7px;
+ background:rgba(245,194,107,.14);border:1px solid rgba(245,194,107,.35);
+ color:var(--gold);font-size:11px;font-weight:800;margin-left:6px
+}
 
-/* فرم ۵ بازی اخیر تیم */
-.form-strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.form-strip{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
 .form-badge{
  display:inline-flex;align-items:center;justify-content:center;
- min-width:30px;height:30px;padding:0 8px;border-radius:9px;
- font-size:12px;font-weight:800
+ min-width:30px;height:28px;padding:0 7px;border-radius:9px;
+ font-size:11.5px;font-weight:800
 }
 .form-w{background:rgba(16,185,129,.22);color:#34d399;border:1px solid rgba(52,211,153,.45)}
 .form-d{background:rgba(245,194,107,.2);color:var(--gold);border:1px solid rgba(245,194,107,.45)}
 .form-l{background:rgba(255,77,109,.2);color:#ff8f9f;border:1px solid rgba(255,77,109,.45)}
 
-/* مقایسه دو تیم و آمار */
 .compare-picker{
  display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;
  background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:14px
@@ -360,6 +367,7 @@ td:first-child,th:first-child{text-align:right}
 .detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .detail-panel{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;line-height:1.85;font-size:12.5px;margin:8px 0}
 .player-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px;border-bottom:1px solid var(--line)}
+.player-row:last-child{border-bottom:0}
 .close{background:rgba(138,49,61,.85);border:1px solid rgba(255,120,136,.3);color:white;padding:8px 13px;border-radius:10px;font-size:12.5px}
 footer{
  margin-top:34px;text-align:center;padding:28px 16px;
@@ -383,7 +391,8 @@ footer .logo{justify-content:center;font-size:19px}
  main{width:94%}.section{padding:13px}
  .detail-columns,.compare-picker,.compare-head{grid-template-columns:1fr}
  .detail-box{padding:12px;margin:4px auto}
- .pitch-avatar-wrap{width:40px;height:40px}
+ .pitch-player{width:62px}
+ .pitch-avatar-wrap{width:42px;height:42px}
  .pitch-name{font-size:9.8px}
 }
 </style>
@@ -703,11 +712,16 @@ const dayEventsMap = { prev: [], today: [], next: [], custom: [] };
 let allEvents = [], detailTimer = null, currentDetailContext = null;
 let loadedEntityLeague = "", cachedEntityTeams = [];
 let compareTeamsCache = [];
+let currentActivePage = "home";
 
 function esc(v){
   return String(v ?? "").replace(/[&<>"']/g, ch => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
   }[ch]));
+}
+
+function normName(v){
+  return String(v ?? "").trim().replace(/\s+/g, " ").toLowerCase();
 }
 
 function shuffledPhotos(list){
@@ -729,6 +743,7 @@ function renderRandomPhotosPerPage(){
 }
 
 function goPage(name){
+  currentActivePage = name;
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   const target = document.getElementById("page-" + name);
   if(target) target.classList.add("active");
@@ -1120,7 +1135,7 @@ async function fetchLeagueScorers(leagueId){
     }catch(e){}
   }
   const unique = [], seen = new Set();
-  players.forEach(p => { const k = p.name.toLowerCase(); if(!seen.has(k)){ seen.add(k); unique.push(p); } });
+  players.forEach(p => { const k = normName(p.name); if(!seen.has(k)){ seen.add(k); unique.push(p); } });
   unique.sort((a, b) => (parseFloat(String(b.goals).replace(/[^\d.]/g, "")) || 0) - (parseFloat(String(a.goals).replace(/[^\d.]/g, "")) || 0));
   return unique;
 }
@@ -1216,11 +1231,11 @@ function playerHeadshot(id){
   return id ? `https://a.espncdn.com/i/headshots/soccer/players/full/${encodeURIComponent(id)}.png` : "";
 }
 
-function extractPlayers(node, out = [], seen = new Set(), inheritedPosition = ""){
+function extractPlayers(node, out = [], seen = new Set(), inheritedPosition = "", inheritedIsSub = false){
   if(!node || typeof node !== "object" || seen.has(node)) return out;
   seen.add(node);
   if(Array.isArray(node)){
-    node.forEach(x => extractPlayers(x, out, seen, inheritedPosition));
+    node.forEach(x => extractPlayers(x, out, seen, inheritedPosition, inheritedIsSub));
     return out;
   }
   const posObj = node.position || node.athlete?.position || node.player?.position;
@@ -1229,11 +1244,14 @@ function extractPlayers(node, out = [], seen = new Set(), inheritedPosition = ""
       ? posObj
       : posObj?.displayName || posObj?.name || posObj?.abbreviation || posObj?.shortName) ||
     node.positionName || node.position_name || node.role || "";
-  const groupLabel = node.displayName || node.name || node.label || node.abbreviation || "";
+  const groupLabel = String(node.displayName || node.name || node.label || node.abbreviation || "").trim();
+  const groupIsSub = /^(substitutes?|bench|reserves?|subs?|نیمکت|ذخیره)/i.test(groupLabel);
+  const isSub = inheritedIsSub || groupIsSub || node.substitute === true || node.sub === true || node.starter === false;
+
   const inherited = /goalkeeper|keeper|defender|back|midfielder|forward|striker|attack|wing/i.test(groupLabel)
     ? groupLabel
     : inheritedPosition;
-  const position = directPosition || inherited || "";
+  const position = directPosition || inherited || (isSub ? "ذخیره" : "");
   const athlete = node.athlete || node.player || node;
   const rawName =
     athlete.displayName || athlete.fullName || athlete.shortName || athlete.name ||
@@ -1243,7 +1261,7 @@ function extractPlayers(node, out = [], seen = new Set(), inheritedPosition = ""
     rawName &&
     typeof rawName === "string" &&
     rawName.trim().length > 1 &&
-    !/^(undefined|goalkeepers?|defenders?|midfielders?|forwards?|substitutes?|bench|players|roster|lineups?|starters?|team|formation)$/i.test(rawName.trim())
+    !/^(undefined|goalkeepers?|defenders?|midfielders?|forwards?|substitutes?|bench|reserves?|players|roster|lineups?|starters?|team|formation)$/i.test(rawName.trim())
   ){
     const hasPlayerSignals = !!(
       node.athlete || node.player || athlete.id || athlete.guid || athlete.jersey !== undefined ||
@@ -1255,16 +1273,17 @@ function extractPlayers(node, out = [], seen = new Set(), inheritedPosition = ""
       const imgUrl = athlete.headshot?.href || athlete.headshot || playerHeadshot(pid);
       out.push({
         id: pid,
-        name: rawName.trim(),
+        name: rawName.trim().replace(/\s+/g, " "),
         position: String(position || "").trim(),
         jersey: String(node.jersey || athlete.jersey || "").trim(),
-        photo: imgUrl
+        photo: imgUrl,
+        isSub: Boolean(isSub)
       });
     }
   }
   Object.keys(node).forEach(key => {
     if(["links","logos","coach","formation"].includes(key)) return;
-    extractPlayers(node[key], out, seen, position || inherited);
+    extractPlayers(node[key], out, seen, position || inherited, isSub);
   });
   return out;
 }
@@ -1288,21 +1307,51 @@ function positionGroup(pos){
 function buildXIAndBench(roster){
   const players = extractPlayers(roster), unique = [], seen = new Set();
   for(const p of players){
-    const k = p.name.toLowerCase();
-    if(!seen.has(k)){ seen.add(k); unique.push(p); }
+    const k = normName(p.name);
+    if(k && !seen.has(k)){ seen.add(k); unique.push(p); }
   }
+  const explicitStarters = unique.filter(p => !p.isSub);
+  const explicitSubs = unique.filter(p => p.isSub);
+
   const groups = {gk:[], def:[], mid:[], att:[], other:[]};
-  unique.forEach(p => groups[positionGroup(p.position)].push(p));
+  explicitStarters.forEach(p => groups[positionGroup(p.position)].push(p));
   const pick = (group, n) => groups[group].slice(0, n);
+
   let xi = [...pick("gk", 1), ...pick("def", 4), ...pick("mid", 3), ...pick("att", 3)];
   if(xi.length < 11){
-    xi = [...xi, ...groups.other, ...groups.mid, ...groups.def, ...groups.att]
-      .filter((p, i, a) => a.findIndex(x => x.name.toLowerCase() === p.name.toLowerCase()) === i)
-      .slice(0, 11);
+    const remainingStarters = explicitStarters.filter(p => !xi.some(x => normName(x.name) === normName(p.name)));
+    xi = [...xi, ...remainingStarters].slice(0, 11);
   }
-  const xiSet = new Set(xi.map(p => p.name.toLowerCase()));
-  const bench = unique.filter(p => !xiSet.has(p.name.toLowerCase())).slice(0, 9);
+  if(xi.length < 11){
+    const fallbackPool = [...groups.other, ...groups.mid, ...groups.def, ...groups.att, ...explicitSubs]
+      .filter((p, i, a) => a.findIndex(x => normName(x.name) === normName(p.name)) === i);
+    for(const cand of fallbackPool){
+      if(xi.length >= 11) break;
+      if(!xi.some(x => normName(x.name) === normName(cand.name))) xi.push(cand);
+    }
+  }
+
+  const xiSet = new Set(xi.map(p => normName(p.name)));
+  const bench = unique.filter(p => !xiSet.has(normName(p.name))).slice(0, 11);
   return { xi: xi.slice(0, 11), bench };
+}
+
+function splitRowChunks(list, maxPerRow){
+  if(!list.length) return [];
+  const rows = [];
+  for(let i = 0; i < list.length; i += maxPerRow){
+    rows.push(list.slice(i, i + maxPerRow));
+  }
+  return rows;
+}
+
+function avatarCircleHTML(name, jersey, photoUrl, size = 50, borderCss = "2.5px solid #fff"){
+  const fallbackLabel = jersey ? `#${jersey}` : (String(name || "GZ").trim().slice(0, 2));
+  const safePhoto = typeof photoUrl === "string" && /^https?:\/\//i.test(photoUrl) ? photoUrl : "";
+  return `<div class="pitch-avatar-wrap" style="width:${size}px;height:${size}px;border:${borderCss}">
+    <span class="pitch-jersey-fallback">${esc(fallbackLabel)}</span>
+    ${safePhoto ? `<img src="${esc(safePhoto)}" alt="${esc(name)}" loading="lazy" style="position:absolute;inset:0" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">` : ""}
+  </div>`;
 }
 
 function pitchCardHTML(players, teamName, formationText, coachName, benchList){
@@ -1314,31 +1363,36 @@ function pitchCardHTML(players, teamName, formationText, coachName, benchList){
   const used = new Set([...gk, ...defs, ...mids, ...atts]);
   const rest = players.filter(p => !used.has(p));
 
-  const lines = [];
-  if(atts.length) lines.push(atts);
-  if(mids.length) lines.push(mids);
-  if(defs.length) lines.push(defs);
-  if(gk.length) lines.push(gk);
-  if(!lines.length && rest.length) lines.push(rest.slice(0, 11));
+  const lines = [
+    ...splitRowChunks(atts, 3),
+    ...splitRowChunks(mids, 4),
+    ...splitRowChunks(defs, 4),
+    ...splitRowChunks(gk, 1)
+  ];
+  if(!lines.length && rest.length){
+    lines.push(...splitRowChunks(rest.slice(0, 11), 4));
+  }
 
   const renderRow = row => `<div class="pitch-row">${row.map(p => {
     const jerseyNum = p.jersey || "";
-    const fallbackLabel = jerseyNum || p.name.slice(0, 2);
     return `<div class="pitch-player" data-open-player="${esc(p.name)}" data-player-id="${esc(p.id)}" data-player-team="${esc(teamName)}" data-player-pos="${esc(p.position)}" data-player-jersey="${esc(jerseyNum)}">
-      <div class="pitch-avatar-wrap">
-        ${p.photo
-          ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="pitch-jersey-fallback" style="display:none">${esc(fallbackLabel)}</span>`
-          : `<span class="pitch-jersey-fallback">${esc(fallbackLabel)}</span>`
-        }
-      </div>
+      ${avatarCircleHTML(p.name, jerseyNum, p.photo, 50, "2.5px solid #fff")}
       <div class="pitch-name">${esc(p.name)}</div>
       ${jerseyNum ? `<div class="pitch-num">#${esc(jerseyNum)}</div>` : ""}
     </div>`;
   }).join("")}</div>`;
 
-  const benchHtml = benchList && benchList.length
-    ? benchList.map(b => `<div class="player-row"><span class="clickable-link" data-open-player="${esc(b.name)}" data-player-id="${esc(b.id)}" data-player-team="${esc(teamName)}" data-player-pos="${esc(b.position)}" data-player-jersey="${esc(b.jersey)}">${b.jersey ? `<b>#${esc(b.jersey)}</b> ` : ""}${esc(b.name)}</span><small>${esc(b.position || "ذخیره")}</small></div>`).join("")
-    : '<div class="muted">فهرست نیمکت ثبت نشده است.</div>';
+  const benchItems = Array.isArray(benchList) ? benchList : [];
+  const benchHtml = benchItems.length
+    ? `<div class="bench-list">${benchItems.map(b => {
+        const jNum = b.jersey || "-";
+        const posLabel = (b.position && !/^ذخیره$/i.test(b.position)) ? b.position : "ذخیره";
+        return `<div class="player-row">
+          <span class="clickable-link" data-open-player="${esc(b.name)}" data-player-id="${esc(b.id)}" data-player-team="${esc(teamName)}" data-player-pos="${esc(posLabel)}" data-player-jersey="${esc(b.jersey || "")}"><span class="bench-jersey">#${esc(jNum)}</span>${esc(b.name)}</span>
+          <small class="muted">${esc(posLabel)}</small>
+        </div>`;
+      }).join("")}</div>`
+    : '<div class="bench-list"><div class="muted" style="padding:8px">بازیکن ذخیره‌ای در فید این مسابقه ثبت نشده است.</div></div>';
 
   return `
     <div class="pitch-box">
@@ -1349,8 +1403,8 @@ function pitchCardHTML(players, teamName, formationText, coachName, benchList){
       <div class="pitch-lines">${lines.map(renderRow).join("")}</div>
     </div>
     ${coachName ? `<div class="coach-box"><div class="coach-avatar">👔</div><div><div class="muted" style="font-size:11px">مربی</div><div style="font-weight:700">${esc(coachName)}</div></div></div>` : ""}
-    <h3>🪑 نیمکت</h3>
-    <div>${benchHtml}</div>
+    <h3>🪑 نیمکت (${benchItems.length})</h3>
+    ${benchHtml}
   `;
 }
 
@@ -1387,10 +1441,11 @@ function shareLineupAsImage(teamName, formationText, players){
     ctx.fillText(p.jersey ? `#${p.jersey}` : "XI", x, y + 5);
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 13px sans-serif";
-    ctx.fillText(p.name.slice(0, 16), x, y + 48);
+    ctx.fillText(String(p.name || "").slice(0, 16), x, y + 48);
   });
+  const safeFile = String(teamName || "team").replace(/[^\w\u0600-\u06FF-]+/g, "-").replace(/^-+|-+$/g, "") || "team";
   const a = document.createElement("a");
-  a.download = `goalzone-lineup-${teamName.replace(/\s+/g, "-")}.png`;
+  a.download = `goalzone-lineup-${safeFile}.png`;
   a.href = canvas.toDataURL("image/png");
   a.click();
 }
@@ -1402,7 +1457,7 @@ function playerListHTML(source, teamName = ""){
   const extracted = isAlreadyNormalized ? rawList : extractPlayers(rawList);
   const unique = [], seen = new Set();
   for(const p of extracted){
-    const k = String(p.name || "").trim().toLowerCase();
+    const k = normName(p.name);
     if(k && !seen.has(k)){ seen.add(k); unique.push(p); }
   }
   if(!unique.length) return '<div class="message">ثبت نشده.</div>';
@@ -1421,42 +1476,91 @@ async function getProbableRoster(teamId, leagueId){
   return null;
 }
 
-/* فرم ۵ بازی اخیر تیم */
+function parseScoreNumber(val){
+  if(val === null || val === undefined) return NaN;
+  const raw = typeof val === "object" ? (val.displayValue ?? val.value ?? "") : val;
+  const cleaned = String(raw).replace(/[^\d.-]/g, "");
+  if(!cleaned) return NaN;
+  const n = parseFloat(cleaned);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function isCompletedEvent(ev, comp){
+  const stObj = comp?.status?.type || ev?.status?.type || {};
+  const state = String(stObj.state || "").toLowerCase();
+  const stName = String(stObj.name || "").toUpperCase();
+  return state === "post" || Boolean(stObj.completed) || /FULL_TIME|FINAL|STATUS_FINAL/.test(stName);
+}
+
 async function getTeamRecentForm(teamId, leagueId = "eng.1", count = 5){
   if(!teamId) return [];
-  try{
-    const data = await api(`${API}/${encodeURIComponent(leagueId)}/teams/${encodeURIComponent(teamId)}/schedule`, 180000);
-    const events = Array.isArray(data?.events) ? data.events : [];
-    const completed = [];
-    for(const ev of events){
-      const comp = ev?.competitions?.[0];
-      const state = comp?.status?.type?.state || ev?.status?.type?.state || "";
-      if(state !== "post") continue;
-      const sides = comp?.competitors || [];
-      const mine = sides.find(c => String(c.team?.id || c.id || "") === String(teamId));
-      const opp = sides.find(c => String(c.team?.id || c.id || "") !== String(teamId));
-      if(!mine || !opp) continue;
-      const myScore = numericStatValue(mine.score?.displayValue ?? mine.score?.value ?? mine.score);
-      const oppScore = numericStatValue(opp.score?.displayValue ?? opp.score?.value ?? opp.score);
-      let result = "D";
-      if(myScore > oppScore) result = "W";
-      else if(myScore < oppScore) result = "L";
-      completed.push({
-        result,
-        scoreText: `${myScore}-${oppScore}`,
-        oppName: opp.team?.displayName || opp.team?.name || "حریف",
-        date: ev.date || ""
-      });
-    }
-    completed.sort((a, b) => new Date(b.date) - new Date(a.date));
-    return completed.slice(0, count);
-  }catch(e){
-    return [];
+  const urls = [
+    `${API}/${encodeURIComponent(leagueId)}/teams/${encodeURIComponent(teamId)}/schedule`,
+    `${API}/teams/${encodeURIComponent(teamId)}/schedule`
+  ];
+  let events = [];
+  for(const u of urls){
+    try{
+      const data = await api(u, 180000);
+      if(Array.isArray(data?.events) && data.events.length){
+        events = data.events;
+        break;
+      }
+    }catch(e){}
   }
+
+  const completed = [];
+  for(const ev of events){
+    const comp = ev?.competitions?.[0] || ev;
+    if(!isCompletedEvent(ev, comp)) continue;
+    const sides = comp?.competitors || [];
+    const mine = sides.find(c => String(c.team?.id || c.id || "") === String(teamId));
+    const opp = sides.find(c => String(c.team?.id || c.id || "") !== String(teamId));
+    if(!mine || !opp) continue;
+
+    const myScore = parseScoreNumber(mine.score);
+    const oppScore = parseScoreNumber(opp.score);
+    if(Number.isNaN(myScore) || Number.isNaN(oppScore)) continue;
+
+    let result = "D";
+    if(myScore > oppScore) result = "W";
+    else if(myScore < oppScore) result = "L";
+
+    completed.push({
+      result,
+      scoreText: `${myScore}-${oppScore}`,
+      oppName: opp.team?.displayName || opp.team?.name || "حریف",
+      date: ev.date || comp.date || ""
+    });
+  }
+
+  completed.sort((a, b) => new Date(b.date) - new Date(a.date));
+  if(completed.length) return completed.slice(0, count);
+
+  const fallback = [];
+  for(const ev of allEvents){
+    if(!isCompletedEvent(ev, ev?.competitions?.[0])) continue;
+    const sides = competitors(ev);
+    const mine = sides.find(c => String(c.team?.id || c.id || "") === String(teamId));
+    const opp = sides.find(c => String(c.team?.id || c.id || "") !== String(teamId));
+    if(!mine || !opp) continue;
+    const myScore = parseScoreNumber(mine.score);
+    const oppScore = parseScoreNumber(opp.score);
+    if(Number.isNaN(myScore) || Number.isNaN(oppScore)) continue;
+    const result = myScore > oppScore ? "W" : (myScore < oppScore ? "L" : "D");
+    fallback.push({
+      result,
+      scoreText: `${myScore}-${oppScore}`,
+      oppName: opp.team?.displayName || opp.team?.name || "حریف",
+      date: ev.date || ""
+    });
+  }
+  fallback.sort((a, b) => new Date(b.date) - new Date(a.date));
+  return fallback.slice(0, count);
 }
 
 function renderFormBadges(formList){
-  if(!formList || !formList.length) return '<div class="muted">نتایج ۵ بازی اخیر در فید ثبت نشده است.</div>';
+  if(!formList || !formList.length) return '<div class="muted" style="margin-top:6px">فرم ۵ بازی اخیر در فید ثبت نشده است.</div>';
   return `<div class="form-strip">${formList.map(item => {
     const cls = item.result === "W" ? "form-w" : item.result === "L" ? "form-l" : "form-d";
     const label = item.result === "W" ? "برد" : item.result === "L" ? "باخت" : "مساوی";
@@ -1595,18 +1699,22 @@ async function renderTeamComparison(){
     const sB = standMap.get(String(idB)) || {};
 
     const combinedEvents = [...new Map([...allEvents, ...dayToday, ...dayPrev, ...dayNext].map(x => [`${x.leagueId}_${x.id}`, x])).values()];
-    const h2hMatches = combinedEvents.filter(e => {
-      const ids = competitors(e).map(c => String(c.team?.id || c.id || ""));
-      return ids.includes(String(idA)) && ids.includes(String(idB));
-    });
+    const h2hMatches = combinedEvents
+      .filter(e => {
+        const ids = competitors(e).map(c => String(c.team?.id || c.id || ""));
+        return ids.includes(String(idA)) && ids.includes(String(idB));
+      })
+      .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 
     let winsA = 0, winsB = 0, draws = 0;
     for(const e of h2hMatches){
+      const st = e?.status?.type?.state || "";
+      if(st !== "post" && st !== "in") continue;
       const cA = competitors(e).find(c => String(c.team?.id || c.id || "") === String(idA));
       const cB = competitors(e).find(c => String(c.team?.id || c.id || "") === String(idB));
-      const scA = numericStatValue(cA?.score);
-      const scB = numericStatValue(cB?.score);
-      if(e?.status?.type?.state === "post" || e?.status?.type?.state === "in"){
+      const scA = parseScoreNumber(cA?.score);
+      const scB = parseScoreNumber(cB?.score);
+      if(!Number.isNaN(scA) && !Number.isNaN(scB)){
         if(scA > scB) winsA++;
         else if(scB > scA) winsB++;
         else draws++;
@@ -1687,8 +1795,11 @@ async function openTeamProfile(teamId, leagueId = "eng.1"){
     ]);
 
     const tObj = teamData?.team || teamData || {};
-    const teamName = tObj.displayName || tObj.name || "تیم";
-    const teamLogo = tObj.logos?.[0]?.href || tObj.logo || "";
+    const fallbackEventComp = allEvents.concat(dayEvents || [])
+      .flatMap(ev => competitors(ev))
+      .find(c => String(c.team?.id || c.id || "") === String(teamId));
+    const teamName = tObj.displayName || tObj.name || fallbackEventComp?.team?.displayName || fallbackEventComp?.team?.name || "تیم";
+    const teamLogo = tObj.logos?.[0]?.href || tObj.logo || logoOf(fallbackEventComp) || "";
     const leagueName = leagues.find(l => l.id === leagueId)?.name || "فوتبال";
     const record = tObj.record?.items?.[0]?.summary || "";
     const fav = isFavTeam(teamId, leagueId);
@@ -1717,8 +1828,8 @@ async function openTeamProfile(teamId, leagueId = "eng.1"){
     const players = extractPlayers(rosterData || {});
     const uniquePlayers = [], seen = new Set();
     for(const p of players){
-      const k = p.name.toLowerCase();
-      if(!seen.has(k)){ seen.add(k); uniquePlayers.push(p); }
+      const k = normName(p.name);
+      if(k && !seen.has(k)){ seen.add(k); uniquePlayers.push(p); }
     }
 
     titleEl.textContent = `🛡️ ${teamName}`;
@@ -1745,18 +1856,36 @@ async function openTeamProfile(teamId, leagueId = "eng.1"){
   }
 }
 
-/* آمار گل‌ها و مسابقات وقتی روی بازیکن می‌زنیم */
 function extractPlayerMatchAndGoalStats(summaryData, playerName, playerId){
   const stats = { appearances: "", goals: "", assists: "", minutes: "", yellowCards: "", redCards: "", matchEvents: [] };
-  const targetName = String(playerName || "").trim().toLowerCase();
+  const targetName = normName(playerName);
   const targetId = String(playerId || "").trim();
 
   const matchesPlayer = pObj => {
     const ath = pObj?.athlete || pObj?.player || pObj || {};
     const pid = String(ath.id || pObj?.id || "").trim();
-    const pname = String(ath.displayName || ath.fullName || ath.name || pObj?.name || "").trim().toLowerCase();
+    const pname = normName(ath.displayName || ath.fullName || ath.name || pObj?.name || "");
     if(targetId && pid && targetId === pid) return true;
     return !!(targetName && pname && pname === targetName);
+  };
+
+  const applyStatEntry = (kRaw, valRaw) => {
+    const k = String(kRaw || "").trim().toLowerCase();
+    const d = String(valRaw ?? "").trim();
+    if(!d || d === "-") return;
+    if(/^(g|goals?|totalgoals)$/.test(k) || (/goal/.test(k) && !/conceded|against|own/.test(k))){
+      if(!stats.goals) stats.goals = d;
+    }else if(/^(a|assists?|goalassists)$/.test(k) || /assist/.test(k)){
+      if(!stats.assists) stats.assists = d;
+    }else if(/^(min|minutes?|mp)$/.test(k) || /min/.test(k)){
+      if(!stats.minutes) stats.minutes = d;
+    }else if(/appear|games?.?played|matches?/.test(k)){
+      if(!stats.appearances) stats.appearances = d;
+    }else if(/yellow/.test(k) || /^yc$/.test(k)){
+      if(!stats.yellowCards) stats.yellowCards = d;
+    }else if(/red/.test(k) || /^rc$/.test(k)){
+      if(!stats.redCards) stats.redCards = d;
+    }
   };
 
   const scanForPlayerStats = node => {
@@ -1768,22 +1897,9 @@ function extractPlayerMatchAndGoalStats(summaryData, playerName, playerId){
       if(Array.isArray(vals)){
         vals.forEach((v, idx) => {
           if(typeof v === "object" && v !== null){
-            const k = String(v.name || v.label || v.abbreviation || labels[idx] || "").toLowerCase();
-            const d = String(v.displayValue ?? v.value ?? "");
-            if(/goal/.test(k) && !stats.goals) stats.goals = d;
-            else if(/assist/.test(k) && !stats.assists) stats.assists = d;
-            else if(/min/.test(k) && !stats.minutes) stats.minutes = d;
-            else if(/appear|game|match/.test(k) && !stats.appearances) stats.appearances = d;
-            else if(/yellow/.test(k) && !stats.yellowCards) stats.yellowCards = d;
-            else if(/red/.test(k) && !stats.redCards) stats.redCards = d;
+            applyStatEntry(v.name || v.label || v.abbreviation || labels[idx], v.displayValue ?? v.value);
           }else if(Array.isArray(labels) && labels[idx]){
-            const k = String(labels[idx]).toLowerCase();
-            const d = String(v ?? "");
-            if(/goal/.test(k) && !stats.goals) stats.goals = d;
-            else if(/assist/.test(k) && !stats.assists) stats.assists = d;
-            else if(/min/.test(k) && !stats.minutes) stats.minutes = d;
-            else if(/yellow/.test(k) && !stats.yellowCards) stats.yellowCards = d;
-            else if(/red/.test(k) && !stats.redCards) stats.redCards = d;
+            applyStatEntry(labels[idx], v);
           }
         });
       }
@@ -1850,12 +1966,15 @@ async function openPlayerProfile(meta){
   }
 
   if(!goalsVal || !matchesVal){
-    for(const lg of leagues.slice(0, 8)){
+    const orderedLeagues = currentDetailContext?.leagueId
+      ? [leagues.find(l => l.id === currentDetailContext.leagueId), ...leagues.filter(l => l.id !== currentDetailContext.leagueId)].filter(Boolean)
+      : leagues;
+    for(const lg of orderedLeagues.slice(0, 14)){
       try{
         const scorers = await fetchLeagueScorers(lg.id);
         const found = scorers.find(p =>
           (meta.id && p.id && String(p.id) === String(meta.id)) ||
-          p.name.toLowerCase() === name.toLowerCase()
+          normName(p.name) === normName(name)
         );
         if(found){
           if(!goalsVal && found.goals && found.goals !== "-") goalsVal = `${found.goals} (${lg.name})`;
@@ -1871,7 +1990,7 @@ async function openPlayerProfile(meta){
   if(extraTeam) statRows.push(`<div class="player-row"><span>🛡️ تیم</span><b>${esc(extraTeam)}</b></div>`);
   if(extraPos) statRows.push(`<div class="player-row"><span>🎯 پُست</span><b>${esc(extraPos)}</b></div>`);
   if(extraJersey) statRows.push(`<div class="player-row"><span>👕 شماره</span><b>#${esc(extraJersey)}</b></div>`);
-  statRows.push(`<div class="player-row"><span>⚽ آمار گل‌ها</span><b>${esc(goalsVal || "ثبت نشده در فید")}</b></div>`);
+  statRows.push(`<div class="player-row"><span>⚽ آمار گل‌ها</span><b>${esc(goalsVal || (currentDetailContext ? "۰ (در این بازی یا فید گل‌زنان ثبت نشده)" : "در فید گل‌زنان ثبت نشده"))}</b></div>`);
   statRows.push(`<div class="player-row"><span>🏟️ آمار مسابقات / بازی</span><b>${esc(matchesVal || matchDetails.minutes || (currentDetailContext ? "حاضر در این مسابقه" : "ثبت نشده در فید"))}</b></div>`);
   if(matchDetails.assists) statRows.push(`<div class="player-row"><span>🎯 پاس گل در بازی</span><b>${esc(matchDetails.assists)}</b></div>`);
   if(matchDetails.minutes) statRows.push(`<div class="player-row"><span>⏱️ دقایق بازی</span><b>${esc(matchDetails.minutes)}'</b></div>`);
@@ -1886,7 +2005,7 @@ async function openPlayerProfile(meta){
   box.innerHTML = `
     <div class="profile-head">
       <div class="profile-identity">
-        ${photoUrl ? `<img src="${esc(photoUrl)}" alt="${esc(name)}" onerror="this.style.display='none'">` : ""}
+        ${avatarCircleHTML(name, extraJersey, photoUrl, 64, "2px solid var(--green)")}
         <div>
           <h3 style="margin:0 0 4px">🏃 ${esc(name)}</h3>
           <div class="muted">${esc(extraTeam || "فوتبال")}${extraPos ? ` · ${esc(extraPos)}` : ""}</div>
@@ -2230,7 +2349,9 @@ renderHomeFavorites();
 loadDayPage("today", localDate(0), dateText(0));
 loadLive(false);
 loadNews(false);
-setInterval(() => loadLive(true), 15000);
+setInterval(() => {
+  if(currentActivePage === "live") loadLive(true);
+}, 15000);
 </script>
 </body>
 </html>
