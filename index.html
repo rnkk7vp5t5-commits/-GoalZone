@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060b14">
+<meta name="description" content="GoalZone | مرکز فوتبال، گزارش زنده مسابقات، جدول لیگ‌ها، گل‌زنان، تیم‌ها و اخبار فوتبال - Developed by Hassan">
+<meta name="keywords" content="GoalZone, Goal zone, -GoalZone, فوتبال, نتایج زنده, جدول لیگ, گلزنان">
+<link rel="canonical" href="https://rnkk7vp5t5-commits.github.io/-GoalZone/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GoalZone | مرکز فوتبال">
+<meta property="og:description" content="گزارش زنده مسابقات فوتبال، جدول لیگ‌ها، برترین گل‌زنان، پروفایل تیم‌ها و بازیکنان و اخبار روز فوتبال">
+<meta property="og:url" content="https://rnkk7vp5t5-commits.github.io/-GoalZone/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "GoalZone",
+  "alternateName": ["Goal zone", "-GoalZone", "گل زون"],
+  "url": "https://rnkk7vp5t5-commits.github.io/-GoalZone/"
+}
+</script>
 <title>GoalZone | مرکز فوتبال</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230b1524'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%232ee6c5' stroke-width='3.5'/%3E%3Cpolygon points='32,19 43,26.5 39,40.5 25,40.5 21,26.5' fill='none' stroke='%23f5c26b' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='31.5' r='4.5' fill='%232ee6c5'/%3E%3C/svg%3E">
 <style>
@@ -453,8 +469,8 @@ const FAV_STORAGE_KEY = "goalzone_fav_teams_v1";
 
 const PHOTO_POOL = [
   {
-    label: "⭐ Cristiano Ronaldo (2008)",
-    img: "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg"
+    label: "⭐ Cristiano Ronaldo · 2008",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg/800px-Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg"
   },
   {
     label: "⭐ Zinedine Zidane",
@@ -485,13 +501,6 @@ const PHOTO_POOL = [
     img: "https://upload.wikimedia.org/wikipedia/commons/1/13/Lamine_Yamal_France_v_Spain_7.24.26-142.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
   }
 ];
-
-const EXTRA_RONALDO_2008 = {
-  label: "⭐ Cristiano Ronaldo · 2008",
-  img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg/800px-Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg"
-};
-
-const ALL_PHOTOS = [EXTRA_RONALDO_2008, ...PHOTO_POOL];
 
 const leagues = [
   {id:"eng.1", name:"لیگ برتر انگلیس"}, {id:"eng.2", name:"چمپیونشیپ انگلیس"},
@@ -547,10 +556,10 @@ function shuffledPhotos(list){
 
 function renderRandomPhotosPerPage(){
   const slots = [...document.querySelectorAll(".single-photo-slot")];
-  const deck = shuffledPhotos(ALL_PHOTOS);
+  const deck = shuffledPhotos(PHOTO_POOL);
   slots.forEach((slot, idx) => {
     const item = deck[idx % deck.length];
-    slot.innerHTML = `<div class="single-photo-banner"><img src="${esc(item.img)}" alt="${esc(item.label)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[0].img)}'"><div class="single-photo-caption">${esc(item.label)}</div></div>`;
+    slot.innerHTML = `<div class="single-photo-banner"><img src="${esc(item.img)}" alt="${esc(item.label)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[1].img)}'"><div class="single-photo-caption">${esc(item.label)}</div></div>`;
   });
 }
 
