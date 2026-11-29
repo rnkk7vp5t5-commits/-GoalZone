@@ -263,7 +263,7 @@ td:first-child,th:first-child{text-align:right}
 .pitch-jersey-fallback{
  width:100%;height:100%;
  display:flex;align-items:center;justify-content:center;
- font-size:12.5px;font-weight:800;color:var(--gold);
+ font-size:12px;font-weight:800;color:var(--gold);
  background:linear-gradient(145deg,#10263f,#081424)
 }
 .pitch-name{
@@ -286,15 +286,18 @@ td:first-child,th:first-child{text-align:right}
  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0
 }
 .bench-list{
- display:flex;flex-direction:column;gap:4px;
+ display:flex;flex-direction:column;gap:6px;
  background:rgba(9,18,32,.65);border:1px solid var(--line);
- border-radius:12px;padding:6px 10px
+ border-radius:12px;padding:8px 10px
+}
+.bench-player-left{
+ display:flex;align-items:center;gap:9px;min-width:0
 }
 .bench-jersey{
  display:inline-flex;align-items:center;justify-content:center;
  min-width:26px;height:22px;padding:0 5px;border-radius:7px;
  background:rgba(245,194,107,.14);border:1px solid rgba(245,194,107,.35);
- color:var(--gold);font-size:11px;font-weight:800;margin-left:6px
+ color:var(--gold);font-size:11px;font-weight:800
 }
 
 .form-strip{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
@@ -306,6 +309,17 @@ td:first-child,th:first-child{text-align:right}
 .form-w{background:rgba(16,185,129,.22);color:#34d399;border:1px solid rgba(52,211,153,.45)}
 .form-d{background:rgba(245,194,107,.2);color:var(--gold);border:1px solid rgba(245,194,107,.45)}
 .form-l{background:rgba(255,77,109,.2);color:#ff8f9f;border:1px solid rgba(255,77,109,.45)}
+
+.recent-five-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px
+}
+.recent-five-card{
+ background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px
+}
+.recent-five-head{
+ display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin-bottom:6px
+}
+.recent-five-head img{width:24px;height:24px;object-fit:contain}
 
 .compare-picker{
  display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;
@@ -389,7 +403,7 @@ footer .logo{justify-content:center;font-size:19px}
  .single-photo-banner{height:200px}
  .hero{width:94%}.hero-copy h1{font-size:20px}.hero-copy p{font-size:11.5px}
  main{width:94%}.section{padding:13px}
- .detail-columns,.compare-picker,.compare-head{grid-template-columns:1fr}
+ .detail-columns,.compare-picker,.compare-head,.recent-five-grid{grid-template-columns:1fr}
  .detail-box{padding:12px;margin:4px auto}
  .pitch-player{width:62px}
  .pitch-avatar-wrap{width:42px;height:42px}
@@ -1112,13 +1126,17 @@ function collectGoalLeaders(node, inGoal = false, out = [], seen = new Set()){
 }
 function playerFromLeader(item){
   const athlete = item.athlete || item.player || item, team = item.team || athlete.team || {};
+  const rawGoals = item.displayValue ?? item.value ?? item.statistics?.displayValue ?? item.goals ?? 0;
+  const parsedNum = parseFloat(String(rawGoals).replace(/[^\d.]/g, ""));
+  const goalNum = Number.isFinite(parsedNum) ? parsedNum : 0;
   return {
     id:String(athlete.id || ""),
     name:athlete.displayName || athlete.fullName || athlete.name || item.name || "",
     team:team.displayName || team.name || "",
     teamId:String(team.id || ""),
     position:athlete.position?.displayName || athlete.position?.name || "",
-    goals:item.displayValue ?? item.value ?? item.statistics?.displayValue ?? "-",
+    goals: String(goalNum),
+    goalNum,
     rank:item.rank
   };
 }
@@ -1130,20 +1148,32 @@ async function fetchLeagueScorers(leagueId){
   let players = [];
   for(const url of urls){
     try{
-      const data = await api(url, 120000), parsed = collectGoalLeaders(data).map(playerFromLeader).filter(p => p.name);
+      const data = await api(url, 30000), parsed = collectGoalLeaders(data).map(playerFromLeader).filter(p => p.name);
       if(parsed.length){ players = parsed; break; }
     }catch(e){}
   }
   const unique = [], seen = new Set();
-  players.forEach(p => { const k = normName(p.name); if(!seen.has(k)){ seen.add(k); unique.push(p); } });
-  unique.sort((a, b) => (parseFloat(String(b.goals).replace(/[^\d.]/g, "")) || 0) - (parseFloat(String(a.goals).replace(/[^\d.]/g, "")) || 0));
-  return unique;
+  players.forEach(p => {
+    const k = normName(p.name);
+    if(!seen.has(k)){
+      seen.add(k);
+      unique.push(p);
+    }else{
+      const prev = unique.find(x => normName(x.name) === k);
+      if(prev && p.goalNum > prev.goalNum){
+        prev.goalNum = p.goalNum;
+        prev.goals = p.goals;
+      }
+    }
+  });
+  unique.sort((a, b) => b.goalNum - a.goalNum);
+  return unique.map((p, idx) => ({...p, rank: idx + 1}));
 }
 async function loadScorersInto(targetId, league){
   const box = document.getElementById(targetId);
   const unique = await fetchLeagueScorers(league.id);
   if(!unique.length){ box.innerHTML = '<div class="message">آماری ثبت نشده است.</div>'; return; }
-  box.innerHTML = `<h3>🥇 گل‌زنان ${esc(league.name)}</h3><div class="table-wrap"><table><thead><tr><th>رتبه</th><th>بازیکن</th><th>تیم</th><th>گل</th></tr></thead><tbody>${unique.slice(0, 30).map((p, i) => `<tr><td>${esc(p.rank ?? i + 1)}</td><td><span class="clickable-link" data-open-player="${esc(p.name)}" data-player-id="${esc(p.id)}" data-player-team="${esc(p.team)}" data-player-pos="${esc(p.position)}" data-player-goals="${esc(p.goals)}">${esc(p.name)}</span></td><td>${esc(p.team || "-")}</td><td><b>⚽ ${esc(p.goals)}</b></td></tr>`).join("")}</tbody></table></div>`;
+  box.innerHTML = `<h3>🥇 گل‌زنان ${esc(league.name)}</h3><div class="table-wrap"><table><thead><tr><th>رتبه</th><th>بازیکن</th><th>تیم</th><th>گل</th></tr></thead><tbody>${unique.slice(0, 30).map((p, i) => `<tr><td><b>${i + 1}</b></td><td><span class="clickable-link" data-open-player="${esc(p.name)}" data-player-id="${esc(p.id)}" data-player-team="${esc(p.team)}" data-player-pos="${esc(p.position)}" data-player-goals="${esc(p.goals)}">${esc(p.name)}</span></td><td>${esc(p.team || "-")}</td><td><b>⚽ ${esc(p.goals)}</b></td></tr>`).join("")}</tbody></table></div>`;
 }
 async function loadScorers(){
   const league = selectedLeague(document.getElementById("scorerLeague").value);
@@ -1156,18 +1186,23 @@ function numericStatValue(val){
   return Number.isFinite(n) ? n : 0;
 }
 
-function matchStatsHTML(data){
+function matchStatsHTML(data, fallbackSides = null){
   const teams = data?.boxscore?.teams;
-  if(!Array.isArray(teams) || teams.length < 2) return "";
-  const t0 = teams[0], t1 = teams[1];
-  const n0 = t0?.team?.displayName || t0?.team?.name || "میزبان";
-  const n1 = t1?.team?.displayName || t1?.team?.name || "مهمان";
-  const l0 = t0?.team?.logos?.[0]?.href || t0?.team?.logo || "";
-  const l1 = t1?.team?.logos?.[0]?.href || t1?.team?.logo || "";
+  let n0 = fallbackSides?.hName || "میزبان";
+  let n1 = fallbackSides?.aName || "مهمان";
+  let l0 = fallbackSides?.hLogo || "";
+  let l1 = fallbackSides?.aLogo || "";
 
   const map0 = new Map(), map1 = new Map();
-  (t0.statistics || []).forEach(s => map0.set(String(s.name || s.label || s.abbreviation || "").toLowerCase(), s.displayValue ?? s.value ?? ""));
-  (t1.statistics || []).forEach(s => map1.set(String(s.name || s.label || s.abbreviation || "").toLowerCase(), s.displayValue ?? s.value ?? ""));
+  if(Array.isArray(teams) && teams.length >= 2){
+    const t0 = teams[0], t1 = teams[1];
+    n0 = t0?.team?.displayName || t0?.team?.name || n0;
+    n1 = t1?.team?.displayName || t1?.team?.name || n1;
+    l0 = t0?.team?.logos?.[0]?.href || t0?.team?.logo || l0;
+    l1 = t1?.team?.logos?.[0]?.href || t1?.team?.logo || l1;
+    (t0.statistics || []).forEach(s => map0.set(String(s.name || s.label || s.abbreviation || "").toLowerCase(), s.displayValue ?? s.value ?? ""));
+    (t1.statistics || []).forEach(s => map1.set(String(s.name || s.label || s.abbreviation || "").toLowerCase(), s.displayValue ?? s.value ?? ""));
+  }
 
   const rows = [
     {label:"🎯 مالکیت توپ", keys:["possessionpct","possession"]},
@@ -1211,13 +1246,35 @@ function matchStatsHTML(data){
     }
   }
   if(!items.length) return "";
-  return `<h3>📊 آمار</h3><div class="stats-card">
+  return `<h3>📊 آمار دو تیم در این بازی</h3><div class="stats-card">
     <div class="stats-teams-bar">
       <span class="stats-team-home">${l0 ? `<img src="${esc(l0)}" alt="">` : ""}${esc(n0)}</span>
       <span class="stat-label">مقایسه آماری</span>
       <span class="stats-team-away">${esc(n1)}${l1 ? `<img src="${esc(l1)}" alt="">` : ""}</span>
     </div>
     ${items.join("")}
+  </div>`;
+}
+
+function recentFiveSectionHTML(hName, hLogo, formH, aName, aLogo, formA){
+  const renderCard = (name, logo, formList) => {
+    const rowsHtml = formList && formList.length
+      ? formList.map(f => {
+          const badgeCls = f.result === "W" ? "form-w" : f.result === "L" ? "form-l" : "form-d";
+          const txt = f.result === "W" ? "برد" : f.result === "L" ? "باخت" : "مساوی";
+          return `<div class="player-row"><span>مقابل <b>${esc(f.oppName)}</b> · <b>${esc(f.scoreText)}</b></span><span class="form-badge ${badgeCls}">${esc(txt)}</span></div>`;
+        }).join("")
+      : '<div class="muted" style="padding:6px 0">نتایج ۵ بازی اخیر در فید ثبت نشده است.</div>';
+    return `<div class="recent-five-card">
+      <div class="recent-five-head">${logo ? `<img src="${esc(logo)}" alt="">` : ""}<span>${esc(name)}</span></div>
+      ${renderFormBadges(formList)}
+      <div>${rowsHtml}</div>
+    </div>`;
+  };
+  return `<h3>🔥 ۵ بازی آخر دو تیم</h3>
+  <div class="recent-five-grid">
+    ${renderCard(hName, hLogo, formH)}
+    ${renderCard(aName, aLogo, formA)}
   </div>`;
 }
 
@@ -1248,10 +1305,10 @@ function extractPlayers(node, out = [], seen = new Set(), inheritedPosition = ""
   const groupIsSub = /^(substitutes?|bench|reserves?|subs?|نیمکت|ذخیره)/i.test(groupLabel);
   const isSub = inheritedIsSub || groupIsSub || node.substitute === true || node.sub === true || node.starter === false;
 
-  const inherited = /goalkeeper|keeper|defender|back|midfielder|forward|striker|attack|wing/i.test(groupLabel)
+  const inherited = (!groupIsSub && /goalkeeper|keeper|defender|back|midfielder|forward|striker|attack|wing/i.test(groupLabel))
     ? groupLabel
     : inheritedPosition;
-  const position = directPosition || inherited || (isSub ? "ذخیره" : "");
+  const position = directPosition || (isSub ? "ذخیره" : inherited);
   const athlete = node.athlete || node.player || node;
   const rawName =
     athlete.displayName || athlete.fullName || athlete.shortName || athlete.name ||
@@ -1283,7 +1340,7 @@ function extractPlayers(node, out = [], seen = new Set(), inheritedPosition = ""
   }
   Object.keys(node).forEach(key => {
     if(["links","logos","coach","formation"].includes(key)) return;
-    extractPlayers(node[key], out, seen, position || inherited, isSub);
+    extractPlayers(node[key], out, seen, groupIsSub ? "" : (position || inherited), isSub);
   });
   return out;
 }
@@ -1375,8 +1432,9 @@ function pitchCardHTML(players, teamName, formationText, coachName, benchList){
 
   const renderRow = row => `<div class="pitch-row">${row.map(p => {
     const jerseyNum = p.jersey || "";
+    const pPhoto = p.photo || playerHeadshot(p.id);
     return `<div class="pitch-player" data-open-player="${esc(p.name)}" data-player-id="${esc(p.id)}" data-player-team="${esc(teamName)}" data-player-pos="${esc(p.position)}" data-player-jersey="${esc(jerseyNum)}">
-      ${avatarCircleHTML(p.name, jerseyNum, p.photo, 50, "2.5px solid #fff")}
+      ${avatarCircleHTML(p.name, jerseyNum, pPhoto, 50, "2.5px solid #fff")}
       <div class="pitch-name">${esc(p.name)}</div>
       ${jerseyNum ? `<div class="pitch-num">#${esc(jerseyNum)}</div>` : ""}
     </div>`;
@@ -1386,9 +1444,14 @@ function pitchCardHTML(players, teamName, formationText, coachName, benchList){
   const benchHtml = benchItems.length
     ? `<div class="bench-list">${benchItems.map(b => {
         const jNum = b.jersey || "-";
-        const posLabel = (b.position && !/^ذخیره$/i.test(b.position)) ? b.position : "ذخیره";
+        const rawPos = String(b.position || "").trim();
+        const posLabel = (!rawPos || /^ذخیره$/i.test(rawPos) || /^substitute$/i.test(rawPos)) ? "ذخیره" : rawPos;
+        const bPhoto = b.photo || playerHeadshot(b.id);
         return `<div class="player-row">
-          <span class="clickable-link" data-open-player="${esc(b.name)}" data-player-id="${esc(b.id)}" data-player-team="${esc(teamName)}" data-player-pos="${esc(posLabel)}" data-player-jersey="${esc(b.jersey || "")}"><span class="bench-jersey">#${esc(jNum)}</span>${esc(b.name)}</span>
+          <div class="bench-player-left">
+            ${avatarCircleHTML(b.name, b.jersey || "", bPhoto, 36, "1.5px solid rgba(245,194,107,.55)")}
+            <span class="clickable-link" data-open-player="${esc(b.name)}" data-player-id="${esc(b.id)}" data-player-team="${esc(teamName)}" data-player-pos="${esc(posLabel)}" data-player-jersey="${esc(b.jersey || "")}"><span class="bench-jersey">#${esc(jNum)}</span>${esc(b.name)}</span>
+          </div>
           <small class="muted">${esc(posLabel)}</small>
         </div>`;
       }).join("")}</div>`
@@ -2050,7 +2113,7 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false, prefer
   const modal = document.getElementById("detail"), box = document.getElementById("detailData");
   const activeTab = preferredTab || currentDetailContext?.activeTab || "stats";
   modal.style.display = "block";
-  if(!isBackgroundRefresh) box.innerHTML = '<div class="message">⏳ در حال دریافت...</div>';
+  if(!isBackgroundRefresh) box.innerHTML = '<div class="message">⏳ در حال دریافت آمار و ترکیب...</div>';
   try{
     const data = await api(`${API}/${encodeURIComponent(leagueId)}/summary?event=${encodeURIComponent(id)}`, isBackgroundRefresh ? 8000 : 30000);
     const comp = data.header?.competitions?.[0] || data.competitions?.[0] || {};
@@ -2059,8 +2122,10 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false, prefer
     const a = sides.find(x => x.homeAway === "away") || teamOf(event || {}, "away");
     const hn = h?.team?.displayName || h?.team?.name || "میزبان";
     const an = a?.team?.displayName || a?.team?.name || "مهمان";
-    const hid = h?.team?.id || h?.id || "";
-    const aid = a?.team?.id || a?.id || "";
+    const hid = String(h?.team?.id || h?.id || "");
+    const aid = String(a?.team?.id || a?.id || "");
+    const hLogo = logoOf(h);
+    const aLogo = logoOf(a);
     const score = `${h?.score ?? "-"} - ${a?.score ?? "-"}`;
     const state = comp?.status?.type?.state || event?.status?.type?.state || "";
     const isLive = state === "in";
@@ -2069,6 +2134,11 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false, prefer
     const detailLabel = localizeStatus(comp?.status?.type?.shortDetail || event?.status?.type?.shortDetail) || (isLive ? "زنده" : isDone ? "پایان" : "آغاز نشده");
     const venue = data.gameInfo?.venue?.fullName || event?.competitions?.[0]?.venue?.fullName || "";
     const coverageUrl = getOfficialCoverageUrl(data, event);
+
+    const [formH, formA] = await Promise.all([
+      getTeamRecentForm(hid, leagueId, 5).catch(() => []),
+      getTeamRecentForm(aid, leagueId, 5).catch(() => [])
+    ]);
 
     const events = data.keyEvents || data.key_events || [];
     const latestEvent = events.length ? events[events.length - 1] : null;
@@ -2130,10 +2200,12 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false, prefer
       ? `<span class="tv-badge">🔴 زنده ${clock ? `· ${esc(clock)}'` : ""}</span>`
       : `<span class="tv-badge ft">${esc(detailLabel)}</span>`;
 
-    const statsHtml = matchStatsHTML(data) || '<div class="message">آمار دقیق این بازی در حال حاضر ثبت نشده است.</div>';
+    const gameStatsBlock = matchStatsHTML(data, { hName: hn, hLogo, aName: an, aLogo });
+    const recentFiveBlock = recentFiveSectionHTML(hn, hLogo, formH, an, aLogo, formA);
+    const statsHtml = `${gameStatsBlock || '<div class="message" style="margin-bottom:10px">آمار لحظه‌ای این بازی در فید ثبت نشده است؛ فرم ۵ بازی اخیر هر دو تیم در پایین آمده است.</div>'}${recentFiveBlock}`;
 
     const tabs = [
-      {id:"stats", label:"آمار"},
+      {id:"stats", label:"آمار و ۵ بازی اخیر"},
       {id:"lineup", label:"ترکیب"},
       {id:"events", label:"رویدادها"}
     ];
@@ -2146,9 +2218,9 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false, prefer
         ${badgeHtml}
       </div>
       <div class="detail-score">
-        <div>${logoOf(h) ? `<img src="${esc(logoOf(h))}" alt="">` : ""}${hid ? `<b class="clickable-link" data-open-team="${esc(hid)}" data-team-league="${esc(leagueId)}">${esc(hn)}</b>` : `<b>${esc(hn)}</b>`}</div>
+        <div>${hLogo ? `<img src="${esc(hLogo)}" alt="">` : ""}${hid ? `<b class="clickable-link" data-open-team="${esc(hid)}" data-team-league="${esc(leagueId)}">${esc(hn)}</b>` : `<b>${esc(hn)}</b>`}</div>
         <strong>${esc(score)}</strong>
-        <div>${logoOf(a) ? `<img src="${esc(logoOf(a))}" alt="">` : ""}${aid ? `<b class="clickable-link" data-open-team="${esc(aid)}" data-team-league="${esc(leagueId)}">${esc(an)}</b>` : `<b>${esc(an)}</b>`}</div>
+        <div>${aLogo ? `<img src="${esc(aLogo)}" alt="">` : ""}${aid ? `<b class="clickable-link" data-open-team="${esc(aid)}" data-team-league="${esc(leagueId)}">${esc(an)}</b>` : `<b>${esc(an)}</b>`}</div>
       </div>
       <div class="tv-meta">
         <span>🕒 ${esc(timeText(event?.date || comp?.date))}</span>
