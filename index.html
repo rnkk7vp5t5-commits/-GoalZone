@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#060b14">
-<meta name="description" content="GoalZone | مرکز فوتبال، گزارش زنده مسابقات، جدول لیگ‌ها، گل‌زنان، مقایسه تیم‌ها و اخبار فوتبال - Developed by Hassan">
+<meta name="theme-color" content="#060d18">
+<meta name="description" content="GoalZone | دنیای فوتبال در یک قدمی تو — نتایج زنده، جدول لیگ‌ها، گل‌زنان، مقایسه تیم‌ها، اخبار و پشتیبانی - Developed by Hassan">
 <link rel="canonical" href="https://rnkk7vp5t5-commits.github.io/-GoalZone/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="GoalZone | مرکز فوتبال">
-<meta property="og:description" content="گزارش زنده مسابقات فوتبال، جدول لیگ‌ها، مقایسه دو تیم، پروفایل تیم‌ها و بازیکنان و اخبار روز فوتبال">
+<meta property="og:title" content="GoalZone | دنیای فوتبال در یک قدمی تو">
+<meta property="og:description" content="نتایج زنده، اخبار، جدول لیگ‌ها، آمار و همه‌چیز درباره فوتبال در GoalZone">
 <meta property="og:url" content="https://rnkk7vp5t5-commits.github.io/-GoalZone/">
 <script type="application/ld+json">
 {
@@ -19,132 +19,195 @@
   "url": "https://rnkk7vp5t5-commits.github.io/-GoalZone/"
 }
 </script>
-<title>GoalZone | مرکز فوتبال</title>
+<title>GoalZone | دنیای فوتبال در یک قدمی تو</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230b1524'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%232ee6c5' stroke-width='3.5'/%3E%3Cpolygon points='32,19 43,26.5 39,40.5 25,40.5 21,26.5' fill='none' stroke='%23f5c26b' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='31.5' r='4.5' fill='%232ee6c5'/%3E%3C/svg%3E">
 <style>
 :root{
- --bg:#060b14;
- --panel:rgba(13,22,36,.84);
- --panel2:rgba(20,34,54,.9);
- --green:#2ee6c5;
+ --bg:#060c16;
+ --panel:rgba(12,22,38,.9);
+ --panel2:rgba(18,32,53,.94);
+ --green:#22c55e;
+ --teal:#2ee6c5;
  --gold:#f5c26b;
- --text:#f5f8fc;
- --muted:#97adc4;
- --line:rgba(148,179,212,.15);
- --red:#ff4d6d
+ --text:#f4f7fb;
+ --muted:#95acc4;
+ --line:rgba(148,179,212,.16);
+ --red:#ff4d6d;
+ --blue:#38bdf8
 }
 *{box-sizing:border-box}
 body{
  margin:0;
  background:
-  radial-gradient(circle at 12% 0%,rgba(46,230,197,.13),transparent 42%),
-  radial-gradient(circle at 88% 5%,rgba(245,194,107,.12),transparent 40%),
-  linear-gradient(180deg,#08101d 0%,#060b14 55%,#04070e 100%);
+  radial-gradient(circle at 15% 0%,rgba(34,197,94,.12),transparent 42%),
+  radial-gradient(circle at 85% 5%,rgba(56,189,248,.11),transparent 40%),
+  linear-gradient(180deg,#081120 0%,#060c16 55%,#040810 100%);
  background-attachment:fixed;
  color:var(--text);
  font-family:"Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif;
  line-height:1.65;
  -webkit-font-smoothing:antialiased
 }
-button,select,input{font:inherit}button{cursor:pointer}
+button,select,input,textarea{font:inherit}button{cursor:pointer}
+
+/* Dual Calendar Top Strip */
+.dual-date-bar{
+ background:rgba(4,9,17,.96);
+ border-bottom:1px solid var(--line);
+ padding:6px 4%;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+ font-size:11.5px;color:var(--muted)
+}
+.dual-date-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.date-chip{
+ display:inline-flex;align-items:center;gap:5px;
+ padding:3px 10px;border-radius:999px;
+ background:rgba(18,33,55,.85);border:1px solid var(--line);color:var(--text);font-weight:600
+}
+.date-chip.jalali{border-color:rgba(46,230,197,.35);color:var(--teal)}
+.date-chip.gregorian{border-color:rgba(245,194,107,.35);color:var(--gold)}
+
 header{
  position:sticky;top:0;z-index:20;
- background:rgba(7,13,23,.82);
+ background:rgba(7,14,25,.9);
  backdrop-filter:blur(16px);
  -webkit-backdrop-filter:blur(16px);
  border-bottom:1px solid var(--line);
- padding:12px 4%;
+ padding:10px 4%;
+ display:flex;flex-direction:column;gap:8px
+}
+.header-top-row{
  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap
 }
 .brand-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:21px;font-weight:800;color:var(--green);display:inline-flex;align-items:center;gap:10px;letter-spacing:.3px}
+.logo{font-size:21px;font-weight:800;color:var(--teal);display:inline-flex;align-items:center;gap:10px;letter-spacing:.3px}
 .logo span{color:var(--gold)}
 .top-makers{
  display:inline-flex;align-items:center;gap:6px;
- padding:5px 11px;border-radius:999px;
+ padding:4px 11px;border-radius:999px;
  background:rgba(245,194,107,.12);border:1px solid rgba(245,194,107,.38);
- color:var(--gold);font-size:11.5px;font-weight:700;white-space:nowrap;
- letter-spacing:.2px
+ color:var(--gold);font-size:11px;font-weight:700;white-space:nowrap
 }
-.brand-mark{width:36px;height:36px;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(46,230,197,.22))}
-.brand-mark-sm{width:30px;height:30px;flex-shrink:0}
-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.brand-mark{width:35px;height:35px;flex-shrink:0}
+.brand-mark-sm{width:28px;height:28px;flex-shrink:0}
+.header-search-box{
+ display:flex;align-items:center;gap:6px;flex:1;max-width:340px;min-width:200px
+}
+.header-search-box input{
+ width:100%;background:rgba(6,12,22,.9);border:1px solid var(--line);
+ border-radius:999px;padding:6px 14px;font-size:12px;color:var(--text)
+}
+nav{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 nav button,.btn{
  border:1px solid var(--line);
- background:rgba(17,29,47,.85);
+ background:rgba(16,29,48,.88);
  color:var(--text);
- padding:8px 12px;
- border-radius:11px;
- font-size:12.5px;
+ padding:7px 11px;
+ border-radius:10px;
+ font-size:12px;
  font-weight:500;
  transition:border-color .2s,color .2s,transform .15s,background .2s
 }
-nav button.active,nav button:hover,.btn:hover{border-color:rgba(46,230,197,.6);color:var(--green);transform:translateY(-1px)}
-nav button.active{background:rgba(46,230,197,.13)}
-.btn.primary{background:linear-gradient(135deg,#2ee6c5,#10b981);color:#041a15;border:0;font-weight:700}
+nav button.active,nav button:hover,.btn:hover{border-color:rgba(46,230,197,.6);color:var(--teal);transform:translateY(-1px)}
+nav button.active{background:rgba(46,230,197,.14);color:var(--teal);font-weight:700}
+nav button.support-nav-btn{border-color:rgba(245,194,107,.4);color:var(--gold)}
+.btn.primary{background:linear-gradient(135deg,#22c55e,#10b981);color:#041a10;border:0;font-weight:700}
 .btn.fav{border-color:rgba(245,194,107,.6);color:var(--gold);background:rgba(245,194,107,.1)}
 
-.single-photo-banner{
+/* Top Showcase Hero Banner (Inspired by GoalZone Banner) */
+.hero-showcase{
+ width:92%;max-width:1420px;margin:16px auto 8px;
+ position:relative;border-radius:20px;overflow:hidden;
+ border:1px solid rgba(46,230,197,.25);
+ background:linear-gradient(115deg,#081526 0%,#0c223b 52%,#112a46 100%);
+ box-shadow:0 20px 48px rgba(0,0,0,.45);
+ min-height:230px;display:grid;grid-template-columns:1.2fr .9fr;align-items:stretch
+}
+.hero-content{
+ position:relative;z-index:2;padding:24px 26px;display:flex;flex-direction:column;justify-content:center;gap:10px
+}
+.hero-badge{
+ align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
+ padding:4px 12px;border-radius:999px;
+ background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.42);
+ color:#6ee7b7;font-size:11.5px;font-weight:700
+}
+.hero-content h1{font-size:clamp(22px,3.2vw,33px);font-weight:800;margin:0;line-height:1.35}
+.hero-content p{color:var(--muted);font-size:13px;margin:0;max-width:540px}
+.hero-content strong{color:var(--gold)}
+.hero-cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.hero-photo-stage{
+ position:relative;min-height:220px;overflow:hidden;
+ background:radial-gradient(circle at center,rgba(46,230,197,.2),rgba(5,11,20,.95))
+}
+.hero-photo-stage img{
+ width:100%;height:100%;object-fit:cover;object-position:center 18%;
+ display:block;transition:transform .4s ease
+}
+.hero-showcase:hover .hero-photo-stage img{transform:scale(1.03)}
+.hero-photo-stage::before{
+ content:"";position:absolute;inset:0;z-index:1;
+ background:linear-gradient(90deg,rgba(12,34,59,.95) 0%,rgba(12,34,59,.25) 45%,transparent 100%)
+}
+.hero-photo-caption{
+ position:absolute;bottom:10px;left:12px;z-index:2;
+ padding:4px 10px;border-radius:999px;
+ background:rgba(5,10,18,.82);border:1px solid var(--line);
+ font-size:11px;font-weight:700;color:var(--gold)
+}
+
+/* Page Banner Photo Strip (Always Visible & Resilient) */
+.page-photo-banner{
  position:relative;
  width:100%;
- max-width:560px;
- height:240px;
- margin:0 auto 18px;
+ max-width:720px;
+ height:195px;
+ margin:0 auto 16px;
  border-radius:16px;
  overflow:hidden;
  border:1px solid var(--line);
- background:#0b1523;
- box-shadow:0 14px 32px rgba(0,0,0,.35)
+ background:#0b1626;
+ box-shadow:0 12px 28px rgba(0,0,0,.35)
 }
-.single-photo-banner img{
- width:100%;height:100%;object-fit:cover;object-position:center 16%;
+.page-photo-banner img{
+ width:100%;height:100%;object-fit:cover;object-position:center 18%;
  display:block;transition:transform .35s ease
 }
-.single-photo-banner:hover img{transform:scale(1.03)}
-.single-photo-banner::after{
- content:"";position:absolute;inset:38% 0 0;
+.page-photo-banner:hover img{transform:scale(1.02)}
+.page-photo-banner::after{
+ content:"";position:absolute;inset:42% 0 0;
  background:linear-gradient(transparent,rgba(5,9,17,.92))
 }
-.single-photo-caption{
- position:absolute;z-index:2;bottom:11px;right:14px;left:14px;
- font-size:12.5px;font-weight:700;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.95)
+.page-photo-caption{
+ position:absolute;z-index:2;bottom:10px;right:14px;left:14px;
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+ font-size:12px;font-weight:700;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.95)
 }
 
-.hero{
- width:92%;max-width:1420px;margin:20px auto 10px;
- border:1px solid var(--line);border-radius:20px;overflow:hidden;
- background:linear-gradient(145deg,rgba(15,26,43,.9),rgba(8,15,26,.96));
- box-shadow:0 18px 44px rgba(0,0,0,.4)
-}
-.hero-copy{text-align:center;padding:20px 16px}
-.hero-copy h1{font-size:clamp(22px,3.5vw,32px);font-weight:800;margin:0 0 6px}
-.hero-copy p{color:var(--muted);font-size:13px;margin:0}
-.hero-copy strong{color:var(--gold)}
-
-main{width:92%;max-width:1420px;margin:auto;padding-top:8px}
+main{width:92%;max-width:1420px;margin:auto;padding-top:6px}
 .page{display:none}.page.active{display:block}
 .section{
- margin:16px 0;padding:18px;
+ margin:14px 0;padding:18px;
  background:var(--panel);
  backdrop-filter:blur(10px);
  border:1px solid var(--line);border-radius:18px;
  box-shadow:0 12px 32px rgba(0,0,0,.28)
 }
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-h2{font-size:18px;font-weight:700;color:var(--green);margin:0}
-h3{font-size:15.5px;font-weight:700;color:var(--green);margin:12px 0 6px}
+h2{font-size:18px;font-weight:700;color:var(--teal);margin:0}
+h3{font-size:15.5px;font-weight:700;color:var(--teal);margin:12px 0 6px}
 .sub-title{margin:16px 0 10px;font-size:13.5px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:6px}
 .muted{color:var(--muted);font-size:12.5px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-select,input{
- background:rgba(7,13,23,.88);color:var(--text);
+select,input,textarea{
+ background:rgba(7,13,23,.9);color:var(--text);
  border:1px solid var(--line);padding:8px 12px;border-radius:10px;max-width:100%;font-size:12.5px
 }
-select:focus,input:focus{outline:none;border-color:var(--green)}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--teal)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:12px}
 .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
 .match{
- background:linear-gradient(160deg,rgba(22,38,60,.9),rgba(11,20,34,.96));
+ background:linear-gradient(160deg,rgba(22,38,60,.92),rgba(11,20,34,.97));
  border:1px solid var(--line);border-radius:14px;padding:13px;
  cursor:pointer;position:relative;transition:border-color .2s,transform .16s,box-shadow .2s
 }
@@ -161,18 +224,18 @@ select:focus,input:focus{outline:none;border-color:var(--green)}
 .team img{width:30px;height:30px;object-fit:contain;display:block;margin:0 auto 5px}
 .score{font-size:20px;font-weight:800;white-space:nowrap;color:var(--gold)}
 .status{font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center}
-.tv-cta{margin-top:9px;padding:6px 10px;border-radius:999px;background:rgba(46,230,197,.11);border:1px solid rgba(46,230,197,.32);color:var(--green);font-size:11.5px;text-align:center;font-weight:700}
+.tv-cta{margin-top:9px;padding:6px 10px;border-radius:999px;background:rgba(46,230,197,.11);border:1px solid rgba(46,230,197,.32);color:var(--teal);font-size:11.5px;text-align:center;font-weight:700}
 .message{padding:15px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);text-align:center;line-height:1.8;font-size:12.5px}
 .error{color:#ff9aa4;border-color:rgba(255,77,109,.45)}
 .table-wrap{overflow:auto;border-radius:12px;border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;min-width:540px}
 th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;font-size:12.5px}
-th{color:var(--green);background:rgba(10,19,32,.95);font-weight:700}
+th{color:var(--teal);background:rgba(10,19,32,.95);font-weight:700}
 td:first-child,th:first-child{text-align:right}
 .team-cell{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .team-cell img{width:22px;height:22px;object-fit:contain}
 .clickable-link{color:var(--text);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(46,230,197,.4);text-underline-offset:4px}
-.clickable-link:hover{color:var(--green)}
+.clickable-link:hover{color:var(--teal)}
 .entity-card{
  background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;
  display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -183,7 +246,7 @@ td:first-child,th:first-child{text-align:right}
 .entity-info img{width:36px;height:36px;object-fit:contain;flex-shrink:0}
 .entity-title{font-weight:700;font-size:13.5px;line-height:1.45}
 .entity-sub{color:var(--muted);font-size:11.5px;margin-top:2px}
-.pill{background:rgba(46,230,197,.12);color:var(--green);border:1px solid rgba(46,230,197,.3);padding:4px 9px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.pill{background:rgba(46,230,197,.12);color:var(--teal);border:1px solid rgba(46,230,197,.3);padding:4px 9px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
 
 .news-card{
  background:linear-gradient(165deg,rgba(21,36,58,.94),rgba(10,18,31,.98));
@@ -206,8 +269,20 @@ td:first-child,th:first-child{text-align:right}
 .news-card h3{margin:0 0 8px;line-height:1.55;font-size:14.5px;color:var(--text)}
 .news-card p{color:var(--muted);font-size:12.5px;line-height:1.7;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .news-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.news-card a{color:var(--green);font-size:12.5px;font-weight:700;text-decoration:none}
+.news-card a{color:var(--teal);font-size:12.5px;font-weight:700;text-decoration:none}
 .news-card a:hover{text-decoration:underline}
+
+/* Support Section */
+.support-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:10px}
+.support-card{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:15px}
+.support-form-row{display:flex;flex-direction:column;gap:8px;margin-bottom:11px}
+.support-form-row label{font-size:12px;font-weight:700;color:var(--gold)}
+.ticket-item{background:rgba(8,16,29,.85);border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:9px}
+.ticket-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:5px}
+.faq-item{border-bottom:1px solid var(--line);padding:10px 0}
+.faq-item:last-child{border-bottom:0}
+.faq-q{font-weight:700;font-size:13px;color:var(--text);margin-bottom:4px}
+.faq-a{font-size:12px;color:var(--muted)}
 
 .match-subtabs{
  display:flex;gap:6px;overflow-x:auto;padding:10px 4px;margin-top:12px;
@@ -218,7 +293,7 @@ td:first-child,th:first-child{text-align:right}
  padding:8px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;
  border-bottom:2px solid transparent;transition:color .2s,border-color .2s
 }
-.match-subtab.active,.match-subtab:hover{color:#fff;border-bottom-color:var(--green)}
+.match-subtab.active,.match-subtab:hover{color:#fff;border-bottom-color:var(--teal)}
 .match-subpanel{display:none;margin-top:12px}.match-subpanel.active{display:block}
 
 /* Pitch & Lineups Dual Layout */
@@ -277,44 +352,25 @@ td:first-child,th:first-child{text-align:right}
  background:rgba(5,12,22,.85);padding:0 5px;border-radius:999px
 }
 
-/* Compact Benches */
-.dual-benches{
- display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px
-}
-.bench-mini-card{
- background:rgba(9,18,32,.75);border:1px solid var(--line);border-radius:12px;padding:10px
-}
-.bench-mini-title{
- font-size:11.5px;font-weight:700;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between
-}
-.bench-mini-list{
- display:flex;flex-wrap:wrap;gap:4px
-}
+.dual-benches{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bench-mini-card{background:rgba(9,18,32,.75);border:1px solid var(--line);border-radius:12px;padding:10px}
+.bench-mini-title{font-size:11.5px;font-weight:700;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.bench-mini-list{display:flex;flex-wrap:wrap;gap:4px}
 .bench-chip{
  background:rgba(18,34,55,.8);border:1px solid var(--line);border-radius:7px;
  padding:3px 7px;font-size:10.5px;display:inline-flex;align-items:center;gap:4px;cursor:pointer
 }
-.bench-chip:hover{border-color:var(--green);color:var(--green)}
+.bench-chip:hover{border-color:var(--teal);color:var(--teal)}
 
 .form-strip{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
-.form-badge{
- display:inline-flex;align-items:center;justify-content:center;
- min-width:30px;height:28px;padding:0 7px;border-radius:999px;
- font-size:11.5px;font-weight:800
-}
+.form-badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:800}
 .form-w{background:rgba(16,185,129,.22);color:#34d399;border:1px solid rgba(52,211,153,.45)}
 .form-d{background:rgba(245,194,107,.2);color:var(--gold);border:1px solid rgba(245,194,107,.45)}
 .form-l{background:rgba(255,77,109,.2);color:#ff8f9f;border:1px solid rgba(255,77,109,.45)}
 
-.recent-five-grid{
- display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px
-}
-.recent-five-card{
- background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px
-}
-.recent-five-head{
- display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin-bottom:6px
-}
+.recent-five-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.recent-five-card{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px}
+.recent-five-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin-bottom:6px}
 .recent-five-head img{width:24px;height:24px;object-fit:contain}
 
 .compare-picker{
@@ -334,28 +390,18 @@ td:first-child,th:first-child{text-align:right}
 }
 .compare-head img{width:54px;height:54px;object-fit:contain;display:block;margin:0 auto 6px}
 
-.stats-card{
- background:linear-gradient(160deg,rgba(15,27,45,.95),rgba(9,16,28,.98));
- border:1px solid var(--line);border-radius:15px;padding:14px
-}
-.stats-teams-bar{
- display:flex;justify-content:space-between;align-items:center;gap:10px;
- padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line);
- font-size:12.5px;font-weight:700
-}
-.stats-team-home{color:var(--green);display:flex;align-items:center;gap:6px}
+.stats-card{background:linear-gradient(160deg,rgba(15,27,45,.95),rgba(9,16,28,.98));border:1px solid var(--line);border-radius:15px;padding:14px}
+.stats-teams-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700}
+.stats-team-home{color:var(--teal);display:flex;align-items:center;gap:6px}
 .stats-team-away{color:var(--gold);display:flex;align-items:center;gap:6px;text-align:left}
 .stats-teams-bar img{width:22px;height:22px;object-fit:contain}
 .stat-block{padding:10px 0;border-bottom:1px solid rgba(148,179,212,.1)}
 .stat-block:last-child{border-bottom:0;padding-bottom:2px}
 .stat-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:6px}
-.stat-val-home{text-align:right;color:var(--green)}
+.stat-val-home{text-align:right;color:var(--teal)}
 .stat-label{text-align:center;color:var(--muted);font-size:11.5px;font-weight:600}
 .stat-val-away{text-align:left;color:var(--gold)}
-.stat-bar-track{
- height:7px;border-radius:999px;background:rgba(255,255,255,.08);
- overflow:hidden;display:flex;gap:2px
-}
+.stat-bar-track{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;display:flex;gap:2px}
 .stat-bar-home{height:100%;background:linear-gradient(90deg,#10b981,#2ee6c5);border-radius:999px;transition:width .35s ease}
 .stat-bar-away{height:100%;background:linear-gradient(90deg,#eab308,#f5c26b);border-radius:999px;margin-right:auto;transition:width .35s ease}
 
@@ -367,63 +413,61 @@ td:first-child,th:first-child{text-align:right}
   repeating-linear-gradient(90deg,rgba(20,96,46,.32) 0px,rgba(20,96,46,.32) 48px,rgba(14,74,35,.32) 48px,rgba(14,74,35,.32) 96px);
  padding:16px;margin-top:12px
 }
-.live-stage-top{
- display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
- font-size:11.5px;margin-bottom:10px
-}
-.live-stage-pill{
- display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
- background:rgba(255,77,109,.18);border:1px solid rgba(255,77,109,.45);
- color:#ff9aa8;font-weight:800
-}
-.live-stage-field{
- border:1.5px solid rgba(255,255,255,.28);border-radius:12px;
- padding:14px 10px;text-align:center;background:rgba(5,12,22,.45)
-}
-.live-ball-pulse{
- display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--green);margin-top:8px
-}
+.live-stage-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;margin-bottom:10px}
+.live-stage-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,77,109,.18);border:1px solid rgba(255,77,109,.45);color:#ff9aa8;font-weight:800}
+.live-stage-field{border:1.5px solid rgba(255,255,255,.28);border-radius:12px;padding:14px 10px;text-align:center;background:rgba(5,12,22,.45)}
+.live-ball-pulse{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--teal);margin-top:8px}
 
 #detail,#profileModal{display:none;position:fixed;inset:0;background:rgba(2,5,11,.84);backdrop-filter:blur(6px);z-index:30;padding:12px;overflow:auto}
 #profileModal{z-index:40}
-.detail-box{max-width:950px;margin:20px auto;background:#0c1828;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.detail-box{max-width:960px;margin:20px auto;background:#0c1828;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
 .detail-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .profile-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(145deg,rgba(9,21,36,.95),rgba(17,36,58,.95));border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:14px}
 .profile-identity{display:flex;align-items:center;gap:13px}
-.profile-identity img{width:64px;height:64px;object-fit:cover;object-position:top center;background:#07101c;border-radius:50%;border:2px solid var(--green)}
+.profile-identity img{width:64px;height:64px;object-fit:cover;object-position:top center;background:#07101c;border-radius:50%;border:2px solid var(--teal)}
 .tv-screen{background:linear-gradient(145deg,rgba(9,21,36,.95),rgba(17,36,58,.95));border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:14px}
 .tv-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px}
 .tv-badge{background:rgba(255,77,109,.16);color:#ff8f9f;border:1px solid rgba(255,77,109,.4);padding:3px 10px;border-radius:999px;font-weight:700}
-.tv-badge.ft{background:rgba(46,230,197,.14);color:var(--green);border-color:rgba(46,230,197,.35)}
+.tv-badge.ft{background:rgba(46,230,197,.14);color:var(--teal);border-color:rgba(46,230,197,.35)}
 .detail-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:10px;margin:16px 0 10px}
 .detail-score img{width:50px;height:50px;object-fit:contain;display:block;margin:auto auto 6px}
 .detail-score strong{font-size:27px;font-weight:800;color:var(--gold)}
 .tv-meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
 .tv-ticker{margin-top:12px;background:rgba(5,9,17,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px}
-.detail-columns{display:grid;grid-template-columns:1fr;gap:11px}
 .detail-panel{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;line-height:1.85;font-size:12.5px;margin:8px 0}
 .player-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px;border-bottom:1px solid var(--line)}
 .player-row:last-child{border-bottom:0}
 .close{background:rgba(138,49,61,.85);border:1px solid rgba(255,120,136,.3);color:white;padding:8px 13px;border-radius:10px;font-size:12.5px}
+
 footer{
  margin-top:34px;text-align:center;padding:28px 16px;
- background:linear-gradient(180deg,rgba(7,13,23,.4),rgba(3,6,12,.96));
+ background:linear-gradient(180deg,rgba(7,13,23,.5),rgba(3,6,12,.97));
  border-top:1px solid var(--line);color:var(--muted);font-size:12px
 }
 footer .logo{justify-content:center;font-size:19px}
+.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0}
+.footer-links button{background:none;border:0;color:var(--teal);font-size:12px;font-weight:600;text-decoration:underline}
 .dev-credit{
  display:inline-block;margin:8px 0;padding:6px 14px;border-radius:999px;
  background:rgba(245,194,107,.1);border:1px solid rgba(245,194,107,.35);
  color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.4px
 }
+
+@media(max-width:780px){
+ .hero-showcase{grid-template-columns:1fr}
+ .hero-photo-stage{min-height:190px}
+ .support-grid{grid-template-columns:1fr}
+}
 @media(max-width:650px){
  header{padding:10px 4%}
- .logo{font-size:19px}
- .brand-mark{width:32px;height:32px}
+ .logo{font-size:18px}
+ .brand-mark{width:30px;height:30px}
  nav{width:100%;overflow:auto;flex-wrap:nowrap}
  nav button{white-space:nowrap}
- .single-photo-banner{height:200px}
- .hero{width:94%}.hero-copy h1{font-size:20px}.hero-copy p{font-size:11.5px}
+ .page-photo-banner{height:175px}
+ .hero-showcase{width:94%}
+ .hero-content{padding:16px}
+ .hero-content h1{font-size:20px}
  main{width:94%}.section{padding:13px}
  .compare-picker,.compare-head,.recent-five-grid,.dual-benches{grid-template-columns:1fr}
  .detail-box{padding:12px;margin:4px auto}
@@ -434,25 +478,41 @@ footer .logo{justify-content:center;font-size:19px}
 </style>
 </head>
 <body>
-<header>
- <div class="brand-group">
-  <div class="logo">
-   <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="نشان رسمی GoalZone">
-    <defs>
-     <linearGradient id="gzRing" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2ee6c5"/>
-      <stop offset="100%" stop-color="#f5c26b"/>
-     </linearGradient>
-    </defs>
-    <rect width="64" height="64" rx="18" fill="#0a1523" stroke="rgba(148,179,212,.22)" stroke-width="2"/>
-    <circle cx="32" cy="32" r="20" fill="none" stroke="url(#gzRing)" stroke-width="3.5"/>
-    <polygon points="32,19 43,26.5 39,40.5 25,40.5 21,26.5" fill="none" stroke="#f5c26b" stroke-width="2.4"/>
-    <circle cx="32" cy="31.5" r="4.5" fill="#2ee6c5"/>
-   </svg>
-   <span>GOAL<span>ZONE</span> ⚽</span>
-  </div>
-  <span class="top-makers">Developed by Hassan</span>
+
+<!-- Dual Calendar Top Strip: Jalali + Gregorian + Live Clock -->
+<div class="dual-date-bar" aria-label="تاریخ هجری شمسی و میلادی">
+ <div class="dual-date-badges">
+  <span class="date-chip jalali" id="jalaliDateBadge">🗓️ هجری شمسی: در حال محاسبه...</span>
+  <span class="date-chip gregorian" id="gregorianDateBadge">🌐 میلادی: در حال محاسبه...</span>
  </div>
+ <span id="liveClockBadge">🕒 ساعت: --:--</span>
+</div>
+
+<header>
+ <div class="header-top-row">
+  <div class="brand-group">
+   <div class="logo">
+    <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="نشان رسمی GoalZone">
+     <defs>
+      <linearGradient id="gzRing" x1="0" y1="0" x2="1" y2="1">
+       <stop offset="0%" stop-color="#2ee6c5"/>
+       <stop offset="100%" stop-color="#f5c26b"/>
+      </linearGradient>
+     </defs>
+     <rect width="64" height="64" rx="18" fill="#0a1523" stroke="rgba(148,179,212,.22)" stroke-width="2"/>
+     <circle cx="32" cy="32" r="20" fill="none" stroke="url(#gzRing)" stroke-width="3.5"/>
+     <polygon points="32,19 43,26.5 39,40.5 25,40.5 21,26.5" fill="none" stroke="#f5c26b" stroke-width="2.4"/>
+     <circle cx="32" cy="31.5" r="4.5" fill="#2ee6c5"/>
+    </svg>
+    <span>GOAL<span>ZONE</span> ⚽</span>
+   </div>
+   <span class="top-makers">Developed by Hassan</span>
+  </div>
+  <div class="header-search-box">
+   <input type="search" id="globalQuickSearch" placeholder="🔍 جستجوی سریع تیم یا لیگ در امروز...">
+  </div>
+ </div>
+
  <nav aria-label="منوی اصلی GoalZone">
   <button class="active" data-page="home">🏠 خانه</button>
   <button data-page="live">📺 زنده</button>
@@ -465,32 +525,52 @@ footer .logo{justify-content:center;font-size:19px}
   <button data-page="entities">🛡️ تیم‌ها</button>
   <button data-page="compare">⚖️ مقایسه</button>
   <button data-page="news">📰 اخبار</button>
+  <button class="support-nav-btn" data-page="support">🛟 پشتیبانی</button>
  </nav>
 </header>
 
-<section class="hero">
- <div class="hero-copy">
-  <h1>⚽ نتایج زنده، آمار و مسابقات فوتبال</h1>
-  <p>بررسی زنده مسابقات، جدول رده‌بندی لیگ‌های معتبر جهان، مقایسه تیم‌ها و آخرین اخبار ورزشی در <strong>GoalZone</strong></p>
+<!-- Main Top Showcase Banner (Inspired by Uploaded Image) -->
+<section class="hero-showcase" id="topShowcaseBanner">
+ <div class="hero-content">
+  <span class="hero-badge">⚡ GoalZone Live Hub · هجری شمسی &amp; میلادی</span>
+  <h1>دنیای فوتبال در یک قدمی تو ⚽</h1>
+  <p>نتایج زنده، اخبار، جدول لیگ‌ها، ترکیب رو‌در‌رو، مقایسه تیم‌ها و پشتیبانی در <strong>GoalZone</strong></p>
+  <div class="hero-cta-row">
+   <button class="btn primary" onclick="goPage('live')">📺 مشاهده مسابقات زنده</button>
+   <button class="btn" onclick="goPage('day-today')">📅 برنامه امروز</button>
+   <button class="btn" onclick="goPage('support')">🛟 پشتیبانی</button>
+  </div>
+ </div>
+ <div class="hero-photo-stage">
+  <img id="heroBannerImg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg/800px-Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg" alt="ستارگان فوتبال جهان در GoalZone">
+  <div class="hero-photo-caption" id="heroBannerCaption">⭐ ستارگان فوتبال · GoalZone</div>
  </div>
 </section>
 
 <main>
+<!-- HOME PAGE -->
 <section class="page active" id="page-home">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="home"></div>
-  <div class="section-head"><h2>🔥 بازی‌های مهم امروز</h2><button class="btn" onclick="goPage('day-today')">لیست کامل مسابقات امروز</button></div>
+  <div class="page-photo-slot" data-page-photo="home"></div>
+  <div class="section-head">
+   <h2>🔥 بازی‌های مهم امروز</h2>
+   <button class="btn" onclick="goPage('day-today')">لیست کامل مسابقات امروز</button>
+  </div>
   <div id="homeMatches" class="message">در حال بروزرسانی و دریافت مسابقات امروز...</div>
  </div>
  <div class="section" id="homeFavSection" style="display:none">
-  <div class="section-head"><h2>⭐ تیم‌های محبوب من</h2><button class="btn" onclick="goPage('entities')">مدیریت تیم‌ها</button></div>
+  <div class="section-head">
+   <h2>⭐ تیم‌های محبوب من</h2>
+   <button class="btn" onclick="goPage('entities')">مدیریت تیم‌ها</button>
+  </div>
   <div id="homeFavList" class="grid"></div>
  </div>
 </section>
 
+<!-- LIVE PAGE -->
 <section class="page" id="page-live">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="live"></div>
+  <div class="page-photo-slot" data-page-photo="live"></div>
   <div class="section-head">
    <h2>📺 نتایج و آمار زنده مسابقات</h2>
    <div class="actions">
@@ -506,9 +586,10 @@ footer .logo{justify-content:center;font-size:19px}
  </div>
 </section>
 
+<!-- YESTERDAY PAGE -->
 <section class="page" id="page-day-prev">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="day-prev"></div>
+  <div class="page-photo-slot" data-page-photo="day-prev"></div>
   <div class="section-head">
    <h2>⏮ نتایج مسابقات دیروز</h2>
    <div class="actions">
@@ -527,11 +608,12 @@ footer .logo{justify-content:center;font-size:19px}
  </div>
 </section>
 
+<!-- TODAY PAGE -->
 <section class="page" id="page-day-today">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="day-today"></div>
+  <div class="page-photo-slot" data-page-photo="day-today"></div>
   <div class="section-head">
-   <h2>📅 برنامه‌ مسابقات امروز</h2>
+   <h2>📅 برنامه مسابقات امروز</h2>
    <div class="actions">
     <select class="day-league-filter" data-target="today" aria-label="فیلتر لیگ امروز"><option value="all">همه لیگ‌ها</option></select>
     <select class="day-state-filter" data-target="today" aria-label="فیلتر وضعیت امروز">
@@ -548,9 +630,10 @@ footer .logo{justify-content:center;font-size:19px}
  </div>
 </section>
 
+<!-- TOMORROW PAGE -->
 <section class="page" id="page-day-next">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="day-next"></div>
+  <div class="page-photo-slot" data-page-photo="day-next"></div>
   <div class="section-head">
    <h2>⏭ برنامه مسابقات فردا</h2>
    <div class="actions">
@@ -569,11 +652,12 @@ footer .logo{justify-content:center;font-size:19px}
  </div>
 </section>
 
+<!-- CUSTOM DAY PAGE -->
 <section class="page" id="page-day-custom">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="day-custom"></div>
+  <div class="page-photo-slot" data-page-photo="day-custom"></div>
   <div class="section-head">
-   <h2>🗓️ تقویم و انتخاب تاریخ</h2>
+   <h2>🗓️ تقویم و انتخاب تاریخ (شمسی و میلادی)</h2>
    <div class="actions">
     <input type="date" id="customDatePicker" aria-label="انتخاب تاریخ مسابقه">
     <select class="day-league-filter" data-target="custom" aria-label="فیلتر لیگ روز دلخواه"><option value="all">همه لیگ‌ها</option></select>
@@ -591,27 +675,30 @@ footer .logo{justify-content:center;font-size:19px}
  </div>
 </section>
 
+<!-- LEAGUES STANDINGS PAGE -->
 <section class="page" id="page-leagues">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="leagues"></div>
+  <div class="page-photo-slot" data-page-photo="leagues"></div>
   <div class="section-head"><h2>🏆 جدول رده‌بندی لیگ‌ها</h2><select id="leagueSelect" aria-label="انتخاب لیگ برای جدول"></select></div>
   <button class="btn primary" id="standingsBtn">مشاهده جدول</button>
   <div id="leagueData" class="message" style="margin-top:14px">یک لیگ را برای مشاهده جدول انتخاب کنید.</div>
  </div>
 </section>
 
+<!-- TOP SCORERS PAGE -->
 <section class="page" id="page-scorers">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="scorers"></div>
+  <div class="page-photo-slot" data-page-photo="scorers"></div>
   <div class="section-head"><h2>🥇 آقای گل و جدول گل‌زنان</h2><select id="scorerLeague" aria-label="انتخاب لیگ برای گل‌زنان"></select></div>
   <button class="btn primary" id="scorersBtn">مشاهده گل‌زنان</button>
   <div id="scorerData" class="message" style="margin-top:14px">یک لیگ را برای دریافت آمار گل‌زنان انتخاب کنید.</div>
  </div>
 </section>
 
+<!-- TEAMS & PLAYERS PAGE -->
 <section class="page" id="page-entities">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="entities"></div>
+  <div class="page-photo-slot" data-page-photo="entities"></div>
   <div class="section-head">
    <h2>🛡️ اطلاعات تیم‌ها و بازیکنان</h2>
    <div class="actions">
@@ -620,15 +707,16 @@ footer .logo{justify-content:center;font-size:19px}
     <button class="btn primary" id="loadEntitiesBtn">بارگذاری تیم‌ها</button>
    </div>
   </div>
-  <p class="muted">برای مشاهده ترکیب، آمار و آخرین نتایج، روی تیم یا بازیکن کلیک کنید.</p>
+  <p class="muted">برای مشاهده ترکیب، آمار ۵ بازی اخیر و لیست بازیکنان، روی تیم یا بازیکن کلیک کنید.</p>
   <div id="favoriteTeamsBox" style="margin-bottom:12px"></div>
   <div id="entitiesData" class="message">در حال دریافت لیست تیم‌ها...</div>
  </div>
 </section>
 
+<!-- COMPARE TEAMS PAGE -->
 <section class="page" id="page-compare">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="compare"></div>
+  <div class="page-photo-slot" data-page-photo="compare"></div>
   <div class="section-head">
    <h2>⚖️ مقایسه تخصصی دو تیم (بین تمام لیگ‌ها)</h2>
    <span class="muted">مقایسه دو تیم دلخواه از یک یا دو لیگ مختلف</span>
@@ -650,18 +738,103 @@ footer .logo{justify-content:center;font-size:19px}
  </div>
 </section>
 
+<!-- NEWS PAGE -->
 <section class="page" id="page-news">
  <div class="section">
-  <div class="single-photo-slot" data-page-photo="news"></div>
-  <div class="section-head"><h2>📰 تازه ترین اخبار فوتبال</h2><button class="btn" id="refreshNews">بروزرسانی اخبار</button></div>
+  <div class="page-photo-slot" data-page-photo="news"></div>
+  <div class="section-head"><h2>📰 تازه‌ترین اخبار فوتبال</h2><button class="btn" id="refreshNews">بروزرسانی اخبار</button></div>
   <div id="newsData" class="news-grid"><div class="message">در حال بارگذاری اخبار جدید...</div></div>
+ </div>
+</section>
+
+<!-- SUPPORT PAGE -->
+<section class="page" id="page-support">
+ <div class="section">
+  <div class="page-photo-slot" data-page-photo="support"></div>
+  <div class="section-head">
+   <h2>🛟 مرکز پشتیبانی GoalZone</h2>
+   <span class="pill">پاسخ‌گویی و ثبت گزارش</span>
+  </div>
+  <p class="muted">اگر مشکلی در نمایش نتایج، تاریخ‌ها، جدول لیگ‌ها یا ترکیب تیم‌ها دیدید یا پیشنهادی دارید، پیام خود را ثبت کنید.</p>
+
+  <div class="support-grid">
+   <div class="support-card">
+    <h3>✉️ ثبت پیام یا گزارش خطا</h3>
+    <form id="supportTicketForm">
+     <div class="support-form-row">
+      <label for="supportName">نام یا نام مستعار</label>
+      <input type="text" id="supportName" placeholder="مثلاً حسن" required>
+     </div>
+     <div class="support-form-row">
+      <label for="supportCategory">موضوع پشتیبانی</label>
+      <select id="supportCategory">
+       <option value="نتایج و تقویم">نتایج زنده و تقویم روزها</option>
+       <option value="ترکیب و آمار">ترکیب تیم‌ها و آمار بازی</option>
+       <option value="جدول و گل‌زنان">جدول لیگ‌ها و آقای گل</option>
+       <option value="پیشنهاد و همکاری">پیشنهاد، تبلیغات یا همکاری</option>
+      </select>
+     </div>
+     <div class="support-form-row">
+      <label for="supportMessage">شرح پیام یا مشکل</label>
+      <textarea id="supportMessage" rows="4" placeholder="توضیح دهید چه بخشی نیاز به بررسی یا بهبود دارد..." required></textarea>
+     </div>
+     <div class="actions">
+      <button type="submit" class="btn primary">ارسال و ثبت پیام</button>
+      <button type="button" class="btn" id="clearTicketsBtn">پاک کردن لیست پیام‌ها</button>
+     </div>
+    </form>
+
+    <div style="margin-top:16px">
+     <h3>📋 پیام‌های ثبت‌شده شما</h3>
+     <div id="supportTicketsList"></div>
+    </div>
+   </div>
+
+   <div class="support-card">
+    <h3>❓ سوالات پرتکرار (FAQ)</h3>
+    <div class="faq-item">
+     <div class="faq-q">چرا نتایج در برخی ساعات به‌صورت زنده بروز می‌شوند؟</div>
+     <div class="faq-a">وضعیت مسابقات بر اساس فید رسمی مسابقات و ساعت برگزاری هر بازی در همان روز تغییر می‌کند.</div>
+    </div>
+    <div class="faq-item">
+     <div class="faq-q">تاریخ‌ها چطور نمایش داده می‌شوند؟</div>
+     <div class="faq-a">در نوار بالای صفحه و بخش تقویم، هم تاریخ هجری شمسی و هم تاریخ میلادی کنار هم نمایش داده می‌شوند.</div>
+    </div>
+    <div class="faq-item">
+     <div class="faq-q">چطور تیم محبوبم را ذخیره کنم؟</div>
+     <div class="faq-a">وارد بخش «تیم‌ها» یا روی نام هر تیم کلیک کنید تا پروفایل تیم باز شود و آن را به محبوب‌ها اضافه کنید.</div>
+    </div>
+    <div class="faq-item">
+     <div class="faq-q">راه‌های ارتباطی و پشتیبانی مستقیم</div>
+     <div class="faq-a">توسعه‌دهنده و پشتیبانی پروژه: <b>Developed by Hassan</b> — مخزن GitHub Pages رسمی GoalZone.</div>
+    </div>
+   </div>
+  </div>
  </div>
 </section>
 </main>
 
-<div id="detail" role="dialog" aria-modal="true" aria-label="آمار و گزارش مسابقه"><div class="detail-box"><div class="detail-top"><strong style="color:var(--green)">📺 مرکز بازی و گزارش زنده</strong><button class="close" id="closeDetail">بستن ✕</button></div><div id="detailData" class="message" style="margin-top:14px">در حال بارگذاری مسابقه...</div></div></div>
+<!-- Match Detail Modal -->
+<div id="detail" role="dialog" aria-modal="true" aria-label="آمار و گزارش مسابقه">
+ <div class="detail-box">
+  <div class="detail-top">
+   <strong style="color:var(--teal)">📺 مرکز بازی و گزارش زنده</strong>
+   <button class="close" id="closeDetail">بستن ✕</button>
+  </div>
+  <div id="detailData" class="message" style="margin-top:14px">در حال بارگذاری مسابقه...</div>
+ </div>
+</div>
 
-<div id="profileModal" role="dialog" aria-modal="true" aria-label="پروفایل اختصاصی"><div class="detail-box"><div class="detail-top"><strong id="profileModalTitle" style="color:var(--gold)">🛡️ پروفایل اختصاصی</strong><button class="close" id="closeProfile">بستن ✕</button></div><div id="profileData" class="message" style="margin-top:14px">در حال دریافت اطلاعات...</div></div></div>
+<!-- Team / Player Profile Modal -->
+<div id="profileModal" role="dialog" aria-modal="true" aria-label="پروفایل اختصاصی">
+ <div class="detail-box">
+  <div class="detail-top">
+   <strong id="profileModalTitle" style="color:var(--gold)">🛡️ پروفایل اختصاصی</strong>
+   <button class="close" id="closeProfile">بستن ✕</button>
+  </div>
+  <div id="profileData" class="message" style="margin-top:14px">در حال دریافت اطلاعات...</div>
+ </div>
+</div>
 
 <footer>
  <div class="logo">
@@ -674,22 +847,68 @@ footer .logo{justify-content:center;font-size:19px}
   <span>GOAL<span>ZONE</span> ⚽</span>
  </div>
  <div class="dev-credit">💻 Developed by Hassan</div>
+ <div class="footer-links">
+  <button type="button" onclick="goPage('home')">خانه</button>
+  <button type="button" onclick="goPage('leagues')">جدول لیگ‌ها</button>
+  <button type="button" onclick="goPage('news')">اخبار</button>
+  <button type="button" onclick="goPage('support')">پشتیبانی</button>
+ </div>
  <p>مرکز نتایج زنده، ترکیب رو‌در‌رو، جدول لیگ‌ها و اخبار فوتبال جهانی.</p>
- <p>© 2026 GoalZone</p>
+ <p id="footerDualDate">© 2026 GoalZone</p>
 </footer>
 
 <script>
 "use strict";
+
+/* ============================================================================
+ * GoalZone Core Configuration & Constants
+ * ============================================================================ */
 const API = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const TABLE_API = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const FAV_STORAGE_KEY = "goalzone_fav_teams_v1";
+const SUPPORT_STORAGE_KEY = "goalzone_support_tickets_v1";
+
+const FALLBACK_SVG_BANNER =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#09192c"/>
+          <stop offset="55%" stop-color="#0e2c46"/>
+          <stop offset="100%" stop-color="#071322"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="320" fill="url(#bg)"/>
+      <circle cx="630" cy="160" r="105" fill="none" stroke="#2ee6c5" stroke-opacity=".25" stroke-width="4"/>
+      <circle cx="630" cy="160" r="32" fill="none" stroke="#f5c26b" stroke-opacity=".35" stroke-width="3"/>
+      <text x="48" y="135" fill="#2ee6c5" font-family="Tahoma,Arial,sans-serif" font-size="34" font-weight="bold">GOALZONE</text>
+      <text x="48" y="182" fill="#f4f7fb" font-family="Tahoma,Arial,sans-serif" font-size="22">دنیای فوتبال در یک قدمی تو</text>
+      <text x="48" y="220" fill="#f5c26b" font-family="Tahoma,Arial,sans-serif" font-size="16">نتایج زنده · جدول لیگ‌ها · ترکیب تیم‌ها · اخبار</text>
+    </svg>`
+  );
 
 const PHOTO_POOL = [
-  { label: "⭐ Cristiano Ronaldo", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg/800px-Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg" },
-  { label: "⭐ Zinedine Zidane", img: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" },
-  { label: "⭐ Ronaldinho", img: "https://cdn.britannica.com/22/278122-050-25BC1EA1/Ronaldinho-barcelona-UEFA-champions-league-final-barcelona-arsenal-stade-de-france-may-17-2006.jpg" },
-  { label: "⭐ Lionel Messi", img: "https://upload.wikimedia.org/wikipedia/commons/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" },
-  { label: "⭐ Kylian Mbappé", img: "https://upload.wikimedia.org/wikipedia/commons/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" }
+  {
+    label: "⭐ ستارگان فوتبال جهان · GoalZone",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg/800px-Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg"
+  },
+  {
+    label: "🏆 اسطوره‌های زمین سبز · Zinedine Zidane",
+    img: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  {
+    label: "⚡ جادوگر فوتبال · Ronaldinho",
+    img: "https://cdn.britannica.com/22/278122-050-25BC1EA1/Ronaldinho-barcelona-UEFA-champions-league-final-barcelona-arsenal-stade-de-france-may-17-2006.jpg"
+  },
+  {
+    label: "⚽ قهرمان جهان · Lionel Messi",
+    img: "https://upload.wikimedia.org/wikipedia/commons/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  {
+    label: "🔥 سرعت و گلزنی · Kylian Mbappé",
+    img: "https://upload.wikimedia.org/wikipedia/commons/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  }
 ];
 
 const leagues = [
@@ -725,6 +944,57 @@ let loadedEntityLeague = "", cachedEntityTeams = [];
 let compareTeamsA = [], compareTeamsB = [];
 let currentActivePage = "home";
 
+/* ============================================================================
+ * Dual Calendar Helpers (Jalali / Solar Hijri + Gregorian)
+ * ============================================================================ */
+function formatDualDate(dateObj = new Date()){
+  const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+  if(Number.isNaN(d.getTime())) return { jalali: "", gregorian: "", combined: "" };
+  let jalali = "";
+  let gregorian = "";
+  try{
+    jalali = d.toLocaleDateString("fa-IR-u-ca-persian", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  }catch(e){
+    jalali = d.toLocaleDateString("fa-IR", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+  }
+  try{
+    gregorian = d.toLocaleDateString("en-GB", {
+      weekday: "short",
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+  }catch(e){
+    gregorian = d.toISOString().slice(0, 10);
+  }
+  return {
+    jalali,
+    gregorian,
+    combined: `هجری شمسی: ${jalali} | میلادی: ${gregorian}`
+  };
+}
+
+function updateDualCalendarUI(){
+  const now = new Date();
+  const info = formatDualDate(now);
+  const jEl = document.getElementById("jalaliDateBadge");
+  const gEl = document.getElementById("gregorianDateBadge");
+  const cEl = document.getElementById("liveClockBadge");
+  const fEl = document.getElementById("footerDualDate");
+  if(jEl) jEl.textContent = `🗓️ هجری شمسی: ${info.jalali}`;
+  if(gEl) gEl.textContent = `🌐 میلادی: ${info.gregorian}`;
+  if(cEl) cEl.textContent = `🕒 ساعت: ${now.toLocaleTimeString("fa-IR", {hour:"2-digit", minute:"2-digit", second:"2-digit"})}`;
+  if(fEl) fEl.textContent = `© 2026 GoalZone · ${info.jalali} (${info.gregorian})`;
+}
+
+/* ============================================================================
+ * Text & Security Helpers
+ * ============================================================================ */
 function esc(v){
   return String(v ?? "").replace(/[&<>"']/g, ch => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
@@ -733,6 +1003,24 @@ function esc(v){
 
 function normName(v){
   return String(v ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+/* ============================================================================
+ * Photos & Banners (Guaranteed Fallback)
+ * ============================================================================ */
+function attachResilientImage(imgEl, primaryUrl, fallbackUrl = FALLBACK_SVG_BANNER){
+  if(!imgEl) return;
+  let idx = 0;
+  const candidates = [primaryUrl, ...PHOTO_POOL.map(p => p.img), fallbackUrl].filter(Boolean);
+  imgEl.onerror = () => {
+    idx++;
+    if(idx < candidates.length){
+      imgEl.src = candidates[idx];
+    }else{
+      imgEl.onerror = null;
+    }
+  };
+  imgEl.src = candidates[0];
 }
 
 function shuffledPhotos(list){
@@ -744,15 +1032,34 @@ function shuffledPhotos(list){
   return arr;
 }
 
-function renderRandomPhotosPerPage(){
-  const slots = [...document.querySelectorAll(".single-photo-slot")];
+function renderPhotosAndHero(){
   const deck = shuffledPhotos(PHOTO_POOL);
+  const heroImg = document.getElementById("heroBannerImg");
+  const heroCap = document.getElementById("heroBannerCaption");
+  if(heroImg && deck[0]){
+    attachResilientImage(heroImg, deck[0].img);
+    if(heroCap) heroCap.textContent = deck[0].label;
+  }
+
+  const slots = [...document.querySelectorAll(".page-photo-slot")];
   slots.forEach((slot, idx) => {
-    const item = deck[idx % deck.length];
-    slot.innerHTML = `<div class="single-photo-banner"><img src="${esc(item.img)}" alt="${esc(item.label)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[0].img)}'"><div class="single-photo-caption">${esc(item.label)}</div></div>`;
+    const item = deck[idx % deck.length] || PHOTO_POOL[0];
+    slot.innerHTML = `
+      <div class="page-photo-banner">
+        <img alt="${esc(item.label)}" loading="lazy">
+        <div class="page-photo-caption">
+          <span>${esc(item.label)}</span>
+          <span style="color:var(--teal)">GoalZone</span>
+        </div>
+      </div>`;
+    const imgEl = slot.querySelector("img");
+    attachResilientImage(imgEl, item.img);
   });
 }
 
+/* ============================================================================
+ * Navigation & Page Switching
+ * ============================================================================ */
 function goPage(name){
   currentActivePage = name;
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
@@ -769,9 +1076,13 @@ function goPage(name){
   if(name === "news") loadNews(false);
   if(name === "entities") loadEntitiesTab();
   if(name === "compare") initCompareTab();
+  if(name === "support") renderSupportTickets();
 }
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => goPage(b.dataset.page)));
 
+/* ============================================================================
+ * Network & Caching Layer
+ * ============================================================================ */
 async function api(url, ttl = 60000){
   const old = cache.get(url);
   if(old && Date.now() - old.time < ttl) return old.data;
@@ -787,6 +1098,9 @@ async function api(url, ttl = 60000){
   try{ return await request; } finally{ inFlight.delete(url); }
 }
 
+/* ============================================================================
+ * Favorites & Support Tickets Storage
+ * ============================================================================ */
 function loadFavTeams(){
   try{ return JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]"); }catch(e){ return []; }
 }
@@ -822,6 +1136,33 @@ function renderHomeFavorites(){
   </div>`).join("");
 }
 
+function loadSupportTickets(){
+  try{ return JSON.parse(localStorage.getItem(SUPPORT_STORAGE_KEY) || "[]"); }catch(e){ return []; }
+}
+function saveSupportTickets(items){
+  try{ localStorage.setItem(SUPPORT_STORAGE_KEY, JSON.stringify(items.slice(0, 30))); }catch(e){}
+}
+function renderSupportTickets(){
+  const box = document.getElementById("supportTicketsList");
+  if(!box) return;
+  const tickets = loadSupportTickets();
+  if(!tickets.length){
+    box.innerHTML = '<div class="message">هنوز پیامی در این مرورگر ثبت نشده است.</div>';
+    return;
+  }
+  box.innerHTML = tickets.map(tk => `
+    <div class="ticket-item">
+      <div class="ticket-meta">
+        <span><b>${esc(tk.name)}</b> · <span style="color:var(--gold)">${esc(tk.category)}</span></span>
+        <span>${esc(tk.dateLabel)}</span>
+      </div>
+      <div style="font-size:12.5px">${esc(tk.message)}</div>
+    </div>`).join("");
+}
+
+/* ============================================================================
+ * Date & Match Formatting Helpers
+ * ============================================================================ */
 function localDate(offset = 0){
   const d = new Date();
   d.setDate(d.getDate() + offset);
@@ -835,12 +1176,15 @@ function isoDateInput(offset = 0){
 function dateText(offset = 0){
   const d = new Date();
   d.setDate(d.getDate() + offset);
-  return d.toLocaleDateString("fa-IR", {weekday:"long", year:"numeric", month:"long", day:"numeric"});
+  const info = formatDualDate(d);
+  return `${info.jalali}  |  ${info.gregorian}`;
 }
 function formatYyyymmddFa(yyyymmdd){
   const y = Number(yyyymmdd.slice(0, 4)), m = Number(yyyymmdd.slice(4, 6)) - 1, day = Number(yyyymmdd.slice(6, 8));
   const d = new Date(y, m, day);
-  return Number.isNaN(d.getTime()) ? yyyymmdd : d.toLocaleDateString("fa-IR", {weekday:"long", year:"numeric", month:"long", day:"numeric"});
+  if(Number.isNaN(d.getTime())) return yyyymmdd;
+  const info = formatDualDate(d);
+  return `${info.jalali}  |  ${info.gregorian}`;
 }
 function timeText(v){
   if(!v) return "نامشخص";
@@ -932,6 +1276,9 @@ function message(id, text, error = false){
   document.getElementById(id).innerHTML = `<div class="message ${error ? "error" : ""}">${esc(text)}</div>`;
 }
 
+/* ============================================================================
+ * Day Pages & Live Scoreboard
+ * ============================================================================ */
 function renderDayTarget(target){
   const box = document.getElementById("dayData-" + target);
   if(!box) return;
@@ -1027,6 +1374,9 @@ async function loadLive(forceFresh = false){
   }
 }
 
+/* ============================================================================
+ * Standings & Top Scorers
+ * ============================================================================ */
 function fillLeagues(){
   const html = leagues.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join("");
   document.getElementById("leagueSelect").innerHTML = html;
@@ -1173,6 +1523,9 @@ async function loadScorers(){
   await loadScorersInto("scorerData", league);
 }
 
+/* ============================================================================
+ * Match Stats, Recent Form, Lineups & Pitch Rendering
+ * ============================================================================ */
 function numericStatValue(val){
   const n = parseFloat(String(val ?? "").replace(/[^\d.]/g, ""));
   return Number.isFinite(n) ? n : 0;
@@ -1403,7 +1756,6 @@ function avatarCircleHTML(name, jersey, photoUrl, size = 40, borderCss = "2px so
   </div>`;
 }
 
-// Single Full Field Face-To-Face Layout
 function renderDualPitchField(team1, team2){
   const renderTeamLines = (players, isReversed = false) => {
     if(!players.length) return '<div class="muted" style="text-align:center;padding:15px">ترکیب ثبت نشده</div>';
@@ -1446,8 +1798,6 @@ function renderDualPitchField(team1, team2){
   return `
     <div class="full-pitch-container">
       <div class="pitch-center-circle"></div>
-      
-      <!-- Home Team (Top Half) -->
       <div class="pitch-half-team">
         <div class="pitch-half-header">
           <span>🛡️ ${esc(team1.name)} (${esc(team1.formation || "۴-۲-۳-۱")})</span>
@@ -1455,10 +1805,7 @@ function renderDualPitchField(team1, team2){
         </div>
         ${renderTeamLines(team1.xi, false)}
       </div>
-
       <div style="height:25px"></div>
-
-      <!-- Away Team (Bottom Half) -->
       <div class="pitch-half-team">
         ${renderTeamLines(team2.xi, true)}
         <div class="pitch-half-header" style="margin-top:6px">
@@ -1467,8 +1814,6 @@ function renderDualPitchField(team1, team2){
         </div>
       </div>
     </div>
-
-    <!-- Dual Mini Benches -->
     <div class="dual-benches">
       ${renderBenchMini(team1.name, team1.bench)}
       ${renderBenchMini(team2.name, team2.bench)}
@@ -1574,6 +1919,9 @@ function renderFormBadges(formList){
   }).join("")}</div>`;
 }
 
+/* ============================================================================
+ * Teams Directory & Head-to-Head Comparison
+ * ============================================================================ */
 function renderFavoriteTeamsBar(){
   const box = document.getElementById("favoriteTeamsBox");
   if(!box) return;
@@ -1852,6 +2200,9 @@ async function renderTeamComparison(){
   }
 }
 
+/* ============================================================================
+ * Team & Player Modals
+ * ============================================================================ */
 function closeProfileModal(){ document.getElementById("profileModal").style.display = "none"; }
 
 async function openTeamProfile(teamId, leagueId = "eng.1"){
@@ -2058,7 +2409,7 @@ async function openPlayerProfile(meta){
   box.innerHTML = `
     <div class="profile-head">
       <div class="profile-identity">
-        ${avatarCircleHTML(name, extraJersey, photoUrl, 60, "2px solid var(--green)")}
+        ${avatarCircleHTML(name, extraJersey, photoUrl, 60, "2px solid var(--teal)")}
         <div>
           <h3 style="margin:0 0 4px">🏃 ${esc(name)}</h3>
           <div class="muted">${esc(extraTeam || "فوتبال")}${extraPos ? ` · ${esc(extraPos)}` : ""}</div>
@@ -2073,6 +2424,9 @@ async function openPlayerProfile(meta){
   `;
 }
 
+/* ============================================================================
+ * Match Detail Modal & Live Commentary
+ * ============================================================================ */
 function clearDetailTimer(){ if(detailTimer){ clearInterval(detailTimer); detailTimer = null; } }
 function closeDetailModal(){ clearDetailTimer(); currentDetailContext = null; document.getElementById("detail").style.display = "none"; }
 
@@ -2223,6 +2577,9 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false, prefer
   }
 }
 
+/* ============================================================================
+ * News Feed
+ * ============================================================================ */
 function newsImageUrl(item){
   const list = [
     ...(Array.isArray(item?.images) ? item.images : []),
@@ -2274,16 +2631,16 @@ async function loadNews(bypassCache = false){
   try{
     const articles = await fetchNewsFeed(bypassCache);
     if(!articles.length){ box.innerHTML = '<div class="message">خبر جدیدی موجود نیست.</div>'; return; }
-    box.innerHTML = articles.map(item => {
+    box.innerHTML = articles.map((item, idx) => {
       const title = item.headline || item.title || "خبر ورزشی";
       const description = item.description || item.summary || "";
-      const imgUrl = newsImageUrl(item);
+      const imgUrl = newsImageUrl(item) || PHOTO_POOL[idx % PHOTO_POOL.length].img;
       const tag = detectNewsTag(item);
       const link = item.links?.web?.href || item.link || item.url || "";
       const safe = typeof link === "string" && /^https?:\/\//i.test(link) ? link : "";
       return `<article class="news-card">
         <div class="news-thumb-wrap">
-          <img class="news-thumb" src="${esc(imgUrl || PHOTO_POOL[0].img)}" alt="${esc(title)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[0].img)}'">
+          <img class="news-thumb" src="${esc(imgUrl)}" alt="${esc(title)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[idx % PHOTO_POOL.length].img)}'">
         </div>
         <div class="news-body">
           <span class="news-tag">⚽ ${esc(tag)}</span>
@@ -2301,6 +2658,9 @@ async function loadNews(bypassCache = false){
   }
 }
 
+/* ============================================================================
+ * Event Listeners & Initialization
+ * ============================================================================ */
 document.addEventListener("click", e => {
   const subTabBtn = e.target.closest("[data-match-tab]");
   if(subTabBtn){
@@ -2356,6 +2716,21 @@ document.querySelectorAll(".day-league-filter, .day-state-filter").forEach(el =>
 document.querySelectorAll(".day-search-input").forEach(el => {
   el.addEventListener("input", () => renderDayTarget(el.dataset.target));
 });
+
+const globalSearchEl = document.getElementById("globalQuickSearch");
+if(globalSearchEl){
+  globalSearchEl.addEventListener("input", () => {
+    const val = globalSearchEl.value;
+    const todaySearch = document.querySelector('.day-search-input[data-target="today"]');
+    if(todaySearch) todaySearch.value = val;
+    if(currentActivePage !== "day-today" && val.trim().length > 0){
+      goPage("day-today");
+    }else if(currentActivePage === "day-today"){
+      renderDayTarget("today");
+    }
+  });
+}
+
 document.getElementById("customDatePicker").addEventListener("change", loadCustomDayPage);
 document.getElementById("liveFilter").addEventListener("change", () => loadLive(false));
 document.getElementById("refreshLive").addEventListener("click", () => loadLive(true));
@@ -2380,14 +2755,48 @@ document.getElementById("detail").addEventListener("click", e => { if(e.target.i
 document.getElementById("closeProfile").addEventListener("click", closeProfileModal);
 document.getElementById("profileModal").addEventListener("click", e => { if(e.target.id === "profileModal") closeProfileModal(); });
 
-renderRandomPhotosPerPage();
+const supportForm = document.getElementById("supportTicketForm");
+if(supportForm){
+  supportForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const nameVal = (document.getElementById("supportName")?.value || "").trim();
+    const catVal = document.getElementById("supportCategory")?.value || "پیشنهاد و همکاری";
+    const msgVal = (document.getElementById("supportMessage")?.value || "").trim();
+    if(!nameVal || !msgVal) return;
+    const list = loadSupportTickets();
+    const dInfo = formatDualDate(new Date());
+    list.unshift({
+      name: nameVal,
+      category: catVal,
+      message: msgVal,
+      dateLabel: `${dInfo.jalali} (${dInfo.gregorian})`
+    });
+    saveSupportTickets(list);
+    document.getElementById("supportMessage").value = "";
+    renderSupportTickets();
+  });
+}
+
+const clearTicketsBtn = document.getElementById("clearTicketsBtn");
+if(clearTicketsBtn){
+  clearTicketsBtn.addEventListener("click", () => {
+    saveSupportTickets([]);
+    renderSupportTickets();
+  });
+}
+
+updateDualCalendarUI();
+renderPhotosAndHero();
 fillLeagues();
+renderSupportTickets();
 document.getElementById("customDatePicker").value = isoDateInput(0);
 renderHomeFavorites();
 loadDayPage("today", localDate(0), dateText(0));
 loadLive(false);
 loadNews(false);
 initCompareTab();
+
+setInterval(updateDualCalendarUI, 1000);
 setInterval(() => {
   if(currentActivePage === "live") loadLive(true);
 }, 8000);
