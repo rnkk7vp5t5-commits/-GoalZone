@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#060d18">
 <meta name="description" content="GoalZone | دنیای فوتبال در یک قدمی تو — نتایج زنده، جدول لیگ‌ها، گل‌زنان، مقایسه تیم‌ها، ترکیب رو‌در‌رو، اخبار و پشتیبانی - Developed by Hassan">
 <link rel="canonical" href="https://rnkk7vp5t5-commits.github.io/-GoalZone/">
@@ -41,9 +41,10 @@
 
 * {
   box-sizing: border-box;
+  touch-action: manipulation;
 }
 
-body {
+html, body {
   margin: 0;
   background:
     radial-gradient(circle at 15% 0%, rgba(34, 197, 94, 0.11), transparent 42%),
@@ -55,6 +56,9 @@ body {
   font-size: 13px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  touch-action: pan-x pan-y;
+  overflow-x: hidden;
 }
 
 button,
@@ -115,7 +119,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 25;
-  background: rgba(7, 15, 27, 0.95);
+  background: rgba(7, 15, 27, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -288,11 +292,11 @@ nav button.support-nav-btn {
   color: #ff9aa8;
 }
 
-/* Main Top Showcase Hero Banner (Ultra-HD / 4K High-Res Source) */
+/* Main Top Showcase Hero Banner (Placed after matches on Home so matches sit right below header) */
 .hero-banner {
   width: 95%;
   max-width: 1440px;
-  margin: 12px auto;
+  margin: 14px auto 12px;
   position: relative;
   border-radius: 18px;
   overflow: hidden;
@@ -300,10 +304,10 @@ nav button.support-nav-btn {
   background:
     linear-gradient(90deg, rgba(4, 10, 19, 0.96) 0%, rgba(7, 20, 38, 0.78) 50%, rgba(5, 12, 24, 0.45) 100%),
     url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=3840&q=100") center 35%/cover no-repeat;
-  min-height: 192px;
+  min-height: 170px;
   display: flex;
   align-items: center;
-  padding: 22px 26px;
+  padding: 20px 24px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
@@ -317,23 +321,23 @@ nav button.support-nav-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--teal);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .hero-inner h1 {
   margin: 0 0 6px;
-  font-size: clamp(20px, 3vw, 30px);
+  font-size: clamp(19px, 2.8vw, 28px);
   font-weight: 900;
   color: #fff;
 }
 
 .hero-inner p {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   color: #cbd8e8;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .hero-cta {
@@ -343,7 +347,7 @@ nav button.support-nav-btn {
   background: linear-gradient(135deg, #22c55e, #16a34a);
   color: #041a0d;
   border: 0;
-  padding: 8px 15px;
+  padding: 7px 14px;
   border-radius: 999px;
   font-weight: 800;
   font-size: 12px;
@@ -358,11 +362,11 @@ nav button.support-nav-btn {
   margin-right: 8px;
 }
 
-/* 3-Column Dashboard Shell */
+/* 3-Column Dashboard Shell starting right below header */
 .dashboard-shell {
   width: 95%;
   max-width: 1440px;
-  margin: 0 auto 20px;
+  margin: 10px auto 16px;
   display: grid;
   grid-template-columns: 280px 1fr 295px;
   gap: 12px;
@@ -439,7 +443,7 @@ nav button.support-nav-btn {
   text-decoration: underline;
 }
 
-/* Tighter spacing between teams & score */
+/* Close-together team matchup rows (no wide left-right stretch) */
 .mini-match-row {
   display: flex;
   align-items: center;
@@ -460,27 +464,20 @@ nav button.support-nav-btn {
 }
 
 .mini-team {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
   font-size: 11.5px;
   font-weight: 600;
-  min-width: 0;
-}
-
-.mini-team.away {
-  justify-content: flex-start;
-  text-align: left;
-}
-
-.mini-team.home {
-  justify-content: flex-end;
-  text-align: right;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mini-team img {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -509,74 +506,6 @@ nav button.support-nav-btn {
   color: var(--red);
   font-weight: 700;
   line-height: 1.2;
-}
-
-.clasico-card {
-  position: relative;
-  border-radius: 15px;
-  overflow: hidden;
-  border: 1px solid rgba(245, 194, 107, 0.35);
-  background:
-    linear-gradient(125deg, rgba(8, 18, 34, 0.92), rgba(17, 36, 64, 0.84)),
-    url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=3840&q=100") center/cover no-repeat;
-  padding: 15px;
-  margin-bottom: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.clasico-tag {
-  align-self: flex-start;
-  background: rgba(255, 77, 109, 0.2);
-  border: 1px solid rgba(255, 77, 109, 0.5);
-  color: #ff9aa8;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 800;
-}
-
-.clasico-teams {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 10px 0;
-  text-align: center;
-}
-
-.clasico-side img {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 4px;
-}
-
-.clasico-side b {
-  font-size: 12.5px;
-  color: #fff;
-}
-
-.clasico-vs {
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(6, 12, 22, 0.85);
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  font-weight: 900;
-  font-size: 12px;
-}
-
-.clasico-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  flex-wrap: wrap;
-  font-size: 11px;
-  color: #d6e4f5;
 }
 
 .news-grid-3 {
@@ -711,7 +640,7 @@ main {
   width: 95%;
   max-width: 1440px;
   margin: auto;
-  padding-top: 4px;
+  padding-top: 6px;
 }
 
 .page {
@@ -723,8 +652,8 @@ main {
 }
 
 .section {
-  margin: 14px 0;
-  padding: 18px;
+  margin: 10px 0 14px;
+  padding: 16px;
   background: var(--panel);
   backdrop-filter: blur(10px);
   border: 1px solid var(--line);
@@ -738,7 +667,7 @@ main {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 h2 {
@@ -756,7 +685,7 @@ h3 {
 }
 
 .sub-title {
-  margin: 16px 0 10px;
+  margin: 14px 0 9px;
   font-size: 13.5px;
   font-weight: 700;
   color: var(--gold);
@@ -864,7 +793,7 @@ textarea:focus {
   animation: pulse 1.3s infinite;
 }
 
-/* Compact team + score alignment */
+/* Compact team + score right next to each other */
 .teams {
   display: flex;
   align-items: center;
@@ -876,25 +805,36 @@ textarea:focus {
 .team {
   font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.45;
-  flex: 1;
+  line-height: 1.35;
+  max-width: 96px;
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .team img {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
   display: block;
-  margin: 0 auto 4px;
+  margin: 0 auto 3px;
+}
+
+.team span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .score {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
   white-space: nowrap;
   color: var(--gold);
-  padding: 0 4px;
+  padding: 0 3px;
+  flex-shrink: 0;
 }
 
 .status {
@@ -2053,9 +1993,9 @@ footer .logo {
 
   .hero-banner {
     width: 96%;
-    margin: 8px auto;
-    min-height: 142px;
-    padding: 13px 14px;
+    margin: 10px auto;
+    min-height: 132px;
+    padding: 12px 14px;
     border-radius: 14px;
   }
 
@@ -2081,7 +2021,7 @@ footer .logo {
   .dashboard-shell {
     width: 96%;
     gap: 8px;
-    margin-bottom: 12px;
+    margin: 8px auto 10px;
   }
 
   .panel-card,
@@ -2106,6 +2046,7 @@ footer .logo {
   .mini-team {
     font-size: 10px;
     gap: 3px;
+    max-width: 78px;
   }
 
   .mini-team img {
@@ -2123,6 +2064,15 @@ footer .logo {
 
   .mini-min {
     font-size: 8.5px;
+  }
+
+  .team {
+    font-size: 11px;
+    max-width: 78px;
+  }
+
+  .score {
+    font-size: 14px;
   }
 
   .news-grid-3 {
@@ -2212,23 +2162,10 @@ footer .logo {
   </nav>
 </header>
 
-<!-- Main Top Showcase Hero Banner -->
-<section class="hero-banner">
-  <div class="hero-inner">
-    <div class="hero-brand">⚽ GoalZone · هجری شمسی &amp; میلادی</div>
-    <h1>دنیای فوتبال در یک قدمی تو</h1>
-    <p>نتایج زنده، اخبار، جدول لیگ‌ها، ترکیب رو‌در‌رو، مقایسه تیم‌ها، آمار و پشتیبانی در GoalZone</p>
-    <div>
-      <button class="hero-cta" onclick="goPage('live')">📺 مشاهده مسابقات زنده</button>
-      <button class="hero-cta alt" onclick="goPage('support')">🛟 پشتیبانی</button>
-    </div>
-  </div>
-</section>
-
-<!-- HOME PAGE: 3-Column Dashboard + Full Highlights & Favorites -->
+<!-- HOME PAGE: Matches sit directly below header -->
 <section class="page active" id="page-home">
   <div class="dashboard-shell">
-    <!-- Left Column: Live Matches, Upcoming & Clasico Card -->
+    <!-- Left Column: Live Matches & Upcoming -->
     <aside>
       <div class="panel-card">
         <div class="panel-head">
@@ -2248,29 +2185,18 @@ footer .logo {
         </div>
         <div id="dashUpcomingBox"><div class="message">⏳ در حال بارگذاری...</div></div>
       </div>
-
-      <div class="clasico-card">
-        <span class="clasico-tag">🔥 ال‌کلاسیکو ویژه · GoalZone</span>
-        <div class="clasico-teams">
-          <div class="clasico-side">
-            <img src="https://a.espncdn.com/i/teamlogos/soccer/500/86.png" alt="رئال مادرید" onerror="this.style.display='none'">
-            <b>رئال مادرید</b>
-          </div>
-          <span class="clasico-vs">VS</span>
-          <div class="clasico-side">
-            <img src="https://a.espncdn.com/i/teamlogos/soccer/500/83.png" alt="بارسلونا" onerror="this.style.display='none'">
-            <b>بارسلونا</b>
-          </div>
-        </div>
-        <div class="clasico-footer">
-          <span>مقایسه و آمار در GoalZone</span>
-          <button class="hero-cta" style="padding:4px 10px;font-size:10.5px" onclick="goPage('compare')">مقایسه</button>
-        </div>
-      </div>
     </aside>
 
-    <!-- Center Column: Latest News & Favorites -->
+    <!-- Center Column: Today's Featured Matches + News + Favorites -->
     <div>
+      <div class="panel-card">
+        <div class="panel-head">
+          <span class="panel-title">🔥 بازی‌های مهم امروز</span>
+          <button class="link-more" onclick="goPage('day-today')">لیست کامل امروز ←</button>
+        </div>
+        <div id="homeMatches" class="message">در حال بروزرسانی و دریافت مسابقات امروز...</div>
+      </div>
+
       <div class="panel-card">
         <div class="panel-head">
           <span class="panel-title">📰 آخرین اخبار</span>
@@ -2321,13 +2247,17 @@ footer .logo {
     </aside>
   </div>
 
-  <div class="section" style="width:95%;max-width:1440px;margin:14px auto">
-    <div class="section-head">
-      <h2>🔥 بازی‌های مهم امروز</h2>
-      <button class="btn" onclick="goPage('day-today')">لیست کامل مسابقات امروز</button>
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-brand">⚽ GoalZone · هجری شمسی &amp; میلادی</div>
+      <h1>دنیای فوتبال در یک قدمی تو</h1>
+      <p>نتایج زنده، اخبار، جدول لیگ‌ها، ترکیب رو‌در‌رو، مقایسه تیم‌ها، آمار و پشتیبانی در GoalZone</p>
+      <div>
+        <button class="hero-cta" onclick="goPage('live')">📺 مشاهده مسابقات زنده</button>
+        <button class="hero-cta alt" onclick="goPage('support')">🛟 پشتیبانی</button>
+      </div>
     </div>
-    <div id="homeMatches" class="message">در حال بروزرسانی و دریافت مسابقات امروز...</div>
-  </div>
+  </section>
 </section>
 
 <main>
@@ -2978,7 +2908,21 @@ function upgradeTo4kImage(url) {
   }
 }
 
-/* Optional Account System (like big sites, non-blocking) */
+/* Prevent pinch/double-tap zoom gestures */
+document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
+document.addEventListener("gesturechange", e => e.preventDefault(), { passive: false });
+document.addEventListener("gestureend", e => e.preventDefault(), { passive: false });
+
+let lastTouchEnd = 0;
+document.addEventListener("touchend", e => {
+  const now = Date.now();
+  if (now - lastTouchEnd <= 300) {
+    e.preventDefault();
+  }
+  lastTouchEnd = now;
+}, { passive: false });
+
+/* Optional Account System */
 function getUsersList() {
   try {
     return JSON.parse(localStorage.getItem("goalzone_users_v1") || "[]");
@@ -3483,12 +3427,12 @@ function matchCardHtml(m, showTvCta = false) {
       <div class="teams">
         <div class="team">
           ${m.home.logo ? `<img src="${escapeHtml(m.home.logo)}" alt="${escapeHtml(m.home.name)}" onerror="this.style.display='none'">` : ""}
-          <div>${escapeHtml(m.home.name)}</div>
+          <span>${escapeHtml(m.home.name)}</span>
         </div>
         <div class="score">${m.state === "pre" ? "VS" : `${escapeHtml(m.home.score)} - ${escapeHtml(m.away.score)}`}</div>
         <div class="team">
           ${m.away.logo ? `<img src="${escapeHtml(m.away.logo)}" alt="${escapeHtml(m.away.name)}" onerror="this.style.display='none'">` : ""}
-          <div>${escapeHtml(m.away.name)}</div>
+          <span>${escapeHtml(m.away.name)}</span>
         </div>
       </div>
       <div class="status">${statusLine}</div>
@@ -3539,7 +3483,7 @@ async function loadHomeDashboard(silent = false) {
       } else {
         liveBox.innerHTML = liveMatches.slice(0, 5).map(m => `
           <div class="mini-match-row" onclick="openMatch('${escapeHtml(m.league)}','${escapeHtml(m.id)}')">
-            <div class="mini-team home">
+            <div class="mini-team">
               ${m.home.logo ? `<img src="${escapeHtml(m.home.logo)}" alt="" onerror="this.style.display='none'">` : ""}
               <span>${escapeHtml(m.home.name)}</span>
             </div>
@@ -3547,9 +3491,9 @@ async function loadHomeDashboard(silent = false) {
               <div class="mini-score">${escapeHtml(m.home.score)} - ${escapeHtml(m.away.score)}</div>
               <div class="mini-min">${escapeHtml(m.statusText)}</div>
             </div>
-            <div class="mini-team away">
-              <span>${escapeHtml(m.away.name)}</span>
+            <div class="mini-team">
               ${m.away.logo ? `<img src="${escapeHtml(m.away.logo)}" alt="" onerror="this.style.display='none'">` : ""}
+              <span>${escapeHtml(m.away.name)}</span>
             </div>
           </div>
         `).join("");
@@ -3562,7 +3506,7 @@ async function loadHomeDashboard(silent = false) {
       } else {
         upBox.innerHTML = sidebarMatches.map(m => `
           <div class="mini-match-row" onclick="openMatch('${escapeHtml(m.league)}','${escapeHtml(m.id)}')">
-            <div class="mini-team home">
+            <div class="mini-team">
               ${m.home.logo ? `<img src="${escapeHtml(m.home.logo)}" alt="" onerror="this.style.display='none'">` : ""}
               <span>${escapeHtml(m.home.name)}</span>
             </div>
@@ -3570,9 +3514,9 @@ async function loadHomeDashboard(silent = false) {
               <div class="mini-score">${m.state === "pre" ? (escapeHtml(m.timeFa) || "VS") : `${escapeHtml(m.home.score)} - ${escapeHtml(m.away.score)}`}</div>
               <div class="mini-min" style="color:var(--muted)">${escapeHtml(m.leagueName)}</div>
             </div>
-            <div class="mini-team away">
-              <span>${escapeHtml(m.away.name)}</span>
+            <div class="mini-team">
               ${m.away.logo ? `<img src="${escapeHtml(m.away.logo)}" alt="" onerror="this.style.display='none'">` : ""}
+              <span>${escapeHtml(m.away.name)}</span>
             </div>
           </div>
         `).join("");
