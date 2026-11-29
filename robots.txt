@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rnkk7vp5t5-commits.github.io/-GoalZone/sitemap.xml
