@@ -476,11 +476,11 @@ footer .logo{justify-content:center;font-size:19px}
      <option value="all">همه بازی‌های زنده</option>
      <option value="important">فقط بازی‌های مهم</option>
     </select>
-    <button class="btn primary" id="refreshLive">به‌روزرسانی</button>
+    <button class="btn primary" id="refreshLive">اتصال زنده فوری</button>
    </div>
   </div>
-  <p class="muted" id="liveUpdated">به‌روزرسانی خودکار هر ۱۵ ثانیه</p>
-  <div id="liveData" class="message">در حال دریافت...</div>
+  <p class="muted" id="liveUpdated">اتصال زنده خودکار هر ۱۰ ثانیه</p>
+  <div id="liveData" class="message">در حال اتصال به لایو...</div>
  </div>
 </section>
 
@@ -933,7 +933,7 @@ async function fetchLeagueDay(l, date, ttl = 45000){
 async function fetchByYyyymmdd(yyyymmdd, bypassCache = false){
   const old = dayCache.get(yyyymmdd);
   if(!bypassCache && old && Date.now() - old.time < 55000) return old.data;
-  const ttl = bypassCache ? 15000 : 45000;
+  const ttl = bypassCache ? 5000 : 45000;
   const data = (await mapLimit(leagues, 6, l => fetchLeagueDay(l, yyyymmdd, ttl))).flat();
   dayCache.set(yyyymmdd, {time:Date.now(), data});
   return data;
@@ -1002,12 +1002,12 @@ function loadCustomDayPage(){
 async function loadLive(forceFresh = false){
   const box = document.getElementById("liveData");
   const filterVal = document.getElementById("liveFilter")?.value || "all";
-  if(!box.querySelector(".grid")) box.innerHTML = '<div class="message">⏳ در حال دریافت...</div>';
+  if(!box.querySelector(".grid")) box.innerHTML = '<div class="message">⏳ در حال اتصال به لایو...</div>';
   try{
     const events = sortEvents(await fetchByYyyymmdd(localDate(0), forceFresh));
     allEvents = [...new Map([...allEvents, ...events].map(x => [`${x.leagueId}_${x.id}`, x])).values()];
     const live = events.filter(e => e?.status?.type?.state === "in");
-    document.getElementById("liveUpdated").textContent = "⏱️ آخرین بررسی: " + new Date().toLocaleTimeString("fa-IR");
+    document.getElementById("liveUpdated").textContent = "🟢 متصل به لایو · آخرین به‌روزرسانی: " + new Date().toLocaleTimeString("fa-IR");
 
     if(live.length){
       const featuredLive = live.filter(isImportantMatch);
@@ -1034,7 +1034,7 @@ async function loadLive(forceFresh = false){
       message("liveData", "در حال حاضر بازی زنده‌ای در جریان نیست.");
     }
   }catch(e){
-    message("liveData", "خطا در اتصال.", true);
+    message("liveData", "خطا در اتصال زنده.", true);
   }
 }
 
@@ -2115,7 +2115,7 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false, prefer
   modal.style.display = "block";
   if(!isBackgroundRefresh) box.innerHTML = '<div class="message">⏳ در حال دریافت آمار و ترکیب...</div>';
   try{
-    const data = await api(`${API}/${encodeURIComponent(leagueId)}/summary?event=${encodeURIComponent(id)}`, isBackgroundRefresh ? 8000 : 30000);
+    const data = await api(`${API}/${encodeURIComponent(leagueId)}/summary?event=${encodeURIComponent(id)}`, isBackgroundRefresh ? 5000 : 30000);
     const comp = data.header?.competitions?.[0] || data.competitions?.[0] || {};
     const sides = comp.competitors || competitors(event || {});
     const h = sides.find(x => x.homeAway === "home") || teamOf(event || {}, "home");
@@ -2246,7 +2246,7 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false, prefer
         }else{
           clearDetailTimer();
         }
-      }, 15000);
+      }, 10000);
     }
   }catch(e){
     if(!isBackgroundRefresh){
@@ -2423,7 +2423,7 @@ loadLive(false);
 loadNews(false);
 setInterval(() => {
   if(currentActivePage === "live") loadLive(true);
-}, 15000);
+}, 10000);
 </script>
 </body>
 </html>
