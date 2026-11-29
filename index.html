@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060b14">
 <meta name="description" content="GoalZone | مرکز فوتبال، گزارش زنده مسابقات، جدول لیگ‌ها، گل‌زنان، مقایسه تیم‌ها و اخبار فوتبال - Developed by Hassan">
-<meta name="keywords" content="GoalZone, Goal zone, -GoalZone, فوتبال, نتایج زنده, جدول لیگ, گلزنان, مقایسه تیم">
 <link rel="canonical" href="https://rnkk7vp5t5-commits.github.io/-GoalZone/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GoalZone | مرکز فوتبال">
@@ -448,7 +447,7 @@ footer .logo{justify-content:center;font-size:19px}
 <header>
  <div class="brand-group">
   <div class="logo">
-   <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+   <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="نشان رسمی GoalZone">
     <defs>
      <linearGradient id="gzRing" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#2ee6c5"/>
@@ -464,7 +463,7 @@ footer .logo{justify-content:center;font-size:19px}
   </div>
   <span class="top-makers">Developed by Hassan</span>
  </div>
- <nav>
+ <nav aria-label="منوی اصلی GoalZone">
   <button class="active" data-page="home">🏠 خانه</button>
   <button data-page="live">📺 زنده</button>
   <button data-page="day-prev">⏮ دیروز</button>
@@ -482,7 +481,7 @@ footer .logo{justify-content:center;font-size:19px}
 <section class="hero">
  <div class="hero-copy">
   <h1>⚽ GoalZone · فوتبال لحظه‌به‌لحظه</h1>
-  <p>اتصال مستقیم درون‌صفحه‌ای به لایو مسابقات، آمار، ترکیب و جدول در <strong>GoalZone</strong></p>
+  <p>مرکز پوشش زنده مسابقات فوتبال، جدول لیگ‌های معتبر، برترین گل‌زنان، مقایسه تیم‌ها و اخبار روز در <strong>GoalZone</strong></p>
  </div>
 </section>
 
@@ -491,7 +490,7 @@ footer .logo{justify-content:center;font-size:19px}
  <div class="section">
   <div class="single-photo-slot" data-page-photo="home"></div>
   <div class="section-head"><h2>🔥 بازی‌های مهم امروز</h2><button class="btn" onclick="goPage('day-today')">صفحه کامل امروز</button></div>
-  <div id="homeMatches" class="message">در حال دریافت مسابقات...</div>
+  <div id="homeMatches" class="message">در حال دریافت مسابقات مهم فوتبال امروز...</div>
  </div>
  <div class="section" id="homeFavSection" style="display:none">
   <div class="section-head"><h2>⭐ تیم‌های محبوب</h2><button class="btn" onclick="goPage('entities')">مدیریت تیم‌ها</button></div>
@@ -505,7 +504,7 @@ footer .logo{justify-content:center;font-size:19px}
   <div class="section-head">
    <h2>📺 مرکز زنده مسابقات (نمایش مستقیم در همین صفحه)</h2>
    <div class="actions">
-    <select id="liveFilter">
+    <select id="liveFilter" aria-label="فیلتر بازی‌های زنده">
      <option value="all">همه بازی‌های زنده</option>
      <option value="important">فقط بازی‌های مهم</option>
     </select>
@@ -513,7 +512,7 @@ footer .logo{justify-content:center;font-size:19px}
    </div>
   </div>
   <p class="muted" id="liveUpdated">اتصال زنده خودکار هر ۸ ثانیه بدون خروج از صفحه</p>
-  <div id="liveData" class="message">در حال اتصال مستقیم به لایو...</div>
+  <div id="liveData" class="message">در حال اتصال مستقیم به پخش و گزارش زنده مسابقات فوتبال...</div>
  </div>
 </section>
 
@@ -523,8 +522,8 @@ footer .logo{justify-content:center;font-size:19px}
   <div class="section-head">
    <h2>⏮ مسابقات دیروز</h2>
    <div class="actions">
-    <select class="day-league-filter" data-target="prev"><option value="all">همه لیگ‌ها</option></select>
-    <select class="day-state-filter" data-target="prev">
+    <select class="day-league-filter" data-target="prev" aria-label="فیلتر لیگ دیروز"><option value="all">همه لیگ‌ها</option></select>
+    <select class="day-state-filter" data-target="prev" aria-label="فیلتر وضعیت دیروز">
      <option value="all">همه وضعیت‌ها</option>
      <option value="in">زنده</option>
      <option value="post">پایان‌یافته</option>
@@ -534,7 +533,7 @@ footer .logo{justify-content:center;font-size:19px}
    </div>
   </div>
   <p class="muted" id="dateLabel-prev"></p>
-  <div id="dayData-prev" class="message">در حال دریافت مسابقات دیروز...</div>
+  <div id="dayData-prev" class="message">در حال دریافت نتایج و مسابقات دیروز...</div>
  </div>
 </section>
 
@@ -544,8 +543,8 @@ footer .logo{justify-content:center;font-size:19px}
   <div class="section-head">
    <h2>📅 مسابقات امروز</h2>
    <div class="actions">
-    <select class="day-league-filter" data-target="today"><option value="all">همه لیگ‌ها</option></select>
-    <select class="day-state-filter" data-target="today">
+    <select class="day-league-filter" data-target="today" aria-label="فیلتر لیگ امروز"><option value="all">همه لیگ‌ها</option></select>
+    <select class="day-state-filter" data-target="today" aria-label="فیلتر وضعیت امروز">
      <option value="all">همه وضعیت‌ها</option>
      <option value="in">زنده</option>
      <option value="post">پایان‌یافته</option>
@@ -555,7 +554,7 @@ footer .logo{justify-content:center;font-size:19px}
    </div>
   </div>
   <p class="muted" id="dateLabel-today"></p>
-  <div id="dayData-today" class="message">در حال دریافت مسابقات امروز...</div>
+  <div id="dayData-today" class="message">در حال دریافت برنامه و نتایج مسابقات امروز...</div>
  </div>
 </section>
 
@@ -565,8 +564,8 @@ footer .logo{justify-content:center;font-size:19px}
   <div class="section-head">
    <h2>⏭ مسابقات فردا</h2>
    <div class="actions">
-    <select class="day-league-filter" data-target="next"><option value="all">همه لیگ‌ها</option></select>
-    <select class="day-state-filter" data-target="next">
+    <select class="day-league-filter" data-target="next" aria-label="فیلتر لیگ فردا"><option value="all">همه لیگ‌ها</option></select>
+    <select class="day-state-filter" data-target="next" aria-label="فیلتر وضعیت فردا">
      <option value="all">همه وضعیت‌ها</option>
      <option value="in">زنده</option>
      <option value="post">پایان‌یافته</option>
@@ -576,7 +575,7 @@ footer .logo{justify-content:center;font-size:19px}
    </div>
   </div>
   <p class="muted" id="dateLabel-next"></p>
-  <div id="dayData-next" class="message">در حال دریافت مسابقات فردا...</div>
+  <div id="dayData-next" class="message">در حال دریافت برنامه مسابقات فردا...</div>
  </div>
 </section>
 
@@ -586,9 +585,9 @@ footer .logo{justify-content:center;font-size:19px}
   <div class="section-head">
    <h2>🗓️ انتخاب روز دلخواه</h2>
    <div class="actions">
-    <input type="date" id="customDatePicker">
-    <select class="day-league-filter" data-target="custom"><option value="all">همه لیگ‌ها</option></select>
-    <select class="day-state-filter" data-target="custom">
+    <input type="date" id="customDatePicker" aria-label="انتخاب تاریخ مسابقه">
+    <select class="day-league-filter" data-target="custom" aria-label="فیلتر لیگ روز دلخواه"><option value="all">همه لیگ‌ها</option></select>
+    <select class="day-state-filter" data-target="custom" aria-label="فیلتر وضعیت روز دلخواه">
      <option value="all">همه وضعیت‌ها</option>
      <option value="in">زنده</option>
      <option value="post">پایان‌یافته</option>
@@ -598,25 +597,25 @@ footer .logo{justify-content:center;font-size:19px}
    </div>
   </div>
   <p class="muted" id="dateLabel-custom"></p>
-  <div id="dayData-custom" class="message">یک تاریخ انتخاب کنید.</div>
+  <div id="dayData-custom" class="message">یک تاریخ برای مشاهده مسابقات انتخاب کنید.</div>
  </div>
 </section>
 
 <section class="page" id="page-leagues">
  <div class="section">
   <div class="single-photo-slot" data-page-photo="leagues"></div>
-  <div class="section-head"><h2>🏆 جدول لیگ‌ها</h2><select id="leagueSelect"></select></div>
+  <div class="section-head"><h2>🏆 جدول لیگ‌ها</h2><select id="leagueSelect" aria-label="انتخاب لیگ برای جدول"></select></div>
   <button class="btn primary" id="standingsBtn">نمایش جدول</button>
-  <div id="leagueData" class="message" style="margin-top:14px">لیگ را انتخاب کنید.</div>
+  <div id="leagueData" class="message" style="margin-top:14px">لیگ مورد نظر را برای مشاهده جدول رده‌بندی انتخاب کنید.</div>
  </div>
 </section>
 
 <section class="page" id="page-scorers">
  <div class="section">
   <div class="single-photo-slot" data-page-photo="scorers"></div>
-  <div class="section-head"><h2>🥇 برترین گل‌زنان</h2><select id="scorerLeague"></select></div>
+  <div class="section-head"><h2>🥇 برترین گل‌زنان</h2><select id="scorerLeague" aria-label="انتخاب لیگ برای گل‌زنان"></select></div>
   <button class="btn primary" id="scorersBtn">نمایش گل‌زنان</button>
-  <div id="scorerData" class="message" style="margin-top:14px">لیگ را انتخاب کنید.</div>
+  <div id="scorerData" class="message" style="margin-top:14px">لیگ مورد نظر را برای مشاهده جدول گل‌زنان انتخاب کنید.</div>
  </div>
 </section>
 
@@ -626,14 +625,14 @@ footer .logo{justify-content:center;font-size:19px}
   <div class="section-head">
    <h2>🛡️ تیم‌ها و بازیکنان</h2>
    <div class="actions">
-    <select id="entityLeagueSelect"></select>
+    <select id="entityLeagueSelect" aria-label="انتخاب لیگ تیم‌ها"></select>
     <input type="search" id="entitySearchInput" placeholder="نام تیم...">
     <button class="btn primary" id="loadEntitiesBtn">بارگذاری</button>
    </div>
   </div>
-  <p class="muted">روی تیم یا بازیکن بزنید تا پروفایل باز شود.</p>
+  <p class="muted">روی تیم یا بازیکن بزنید تا پروفایل، ترکیب و آمار باز شود.</p>
   <div id="favoriteTeamsBox" style="margin-bottom:12px"></div>
-  <div id="entitiesData" class="message">در حال دریافت تیم‌ها...</div>
+  <div id="entitiesData" class="message">در حال دریافت فهرست تیم‌های فوتبال...</div>
  </div>
 </section>
 
@@ -642,14 +641,14 @@ footer .logo{justify-content:center;font-size:19px}
   <div class="single-photo-slot" data-page-photo="compare"></div>
   <div class="section-head">
    <h2>⚖️ مقایسه دو تیم</h2>
-   <select id="compareLeagueSelect"></select>
+   <select id="compareLeagueSelect" aria-label="انتخاب لیگ مقایسه تیم‌ها"></select>
   </div>
   <div class="compare-picker">
-   <select id="compareTeamA"></select>
+   <select id="compareTeamA" aria-label="انتخاب تیم اول"></select>
    <span class="compare-vs">VS</span>
-   <select id="compareTeamB"></select>
+   <select id="compareTeamB" aria-label="انتخاب تیم دوم"></select>
   </div>
-  <div id="compareResult" class="message">دو تیم را برای مقایسه انتخاب کنید.</div>
+  <div id="compareResult" class="message">دو تیم را برای مقایسه آمار لیگ، فرم ۵ بازی اخیر و سابقه تقابل انتخاب کنید.</div>
  </div>
 </section>
 
@@ -657,18 +656,18 @@ footer .logo{justify-content:center;font-size:19px}
  <div class="section">
   <div class="single-photo-slot" data-page-photo="news"></div>
   <div class="section-head"><h2>📰 اخبار فوتبال</h2><button class="btn" id="refreshNews">تازه‌سازی</button></div>
-  <div id="newsData" class="news-grid"><div class="message">در حال دریافت اخبار...</div></div>
+  <div id="newsData" class="news-grid"><div class="message">در حال دریافت آخرین اخبار فوتبال...</div></div>
  </div>
 </section>
 </main>
 
-<div id="detail"><div class="detail-box"><div class="detail-top"><strong style="color:var(--green)">📺 پخش و گزارش زنده درون‌صفحه‌ای</strong><button class="close" id="closeDetail">بستن ✕</button></div><div id="detailData" class="message" style="margin-top:14px">در حال دریافت...</div></div></div>
+<div id="detail" role="dialog" aria-modal="true" aria-label="پخش و گزارش زنده مسابقه"><div class="detail-box"><div class="detail-top"><strong style="color:var(--green)">📺 پخش و گزارش زنده درون‌صفحه‌ای</strong><button class="close" id="closeDetail">بستن ✕</button></div><div id="detailData" class="message" style="margin-top:14px">در حال دریافت اطلاعات مسابقه...</div></div></div>
 
-<div id="profileModal"><div class="detail-box"><div class="detail-top"><strong id="profileModalTitle" style="color:var(--gold)">🛡️ پروفایل</strong><button class="close" id="closeProfile">بستن ✕</button></div><div id="profileData" class="message" style="margin-top:14px">در حال دریافت...</div></div></div>
+<div id="profileModal" role="dialog" aria-modal="true" aria-label="پروفایل تیم یا بازیکن"><div class="detail-box"><div class="detail-top"><strong id="profileModalTitle" style="color:var(--gold)">🛡️ پروفایل</strong><button class="close" id="closeProfile">بستن ✕</button></div><div id="profileData" class="message" style="margin-top:14px">در حال دریافت پروفایل...</div></div></div>
 
 <footer>
  <div class="logo">
-  <svg class="brand-mark-sm" viewBox="0 0 64 64" aria-hidden="true">
+  <svg class="brand-mark-sm" viewBox="0 0 64 64" role="img" aria-label="نشان کوچک GoalZone">
    <rect width="64" height="64" rx="18" fill="#0b1523" stroke="rgba(148,179,212,.22)" stroke-width="2"/>
    <circle cx="32" cy="32" r="20" fill="none" stroke="#2ee6c5" stroke-width="3.5"/>
    <polygon points="32,19 43,26.5 39,40.5 25,40.5 21,26.5" fill="none" stroke="#f5c26b" stroke-width="2.4"/>
@@ -677,7 +676,7 @@ footer .logo{justify-content:center;font-size:19px}
   <span>GOAL<span>ZONE</span> ⚽</span>
  </div>
  <div class="dev-credit">💻 Developed by Hassan</div>
- <p>نمایش زنده مسابقات، آمار و جدول در خود سایت GoalZone.</p>
+ <p>نمایش زنده مسابقات، آمار، ترکیب، مقایسه تیم‌ها و جدول در خود سایت GoalZone.</p>
  <p>© 2026 GoalZone</p>
 </footer>
 
@@ -785,7 +784,7 @@ function renderRandomPhotosPerPage(){
   const deck = shuffledPhotos(PHOTO_POOL);
   slots.forEach((slot, idx) => {
     const item = deck[idx % deck.length];
-    slot.innerHTML = `<div class="single-photo-banner"><img src="${esc(item.img)}" alt="${esc(item.label)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[1].img)}'"><div class="single-photo-caption">${esc(item.label)}</div></div>`;
+    slot.innerHTML = `<div class="single-photo-banner"><img src="${esc(item.img)}" alt="تصویر فوتبالی ${esc(item.label)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[1].img)}'"><div class="single-photo-caption">${esc(item.label)}</div></div>`;
   });
 }
 
@@ -858,7 +857,7 @@ function renderHomeFavorites(){
   sec.style.display = "block";
   listEl.innerHTML = favs.map(t => `<div class="entity-card" data-open-team="${esc(t.id)}" data-team-league="${esc(t.leagueId)}">
     <div class="entity-info">
-      ${t.logo ? `<img src="${esc(t.logo)}" alt="">` : ""}
+      ${t.logo ? `<img src="${esc(t.logo)}" alt="لوگوی تیم ${esc(t.name)}">` : ""}
       <div><div class="entity-title">⭐ ${esc(t.name)}</div><div class="entity-sub">${esc(leagues.find(l => l.id === t.leagueId)?.name || "فوتبال")}</div></div>
     </div>
     <span class="pill">تیم</span>
@@ -940,9 +939,9 @@ function matchCard(e){
   return `<article class="match ${important ? "important" : ""} ${live ? "is-live" : ""}" data-event="${esc(e.id)}" data-league="${esc(e.leagueId)}">
     <div class="match-top"><span class="${important ? "important-label" : ""}">${important ? "⭐ مهم · " : "⚽ "}${esc(league)}</span><span class="${live ? "live-dot" : ""}">${esc(statusText(e))}</span></div>
     <div class="teams">
-      <div class="team">${logoOf(h) ? `<img src="${esc(logoOf(h))}" alt="">` : ""}${hid ? `<span class="clickable-link" data-open-team="${esc(hid)}" data-team-league="${esc(e.leagueId)}">${esc(hn)}</span>` : esc(hn)}</div>
+      <div class="team">${logoOf(h) ? `<img src="${esc(logoOf(h))}" alt="لوگوی ${esc(hn)}">` : ""}${hid ? `<span class="clickable-link" data-open-team="${esc(hid)}" data-team-league="${esc(e.leagueId)}">${esc(hn)}</span>` : esc(hn)}</div>
       <div class="score">${done || live ? `${esc(h.score ?? "-")} - ${esc(a.score ?? "-")}` : "VS"}</div>
-      <div class="team">${logoOf(a) ? `<img src="${esc(logoOf(a))}" alt="">` : ""}${aid ? `<span class="clickable-link" data-open-team="${esc(aid)}" data-team-league="${esc(e.leagueId)}">${esc(an)}</span>` : esc(an)}</div>
+      <div class="team">${logoOf(a) ? `<img src="${esc(logoOf(a))}" alt="لوگوی ${esc(an)}">` : ""}${aid ? `<span class="clickable-link" data-open-team="${esc(aid)}" data-team-league="${esc(e.leagueId)}">${esc(an)}</span>` : esc(an)}</div>
     </div>
     <div class="status">🕒 ${esc(timeText(e.date))}</div>${live ? '<div class="tv-cta">🟢 پخش و گزارش زنده در همین صفحه</div>' : ""}
   </article>`;
@@ -1143,7 +1142,7 @@ async function loadStandings(){
     message("leagueData", "جدول این لیگ در حال حاضر در دسترس نیست؛ لیگ دیگری را امتحان کنید.");
     return;
   }
-  box.innerHTML = `<h3>🏆 ${esc(league.name)}</h3><div class="table-wrap"><table><thead><tr><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل زده</th><th>گل خورده</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td><div class="team-cell"><b>${i + 1}</b>${r.logo ? `<img src="${esc(r.logo)}" alt="">` : ""}${r.id ? `<span class="clickable-link" data-open-team="${esc(r.id)}" data-team-league="${esc(league.id)}">${esc(r.name)}</span>` : esc(r.name)}</div></td><td>${esc(r.played)}</td><td>${esc(r.win)}</td><td>${esc(r.draw)}</td><td>${esc(r.loss)}</td><td>${esc(r.gf)}</td><td>${esc(r.ga)}</td><td>${esc(r.gd)}</td><td><b>${esc(r.points)}</b></td></tr>`).join("")}</tbody></table></div><div id="inlineScorers" style="margin-top:20px"><div class="message">⏳ در حال دریافت گل‌زنان...</div></div>`;
+  box.innerHTML = `<h3>🏆 ${esc(league.name)}</h3><div class="table-wrap"><table><thead><tr><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل زده</th><th>گل خورده</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td><div class="team-cell"><b>${i + 1}</b>${r.logo ? `<img src="${esc(r.logo)}" alt="لوگوی ${esc(r.name)}">` : ""}${r.id ? `<span class="clickable-link" data-open-team="${esc(r.id)}" data-team-league="${esc(league.id)}">${esc(r.name)}</span>` : esc(r.name)}</div></td><td>${esc(r.played)}</td><td>${esc(r.win)}</td><td>${esc(r.draw)}</td><td>${esc(r.loss)}</td><td>${esc(r.gf)}</td><td>${esc(r.ga)}</td><td>${esc(r.gd)}</td><td><b>${esc(r.points)}</b></td></tr>`).join("")}</tbody></table></div><div id="inlineScorers" style="margin-top:20px"><div class="message">⏳ در حال دریافت گل‌زنان...</div></div>`;
   await loadScorersInto("inlineScorers", league);
 }
 function collectGoalLeaders(node, inGoal = false, out = [], seen = new Set()){
@@ -1281,9 +1280,9 @@ function matchStatsHTML(data, fallbackSides = null){
   if(!items.length) return "";
   return `<h3>📊 آمار دو تیم در این بازی</h3><div class="stats-card">
     <div class="stats-teams-bar">
-      <span class="stats-team-home">${l0 ? `<img src="${esc(l0)}" alt="">` : ""}${esc(n0)}</span>
+      <span class="stats-team-home">${l0 ? `<img src="${esc(l0)}" alt="لوگوی ${esc(n0)}">` : ""}${esc(n0)}</span>
       <span class="stat-label">مقایسه آماری</span>
-      <span class="stats-team-away">${esc(n1)}${l1 ? `<img src="${esc(l1)}" alt="">` : ""}</span>
+      <span class="stats-team-away">${esc(n1)}${l1 ? `<img src="${esc(l1)}" alt="لوگوی ${esc(n1)}">` : ""}</span>
     </div>
     ${items.join("")}
   </div>`;
@@ -1299,7 +1298,7 @@ function recentFiveSectionHTML(hName, hLogo, formH, aName, aLogo, formA){
         }).join("")
       : '<div class="muted" style="padding:6px 0">نتایج ۵ بازی اخیر در فید ثبت نشده است.</div>';
     return `<div class="recent-five-card">
-      <div class="recent-five-head">${logo ? `<img src="${esc(logo)}" alt="">` : ""}<span>${esc(name)}</span></div>
+      <div class="recent-five-head">${logo ? `<img src="${esc(logo)}" alt="لوگوی ${esc(name)}">` : ""}<span>${esc(name)}</span></div>
       ${renderFormBadges(formList)}
       <div>${rowsHtml}</div>
     </div>`;
@@ -1440,7 +1439,7 @@ function avatarCircleHTML(name, jersey, photoUrl, size = 50, borderCss = "2.5px 
   const safePhoto = typeof photoUrl === "string" && /^https?:\/\//i.test(photoUrl) ? photoUrl : "";
   return `<div class="pitch-avatar-wrap" style="width:${size}px;height:${size}px;border:${borderCss}">
     <span class="pitch-jersey-fallback">${esc(fallbackLabel)}</span>
-    ${safePhoto ? `<img src="${esc(safePhoto)}" alt="${esc(name)}" loading="lazy" style="position:absolute;inset:0" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">` : ""}
+    ${safePhoto ? `<img src="${esc(safePhoto)}" alt="عکس ${esc(name)}" loading="lazy" style="position:absolute;inset:0" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">` : ""}
   </div>`;
 }
 
@@ -1672,7 +1671,7 @@ function renderFavoriteTeamsBar(){
   box.innerHTML = `<div class="sub-title">⭐ محبوب‌ها (${favs.length})</div>
   <div class="grid">${favs.map(t => `<div class="entity-card" data-open-team="${esc(t.id)}" data-team-league="${esc(t.leagueId)}">
     <div class="entity-info">
-      ${t.logo ? `<img src="${esc(t.logo)}" alt="">` : ""}
+      ${t.logo ? `<img src="${esc(t.logo)}" alt="لوگوی تیم ${esc(t.name)}">` : ""}
       <div><div class="entity-title">⭐ ${esc(t.name)}</div><div class="entity-sub">${esc(leagues.find(l => l.id === t.leagueId)?.name || "فوتبال")}</div></div>
     </div>
     <span class="pill">تیم</span>
@@ -1752,7 +1751,7 @@ function renderFilteredEntityTeams(){
   box.innerHTML = `<div class="sub-title">🛡️ تیم‌ها (${filteredTeams.length})</div>
   <div class="grid">${filteredTeams.map(t => `<div class="entity-card" data-open-team="${esc(t.id)}" data-team-league="${esc(leagueId)}">
     <div class="entity-info">
-      ${t.logo ? `<img src="${esc(t.logo)}" alt="">` : ""}
+      ${t.logo ? `<img src="${esc(t.logo)}" alt="لوگوی تیم ${esc(t.name)}">` : ""}
       <div><div class="entity-title">${esc(t.name)}</div><div class="entity-sub">${esc(leagues.find(l => l.id === leagueId)?.name || "")}</div></div>
     </div>
     <span class="pill">${isFavTeam(t.id, leagueId) ? "⭐ محبوب" : "🛡️ پروفایل"}</span>
@@ -1900,9 +1899,9 @@ async function renderTeamComparison(){
 
     resBox.innerHTML = `
       <div class="compare-head">
-        <div>${teamA.logo ? `<img src="${esc(teamA.logo)}" alt="">` : ""}<b class="clickable-link" data-open-team="${esc(teamA.id)}" data-team-league="${esc(leagueId)}">${esc(teamA.name)}</b>${renderFormBadges(formA)}</div>
+        <div>${teamA.logo ? `<img src="${esc(teamA.logo)}" alt="لوگوی ${esc(teamA.name)}">` : ""}<b class="clickable-link" data-open-team="${esc(teamA.id)}" data-team-league="${esc(leagueId)}">${esc(teamA.name)}</b>${renderFormBadges(formA)}</div>
         <span class="compare-vs">مقایسه مستقیم</span>
-        <div>${teamB.logo ? `<img src="${esc(teamB.logo)}" alt="">` : ""}<b class="clickable-link" data-open-team="${esc(teamB.id)}" data-team-league="${esc(leagueId)}">${esc(teamB.name)}</b>${renderFormBadges(formB)}</div>
+        <div>${teamB.logo ? `<img src="${esc(teamB.logo)}" alt="لوگوی ${esc(teamB.name)}">` : ""}<b class="clickable-link" data-open-team="${esc(teamB.id)}" data-team-league="${esc(leagueId)}">${esc(teamB.name)}</b>${renderFormBadges(formB)}</div>
       </div>
       <div class="stats-card">${barsHtml}</div>
       <h3>📜 سابقه بازی‌های بین دو تیم</h3>
@@ -1974,7 +1973,7 @@ async function openTeamProfile(teamId, leagueId = "eng.1"){
     box.innerHTML = `
       <div class="profile-head">
         <div class="profile-identity">
-          ${teamLogo ? `<img src="${esc(teamLogo)}" alt="${esc(teamName)}" style="border-radius:12px;object-fit:contain;padding:6px">` : ""}
+          ${teamLogo ? `<img src="${esc(teamLogo)}" alt="لوگوی تیم ${esc(teamName)}" style="border-radius:12px;object-fit:contain;padding:6px">` : ""}
           <div>
             <h3 style="margin:0 0 4px">${esc(teamName)}</h3>
             <div class="muted">🏆 ${esc(leagueName)}${record ? ` · ${esc(record)}` : ""}</div>
@@ -2293,9 +2292,9 @@ async function showMatchDetail(id, leagueId, isBackgroundRefresh = false, prefer
         ${badgeHtml}
       </div>
       <div class="detail-score">
-        <div>${hLogo ? `<img src="${esc(hLogo)}" alt="">` : ""}${hid ? `<b class="clickable-link" data-open-team="${esc(hid)}" data-team-league="${esc(leagueId)}">${esc(hn)}</b>` : `<b>${esc(hn)}</b>`}</div>
+        <div>${hLogo ? `<img src="${esc(hLogo)}" alt="لوگوی ${esc(hn)}">` : ""}${hid ? `<b class="clickable-link" data-open-team="${esc(hid)}" data-team-league="${esc(leagueId)}">${esc(hn)}</b>` : `<b>${esc(hn)}</b>`}</div>
         <strong>${esc(score)}</strong>
-        <div>${aLogo ? `<img src="${esc(aLogo)}" alt="">` : ""}${aid ? `<b class="clickable-link" data-open-team="${esc(aid)}" data-team-league="${esc(leagueId)}">${esc(an)}</b>` : `<b>${esc(an)}</b>`}</div>
+        <div>${aLogo ? `<img src="${esc(aLogo)}" alt="لوگوی ${esc(an)}">` : ""}${aid ? `<b class="clickable-link" data-open-team="${esc(aid)}" data-team-league="${esc(leagueId)}">${esc(an)}</b>` : `<b>${esc(an)}</b>`}</div>
       </div>
       <div class="tv-meta">
         <span>🕒 ${esc(timeText(event?.date || comp?.date))}</span>
@@ -2390,7 +2389,7 @@ async function loadNews(bypassCache = false){
       const safe = typeof link === "string" && /^https?:\/\//i.test(link) ? link : "";
       return `<article class="news-card">
         <div class="news-thumb-wrap">
-          <img class="news-thumb" src="${esc(imgUrl || PHOTO_POOL[0].img)}" alt="${esc(title)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[1].img)}'">
+          <img class="news-thumb" src="${esc(imgUrl || PHOTO_POOL[0].img)}" alt="تصویر خبر: ${esc(title)}" loading="lazy" onerror="this.src='${esc(PHOTO_POOL[1].img)}'">
         </div>
         <div class="news-body">
           <span class="news-tag">⚽ ${esc(tag)}</span>
