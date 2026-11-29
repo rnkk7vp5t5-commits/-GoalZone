@@ -76,7 +76,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
   font-size: 11.5px;
   color: var(--muted);
@@ -85,7 +85,7 @@ button {
 .dual-date-badges {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
@@ -129,14 +129,14 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -146,7 +146,7 @@ header {
   color: var(--teal);
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   letter-spacing: 0.3px;
 }
 
@@ -158,7 +158,7 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 11px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: rgba(245, 194, 107, 0.12);
   border: 1px solid rgba(245, 194, 107, 0.38);
@@ -183,7 +183,7 @@ header {
 .header-actions-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
   flex: 1;
   justify-content: flex-end;
@@ -194,8 +194,8 @@ header {
   align-items: center;
   gap: 6px;
   flex: 1;
-  max-width: 320px;
-  min-width: 190px;
+  max-width: 310px;
+  min-width: 170px;
 }
 
 .header-search-box input {
@@ -203,7 +203,7 @@ header {
   background: rgba(6, 12, 22, 0.92);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 6px 12px;
   font-size: 12px;
   color: var(--text);
 }
@@ -212,7 +212,7 @@ header {
   border: 1px solid rgba(46, 230, 197, 0.45);
   background: rgba(46, 230, 197, 0.12);
   color: var(--teal);
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
@@ -233,7 +233,7 @@ header {
 
 nav {
   display: flex;
-  gap: 5px;
+  gap: 4px;
   flex-wrap: wrap;
   align-items: center;
 }
@@ -243,7 +243,7 @@ nav button,
   border: 1px solid var(--line);
   background: rgba(16, 29, 48, 0.9);
   color: var(--text);
-  padding: 6px 11px;
+  padding: 6px 10px;
   border-radius: 10px;
   font-size: 12px;
   font-weight: 600;
@@ -288,7 +288,7 @@ nav button.support-nav-btn {
   color: #ff9aa8;
 }
 
-/* Main Top Showcase Hero Banner */
+/* Main Top Showcase Hero Banner (Ultra-HD / 4K High-Res Source) */
 .hero-banner {
   width: 95%;
   max-width: 1440px;
@@ -299,7 +299,7 @@ nav button.support-nav-btn {
   border: 1px solid rgba(46, 230, 197, 0.28);
   background:
     linear-gradient(90deg, rgba(4, 10, 19, 0.96) 0%, rgba(7, 20, 38, 0.78) 50%, rgba(5, 12, 24, 0.45) 100%),
-    url("https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg/1200px-Cristiano_Ronaldo_playing_for_Manchester_United_against_Fulham.jpg") center 20%/cover no-repeat;
+    url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=3840&q=100") center 35%/cover no-repeat;
   min-height: 192px;
   display: flex;
   align-items: center;
@@ -364,8 +364,8 @@ nav button.support-nav-btn {
   max-width: 1440px;
   margin: 0 auto 20px;
   display: grid;
-  grid-template-columns: 275px 1fr 300px;
-  gap: 14px;
+  grid-template-columns: 280px 1fr 295px;
+  gap: 12px;
   align-items: start;
 }
 
@@ -373,8 +373,8 @@ nav button.support-nav-btn {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 15px;
-  padding: 13px;
-  margin-bottom: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
 
@@ -382,9 +382,9 @@ nav button.support-nav-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   padding-bottom: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -439,16 +439,17 @@ nav button.support-nav-btn {
   text-decoration: underline;
 }
 
+/* Tighter spacing between teams & score */
 .mini-match-row {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 8px;
+  padding: 7px 8px;
   border-radius: 10px;
   background: var(--surface2);
   border: 1px solid transparent;
-  margin-bottom: 7px;
+  margin-bottom: 6px;
   cursor: pointer;
   transition: 0.15s;
 }
@@ -461,20 +462,25 @@ nav button.support-nav-btn {
 .mini-team {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   font-size: 11.5px;
   font-weight: 600;
-  overflow: hidden;
+  min-width: 0;
 }
 
 .mini-team.away {
-  justify-content: flex-end;
+  justify-content: flex-start;
   text-align: left;
 }
 
+.mini-team.home {
+  justify-content: flex-end;
+  text-align: right;
+}
+
 .mini-team img {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -487,19 +493,22 @@ nav button.support-nav-btn {
 
 .mini-score-box {
   text-align: center;
-  min-width: 48px;
+  flex-shrink: 0;
+  padding: 0 3px;
 }
 
 .mini-score {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 900;
   color: var(--gold);
+  line-height: 1.2;
 }
 
 .mini-min {
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--red);
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .clasico-card {
@@ -508,11 +517,10 @@ nav button.support-nav-btn {
   overflow: hidden;
   border: 1px solid rgba(245, 194, 107, 0.35);
   background:
-    linear-gradient(120deg, rgba(8, 18, 34, 0.92), rgba(17, 36, 64, 0.82)),
-    url("https://cdn.britannica.com/22/278122-050-25BC1EA1/Ronaldinho-barcelona-UEFA-champions-league-final-barcelona-arsenal-stade-de-france-may-17-2006.jpg") center/cover no-repeat;
-  padding: 18px;
-  margin-bottom: 14px;
-  min-height: 190px;
+    linear-gradient(125deg, rgba(8, 18, 34, 0.92), rgba(17, 36, 64, 0.84)),
+    url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=3840&q=100") center/cover no-repeat;
+  padding: 15px;
+  margin-bottom: 12px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -523,55 +531,51 @@ nav button.support-nav-btn {
   background: rgba(255, 77, 109, 0.2);
   border: 1px solid rgba(255, 77, 109, 0.5);
   color: #ff9aa8;
-  padding: 3px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
 }
 
 .clasico-teams {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 12px 0;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0;
   text-align: center;
 }
 
-.clasico-side {
-  flex: 1;
-}
-
 .clasico-side img {
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
   display: block;
-  margin: 0 auto 5px;
+  margin: 0 auto 4px;
 }
 
 .clasico-side b {
-  font-size: 14px;
+  font-size: 12.5px;
   color: #fff;
 }
 
 .clasico-vs {
-  padding: 6px 14px;
+  padding: 5px 11px;
   border-radius: 999px;
   background: rgba(6, 12, 22, 0.85);
   border: 1px solid var(--gold);
   color: var(--gold);
   font-weight: 900;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .clasico-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
-  font-size: 11.5px;
+  font-size: 11px;
   color: #d6e4f5;
 }
 
@@ -598,7 +602,7 @@ nav button.support-nav-btn {
 
 .news-tile img {
   width: 100%;
-  height: 105px;
+  height: 110px;
   object-fit: cover;
   object-position: top center;
   display: block;
@@ -795,7 +799,7 @@ textarea:focus {
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
-  gap: 12px;
+  gap: 11px;
 }
 
 .news-grid {
@@ -808,7 +812,7 @@ textarea:focus {
   background: linear-gradient(160deg, rgba(22, 38, 60, 0.92), rgba(11, 20, 34, 0.97));
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 13px;
+  padding: 12px;
   cursor: pointer;
   position: relative;
   transition: border-color 0.2s, transform 0.16s, box-shadow 0.2s;
@@ -835,7 +839,7 @@ textarea:focus {
   gap: 8px;
   color: var(--muted);
   font-size: 11.5px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .important-label {
@@ -860,44 +864,48 @@ textarea:focus {
   animation: pulse 1.3s infinite;
 }
 
+/* Compact team + score alignment */
 .teams {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   text-align: center;
 }
 
 .team {
   font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.5;
+  font-weight: 600;
+  line-height: 1.45;
+  flex: 1;
+  min-width: 0;
 }
 
 .team img {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   display: block;
-  margin: 0 auto 5px;
+  margin: 0 auto 4px;
 }
 
 .score {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
   white-space: nowrap;
   color: var(--gold);
+  padding: 0 4px;
 }
 
 .status {
   font-size: 11.5px;
   color: var(--muted);
-  margin-top: 10px;
+  margin-top: 8px;
   text-align: center;
 }
 
 .tv-cta {
-  margin-top: 9px;
+  margin-top: 8px;
   padding: 6px 10px;
   border-radius: 999px;
   background: rgba(46, 230, 197, 0.11);
@@ -1054,7 +1062,7 @@ th:first-child {
 .news-thumb-wrap {
   position: relative;
   width: 100%;
-  height: 178px;
+  height: 184px;
   background: #08121f;
   overflow: hidden;
 }
@@ -1531,35 +1539,6 @@ th:first-child {
   border: 1px solid rgba(255, 77, 109, 0.45);
 }
 
-.recent-five-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 11px;
-  margin-top: 12px;
-}
-
-.recent-five-card {
-  background: var(--panel2);
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 12px;
-}
-
-.recent-five-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-
-.recent-five-head img {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-}
-
 .compare-picker {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -1883,11 +1862,11 @@ th:first-child {
 }
 
 .detail-score {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  gap: 10px;
+  gap: 14px;
   margin: 16px 0 10px;
 }
 
@@ -1913,15 +1892,6 @@ th:first-child {
   font-size: 12px;
   color: var(--muted);
   margin-top: 6px;
-}
-
-.tv-ticker {
-  margin-top: 12px;
-  background: rgba(5, 9, 17, 0.75);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 12.5px;
 }
 
 .detail-panel {
@@ -2135,16 +2105,16 @@ footer .logo {
 
   .mini-team {
     font-size: 10px;
-    gap: 4px;
+    gap: 3px;
   }
 
   .mini-team img {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
 
   .mini-score-box {
-    min-width: 38px;
+    min-width: 34px;
   }
 
   .mini-score {
@@ -2161,7 +2131,6 @@ footer .logo {
 
   .compare-picker,
   .compare-head,
-  .recent-five-grid,
   .dual-benches {
     grid-template-columns: 1fr;
   }
@@ -2259,7 +2228,7 @@ footer .logo {
 <!-- HOME PAGE: 3-Column Dashboard + Full Highlights & Favorites -->
 <section class="page active" id="page-home">
   <div class="dashboard-shell">
-    <!-- Left Column: Live Matches & Upcoming -->
+    <!-- Left Column: Live Matches, Upcoming & Clasico Card -->
     <aside>
       <div class="panel-card">
         <div class="panel-head">
@@ -2279,12 +2248,9 @@ footer .logo {
         </div>
         <div id="dashUpcomingBox"><div class="message">⏳ در حال بارگذاری...</div></div>
       </div>
-    </aside>
 
-    <!-- Center Column: Featured Match Card + Latest News + Favorites -->
-    <div>
       <div class="clasico-card">
-        <span class="clasico-tag">🔥 ال‌کلاسیکو و دیدار ویژه · GoalZone</span>
+        <span class="clasico-tag">🔥 ال‌کلاسیکو ویژه · GoalZone</span>
         <div class="clasico-teams">
           <div class="clasico-side">
             <img src="https://a.espncdn.com/i/teamlogos/soccer/500/86.png" alt="رئال مادرید" onerror="this.style.display='none'">
@@ -2297,11 +2263,14 @@ footer .logo {
           </div>
         </div>
         <div class="clasico-footer">
-          <span>پوشش زنده، آمار، ترکیب و گزارش لحظه‌ای در GoalZone</span>
-          <button class="hero-cta" style="padding:5px 12px;font-size:11px" onclick="goPage('compare')">مقایسه تیم‌ها</button>
+          <span>مقایسه و آمار در GoalZone</span>
+          <button class="hero-cta" style="padding:4px 10px;font-size:10.5px" onclick="goPage('compare')">مقایسه</button>
         </div>
       </div>
+    </aside>
 
+    <!-- Center Column: Latest News & Favorites -->
+    <div>
       <div class="panel-card">
         <div class="panel-head">
           <span class="panel-title">📰 آخرین اخبار</span>
@@ -2515,18 +2484,18 @@ footer .logo {
     </div>
     <div class="compare-picker">
       <div class="compare-side-box">
-        <span class="compare-side-label">تیم اول</span>
+        <span class="compare-side-label">تیم اول (لیگ و تیم)</span>
         <select id="compareLeagueA" aria-label="انتخاب لیگ تیم اول"></select>
         <select id="compareTeamA" aria-label="انتخاب تیم اول"></select>
       </div>
       <span class="compare-vs">VS</span>
       <div class="compare-side-box">
-        <span class="compare-side-label">تیم دوم</span>
+        <span class="compare-side-label">تیم دوم (لیگ و تیم)</span>
         <select id="compareLeagueB" aria-label="انتخاب لیگ تیم دوم"></select>
         <select id="compareTeamB" aria-label="انتخاب تیم دوم"></select>
       </div>
     </div>
-    <div id="compareResult" class="message">تیم‌های مورد نظر را برای مقایسه آمار و نتایج رویارویی انتخاب کنید.</div>
+    <div id="compareResult" class="message">در حال بارگذاری لیست تیم‌ها برای مقایسه...</div>
   </div>
 </section>
 
@@ -2992,6 +2961,23 @@ function playerPhoto(athlete) {
   return id ? `https://a.espncdn.com/i/headshots/soccer/players/full/${id}.png` : "";
 }
 
+function upgradeTo4kImage(url) {
+  if (!url) return "";
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes("images.unsplash.com")) {
+      u.searchParams.set("w", "3840");
+      u.searchParams.set("q", "100");
+      u.searchParams.set("auto", "format");
+      u.searchParams.set("fit", "crop");
+      return u.toString();
+    }
+    return url;
+  } catch {
+    return url;
+  }
+}
+
 /* Optional Account System (like big sites, non-blocking) */
 function getUsersList() {
   try {
@@ -3260,7 +3246,6 @@ const allDayMatchesCache = {};
 const dayLoadingCache = {};
 const teamsByLeagueCache = {};
 let activeDayTarget = null;
-let activeDayFilterState = { league: "all", state: "all", search: "" };
 let activeDayRefreshTimer = null;
 
 function updateDayDateLabels() {
@@ -3306,11 +3291,6 @@ function showPage(page, pushState = true) {
   } else if (page.startsWith("day-")) {
     const key = page.replace("day-", "");
     activeDayTarget = key;
-    activeDayFilterState = {
-      league: document.querySelector(`.day-league-filter[data-target="${key}"]`)?.value || "all",
-      state: document.querySelector(`.day-state-filter[data-target="${key}"]`)?.value || "all",
-      search: (document.querySelector(`.day-search-input[data-target="${key}"]`)?.value || "").trim()
-    };
     loadDayMatches(key, dateInputs[key]);
     activeDayRefreshTimer = setInterval(() => {
       if (currentPage === `day-${key}` && dateInputs[key]) {
@@ -3559,7 +3539,7 @@ async function loadHomeDashboard(silent = false) {
       } else {
         liveBox.innerHTML = liveMatches.slice(0, 5).map(m => `
           <div class="mini-match-row" onclick="openMatch('${escapeHtml(m.league)}','${escapeHtml(m.id)}')">
-            <div class="mini-team">
+            <div class="mini-team home">
               ${m.home.logo ? `<img src="${escapeHtml(m.home.logo)}" alt="" onerror="this.style.display='none'">` : ""}
               <span>${escapeHtml(m.home.name)}</span>
             </div>
@@ -3582,7 +3562,7 @@ async function loadHomeDashboard(silent = false) {
       } else {
         upBox.innerHTML = sidebarMatches.map(m => `
           <div class="mini-match-row" onclick="openMatch('${escapeHtml(m.league)}','${escapeHtml(m.id)}')">
-            <div class="mini-team">
+            <div class="mini-team home">
               ${m.home.logo ? `<img src="${escapeHtml(m.home.logo)}" alt="" onerror="this.style.display='none'">` : ""}
               <span>${escapeHtml(m.home.name)}</span>
             </div>
@@ -4093,12 +4073,13 @@ async function fetchLeagueTeams(leagueCode) {
   if (teamsByLeagueCache[leagueCode]) return teamsByLeagueCache[leagueCode];
   const data = await fetchJson(`https://site.api.espn.com/apis/site/v2/sports/soccer/${leagueCode}/teams`);
   const rawTeams = data?.sports?.[0]?.leagues?.[0]?.teams || [];
-  const teams = rawTeams.map(item => {
+  const teams = rawTeams.map((item, idx) => {
     const t = item.team || item;
+    const rawTitle = t.shortDisplayName || t.displayName || t.name || `تیم ${idx + 1}`;
     return {
-      id: t.id || "",
-      name: faTeamName(t.shortDisplayName || t.displayName || t.name),
-      rawName: t.displayName || t.name || "",
+      id: String(t.id || `${leagueCode}-${idx}`),
+      name: faTeamName(rawTitle),
+      rawName: t.displayName || t.name || rawTitle,
       logo: teamLogo(t),
       leagueCode
     };
@@ -4146,6 +4127,27 @@ document.getElementById("loadEntitiesBtn").addEventListener("click", loadEntitie
 document.getElementById("entityLeagueSelect").addEventListener("change", loadEntities);
 document.getElementById("entitySearchInput").addEventListener("input", loadEntities);
 
+async function fillCompareTeamDropdown(leagueSel, teamSel, preferIndex = 0) {
+  teamSel.innerHTML = `<option value="">در حال دریافت تیم‌ها...</option>`;
+  try {
+    const teams = await fetchLeagueTeams(leagueSel.value);
+    if (!teams.length) {
+      teamSel.innerHTML = `<option value="">تیمی یافت نشد</option>`;
+      return;
+    }
+    teamSel.innerHTML = teams.map(t =>
+      `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`
+    ).join("");
+    if (teams.length > preferIndex) {
+      teamSel.selectedIndex = preferIndex;
+    } else {
+      teamSel.selectedIndex = 0;
+    }
+  } catch {
+    teamSel.innerHTML = `<option value="">خطا در دریافت تیم‌ها</option>`;
+  }
+}
+
 async function initCompareSelectors() {
   const lA = document.getElementById("compareLeagueA");
   const lB = document.getElementById("compareLeagueB");
@@ -4153,19 +4155,19 @@ async function initCompareSelectors() {
   const tB = document.getElementById("compareTeamB");
   if (!lA || !lB || !tA || !tB) return;
 
-  async function fillTeams(leagueSel, teamSel) {
-    const teams = await fetchLeagueTeams(leagueSel.value);
-    teamSel.innerHTML = teams.map(t =>
-      `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`
-    ).join("");
-  }
+  await Promise.all([
+    fillCompareTeamDropdown(lA, tA, 0),
+    fillCompareTeamDropdown(lB, tB, 1)
+  ]);
 
-  await fillTeams(lA, tA);
-  await fillTeams(lB, tB);
-  if (tB.options.length > 1) tB.selectedIndex = 1;
-
-  lA.onchange = async () => { await fillTeams(lA, tA); runTeamComparison(); };
-  lB.onchange = async () => { await fillTeams(lB, tB); runTeamComparison(); };
+  lA.onchange = async () => {
+    await fillCompareTeamDropdown(lA, tA, 0);
+    runTeamComparison();
+  };
+  lB.onchange = async () => {
+    await fillCompareTeamDropdown(lB, tB, 1);
+    runTeamComparison();
+  };
   tA.onchange = runTeamComparison;
   tB.onchange = runTeamComparison;
 
@@ -4178,7 +4180,11 @@ async function runTeamComparison() {
   const idA = document.getElementById("compareTeamA").value;
   const idB = document.getElementById("compareTeamB").value;
   const box = document.getElementById("compareResult");
-  if (!idA || !idB) return;
+  if (!idA || !idB) {
+    box.className = "message";
+    box.textContent = "لطفاً هر دو تیم را از لیست انتخاب کنید.";
+    return;
+  }
 
   box.className = "message";
   box.textContent = "در حال مقایسه آمار و فرم دو تیم...";
@@ -4258,7 +4264,7 @@ async function fetchNewsArticles() {
     title: a.headline || a.title || "خبر فوتبال",
     desc: a.description || a.summary || "",
     link: a.links?.web?.href || a.links?.mobile?.href || "",
-    img: a.images?.[0]?.url || "",
+    img: upgradeTo4kImage(a.images?.[0]?.url || ""),
     published: a.published ? formatIranDateFa(a.published) : ""
   }));
 }
