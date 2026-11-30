@@ -27,13 +27,13 @@
   --surface: #0b1524;
   --surface2: #101f35;
   --surface3: #162b48;
-  --panel: rgba(12, 22, 38, 0.92);
-  --panel2: rgba(18, 32, 53, 0.96);
+  --panel: rgba(12, 22, 38, 0.94);
+  --panel2: rgba(18, 32, 53, 0.97);
   --green: #22c55e;
   --teal: #2ee6c5;
   --gold: #f5c26b;
   --text: #f4f7fb;
-  --muted: #95acc4;
+  --muted: #9eb3c9;
   --line: rgba(148, 179, 212, 0.16);
   --red: #ff4d6d;
   --blue: #38bdf8;
@@ -53,7 +53,7 @@ html, body {
   background-attachment: fixed;
   color: var(--text);
   font-family: "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
@@ -82,7 +82,7 @@ button {
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -119,7 +119,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 25;
-  background: rgba(7, 15, 27, 0.96);
+  background: rgba(7, 15, 27, 0.97);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -208,7 +208,7 @@ header {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text);
 }
 
@@ -237,7 +237,7 @@ header {
 
 nav {
   display: flex;
-  gap: 4px;
+  gap: 5px;
   flex-wrap: wrap;
   align-items: center;
 }
@@ -245,11 +245,11 @@ nav {
 nav button,
 .btn {
   border: 1px solid var(--line);
-  background: rgba(16, 29, 48, 0.9);
+  background: rgba(16, 29, 48, 0.92);
   color: var(--text);
-  padding: 6px 10px;
+  padding: 6px 11px;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   transition: border-color 0.2s, color 0.2s, transform 0.15s, background 0.2s;
 }
@@ -292,7 +292,7 @@ nav button.support-nav-btn {
   color: #ff9aa8;
 }
 
-/* Main Top Showcase Hero Banner (Placed after matches on Home so matches sit right below header) */
+/* Showcase Hero Banner */
 .hero-banner {
   width: 95%;
   max-width: 1440px;
@@ -337,7 +337,7 @@ nav button.support-nav-btn {
 .hero-inner p {
   margin: 0 0 10px;
   color: #cbd8e8;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .hero-cta {
@@ -350,7 +350,7 @@ nav button.support-nav-btn {
   padding: 7px 14px;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 12px;
+  font-size: 12.5px;
   box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
 }
 
@@ -362,13 +362,22 @@ nav button.support-nav-btn {
   margin-right: 8px;
 }
 
-/* 3-Column Dashboard Shell starting right below header */
+/* Ordered Match Stack right below header */
+.ordered-matches-wrap {
+  width: 95%;
+  max-width: 1440px;
+  margin: 12px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .dashboard-shell {
   width: 95%;
   max-width: 1440px;
   margin: 10px auto 16px;
   display: grid;
-  grid-template-columns: 280px 1fr 295px;
+  grid-template-columns: 290px 1fr 300px;
   gap: 12px;
   align-items: start;
 }
@@ -377,7 +386,7 @@ nav button.support-nav-btn {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 15px;
-  padding: 12px;
+  padding: 13px;
   margin-bottom: 12px;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
@@ -386,14 +395,14 @@ nav button.support-nav-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  padding-bottom: 8px;
-  margin-bottom: 9px;
+  gap: 8px;
+  padding-bottom: 9px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
 
 .panel-title {
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 800;
   color: #fff;
   display: flex;
@@ -406,14 +415,14 @@ nav button.support-nav-btn {
   align-items: center;
   gap: 5px;
   color: var(--red);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 
 .live-badge-dot::before {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--red);
   animation: pulse 1.3s infinite;
@@ -434,7 +443,7 @@ nav button.support-nav-btn {
   background: none;
   border: 0;
   color: var(--teal);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   padding: 0;
 }
@@ -443,41 +452,62 @@ nav button.support-nav-btn {
   text-decoration: underline;
 }
 
-/* Close-together team matchup rows (no wide left-right stretch) */
-.mini-match-row {
+/* Horizontal full-width match rows with clear names & logos */
+.match-rows-list {
   display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mini-match-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 8px;
-  border-radius: 10px;
-  background: var(--surface2);
-  border: 1px solid transparent;
-  margin-bottom: 6px;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: linear-gradient(155deg, rgba(20, 35, 56, 0.94), rgba(11, 20, 34, 0.98));
+  border: 1px solid rgba(148, 179, 212, 0.16);
   cursor: pointer;
-  transition: 0.15s;
+  transition: 0.16s;
+}
+
+.mini-match-row.important {
+  border-color: rgba(245, 194, 107, 0.42);
+}
+
+.mini-match-row.is-live {
+  border-color: var(--red);
 }
 
 .mini-match-row:hover {
-  border-color: rgba(46, 230, 197, 0.5);
+  border-color: rgba(46, 230, 197, 0.6);
   background: var(--surface3);
 }
 
 .mini-team {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 11.5px;
-  font-weight: 600;
-  max-width: 96px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  min-width: 0;
+}
+
+.mini-team.home-side {
+  justify-content: flex-start;
+  text-align: right;
+}
+
+.mini-team.away-side {
+  justify-content: flex-end;
+  text-align: left;
 }
 
 .mini-team img {
-  width: 17px;
-  height: 17px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -491,21 +521,27 @@ nav button.support-nav-btn {
 .mini-score-box {
   text-align: center;
   flex-shrink: 0;
-  padding: 0 3px;
+  padding: 0 8px;
+  min-width: 78px;
 }
 
 .mini-score {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 900;
   color: var(--gold);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .mini-min {
-  font-size: 9.5px;
-  color: var(--red);
+  font-size: 11px;
+  color: var(--muted);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.mini-min.live-txt {
+  color: var(--red);
 }
 
 .news-grid-3 {
@@ -531,7 +567,7 @@ nav button.support-nav-btn {
 
 .news-tile img {
   width: 100%;
-  height: 110px;
+  height: 115px;
   object-fit: cover;
   object-position: top center;
   display: block;
@@ -547,7 +583,7 @@ nav button.support-nav-btn {
 
 .news-tile h4 {
   margin: 0 0 5px;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.45;
   color: #fff;
   display: -webkit-box;
@@ -558,7 +594,7 @@ nav button.support-nav-btn {
 
 .news-tile p {
   margin: 0 0 8px;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -569,7 +605,7 @@ nav button.support-nav-btn {
 .news-tile a {
   margin-top: auto;
   color: var(--teal);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -577,12 +613,12 @@ nav button.support-nav-btn {
 .compact-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .compact-table th,
 .compact-table td {
-  padding: 6px 4px;
+  padding: 7px 5px;
   border-bottom: 1px solid var(--line);
   text-align: center;
 }
@@ -590,7 +626,7 @@ nav button.support-nav-btn {
 .compact-table th {
   color: var(--muted);
   font-weight: 700;
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .compact-table td:first-child,
@@ -601,16 +637,17 @@ nav button.support-nav-btn {
 .compact-team {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 135px;
+  max-width: 145px;
+  font-weight: 700;
 }
 
 .compact-team img {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -626,12 +663,12 @@ nav button.support-nav-btn {
 .promo-box h4 {
   margin: 0 0 5px;
   color: var(--gold);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .promo-box p {
   margin: 0 0 10px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: #d6e4f5;
 }
 
@@ -685,13 +722,17 @@ h3 {
 }
 
 .sub-title {
-  margin: 14px 0 9px;
+  margin: 12px 0 9px;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--gold);
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.sub-title:first-child {
+  margin-top: 0;
 }
 
 .muted {
@@ -715,7 +756,7 @@ textarea {
   padding: 8px 12px;
   border-radius: 10px;
   max-width: 100%;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 select:focus,
@@ -726,9 +767,9 @@ textarea:focus {
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
-  gap: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
 .news-grid {
@@ -737,11 +778,12 @@ textarea:focus {
   gap: 14px;
 }
 
+/* Horizontal match row inside subpages too */
 .match {
-  background: linear-gradient(160deg, rgba(22, 38, 60, 0.92), rgba(11, 20, 34, 0.97));
+  background: linear-gradient(155deg, rgba(21, 36, 58, 0.95), rgba(11, 20, 34, 0.98));
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px;
+  border-radius: 13px;
+  padding: 12px 14px;
   cursor: pointer;
   position: relative;
   transition: border-color 0.2s, transform 0.16s, box-shadow 0.2s;
@@ -749,8 +791,8 @@ textarea:focus {
 
 .match:hover {
   border-color: rgba(46, 230, 197, 0.6);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
 }
 
 .match.important {
@@ -793,60 +835,67 @@ textarea:focus {
   animation: pulse 1.3s infinite;
 }
 
-/* Compact team + score right next to each other */
 .teams {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-align: center;
+  gap: 10px;
 }
 
 .team {
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  max-width: 96px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.4;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team.home-team {
+  justify-content: flex-start;
+  text-align: right;
+}
+
+.team.away-team {
+  justify-content: flex-end;
+  text-align: left;
 }
 
 .team img {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
-  display: block;
-  margin: 0 auto 3px;
+  flex-shrink: 0;
 }
 
 .team span {
-  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .score {
-  font-size: 17px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 900;
   white-space: nowrap;
   color: var(--gold);
-  padding: 0 3px;
+  padding: 0 6px;
   flex-shrink: 0;
+  text-align: center;
 }
 
 .status {
   font-size: 11.5px;
   color: var(--muted);
-  margin-top: 8px;
+  margin-top: 7px;
   text-align: center;
 }
 
 .tv-cta {
   margin-top: 8px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: 999px;
   background: rgba(46, 230, 197, 0.11);
   border: 1px solid rgba(46, 230, 197, 0.32);
@@ -863,7 +912,7 @@ textarea:focus {
   color: var(--muted);
   text-align: center;
   line-height: 1.8;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .error {
@@ -888,7 +937,7 @@ td {
   padding: 9px 8px;
   border-bottom: 1px solid var(--line);
   text-align: center;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 th {
@@ -967,7 +1016,7 @@ th:first-child {
 
 .entity-sub {
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 12px;
   margin-top: 2px;
 }
 
@@ -977,7 +1026,7 @@ th:first-child {
   border: 1px solid rgba(46, 230, 197, 0.3);
   padding: 4px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1034,7 +1083,7 @@ th:first-child {
   border: 1px solid rgba(245, 194, 107, 0.32);
   padding: 2px 9px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   margin-bottom: 8px;
 }
@@ -1100,7 +1149,7 @@ th:first-child {
 }
 
 .support-form-row label {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--gold);
 }
@@ -1118,7 +1167,7 @@ th:first-child {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--muted);
   margin-bottom: 5px;
 }
@@ -1140,7 +1189,7 @@ th:first-child {
 }
 
 .faq-a {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
@@ -1181,7 +1230,7 @@ th:first-child {
   margin-top: 10px;
   padding: 9px 12px;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: 12.5px;
   display: none;
 }
 
@@ -1302,7 +1351,7 @@ th:first-child {
   justify-content: space-between;
   align-items: center;
   color: #fff;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   padding: 4px 10px;
   background: rgba(6, 12, 22, 0.55);
@@ -1373,7 +1422,7 @@ th:first-child {
 
 .pitch-name {
   margin-top: 3px;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1.2;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
@@ -1385,7 +1434,7 @@ th:first-child {
 
 .pitch-num {
   margin-top: 1px;
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 800;
   color: var(--gold);
   background: rgba(5, 12, 22, 0.85);
@@ -1408,7 +1457,7 @@ th:first-child {
 }
 
 .bench-mini-title {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--gold);
   margin-bottom: 6px;
@@ -1428,7 +1477,7 @@ th:first-child {
   border: 1px solid var(--line);
   border-radius: 7px;
   padding: 3px 7px;
-  font-size: 10.5px;
+  font-size: 11px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1498,7 +1547,7 @@ th:first-child {
 }
 
 .compare-side-label {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--gold);
 }
@@ -1603,7 +1652,7 @@ th:first-child {
 .stat-label {
   text-align: center;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -1654,7 +1703,7 @@ th:first-child {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 11.5px;
+  font-size: 12px;
   margin-bottom: 10px;
 }
 
@@ -1682,7 +1731,7 @@ th:first-child {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--teal);
   margin-top: 8px;
@@ -1780,7 +1829,7 @@ th:first-child {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
   border-bottom: 1px solid var(--line);
   padding-bottom: 10px;
@@ -1829,7 +1878,7 @@ th:first-child {
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 6px;
 }
@@ -1840,7 +1889,7 @@ th:first-child {
   border-radius: 13px;
   padding: 13px;
   line-height: 1.85;
-  font-size: 12.5px;
+  font-size: 13px;
   margin: 8px 0;
 }
 
@@ -1873,7 +1922,7 @@ footer {
   background: linear-gradient(180deg, rgba(7, 13, 23, 0.5), rgba(3, 6, 12, 0.97));
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 footer .logo {
@@ -1893,7 +1942,7 @@ footer .logo {
   background: none;
   border: 0;
   color: var(--teal);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   text-decoration: underline;
 }
@@ -1926,24 +1975,24 @@ footer .logo {
 
 @media (max-width: 650px) {
   body {
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.55;
   }
 
   .dual-date-bar {
-    padding: 4px 2%;
-    font-size: 10px;
+    padding: 5px 2.5%;
+    font-size: 11px;
     gap: 5px;
   }
 
   .date-chip {
-    padding: 2px 7px;
-    font-size: 9.5px;
+    padding: 2px 8px;
+    font-size: 10.5px;
   }
 
   header {
-    padding: 6px 2%;
-    gap: 5px;
+    padding: 7px 2.5%;
+    gap: 6px;
   }
 
   .header-top-row {
@@ -1951,128 +2000,123 @@ footer .logo {
   }
 
   .logo {
-    font-size: 15px;
+    font-size: 16.5px;
     gap: 6px;
   }
 
   .brand-mark {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
   }
 
   .top-makers {
-    font-size: 9.5px;
+    font-size: 10.5px;
     padding: 2px 8px;
   }
 
   .header-search-box {
     max-width: 100%;
-    min-width: 135px;
+    min-width: 150px;
   }
 
   .header-search-box input,
   .auth-header-btn {
-    padding: 4px 10px;
-    font-size: 10.5px;
+    padding: 5px 10px;
+    font-size: 11.5px;
   }
 
   nav {
     width: 100%;
     overflow: auto;
     flex-wrap: nowrap;
-    gap: 4px;
+    gap: 5px;
   }
 
   nav button,
   .btn {
     white-space: nowrap;
-    padding: 4px 7px;
-    font-size: 10.5px;
+    padding: 5px 9px;
+    font-size: 11.5px;
     border-radius: 8px;
   }
 
   .hero-banner {
-    width: 96%;
+    width: 95%;
     margin: 10px auto;
-    min-height: 132px;
-    padding: 12px 14px;
+    min-height: 138px;
+    padding: 13px 15px;
     border-radius: 14px;
   }
 
   .hero-brand {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   .hero-inner h1 {
-    font-size: 16px;
+    font-size: 17px;
     margin-bottom: 4px;
   }
 
   .hero-inner p {
-    font-size: 10.5px;
+    font-size: 11.5px;
     margin-bottom: 8px;
   }
 
   .hero-cta {
-    padding: 5px 10px;
-    font-size: 10.5px;
+    padding: 6px 12px;
+    font-size: 11.5px;
   }
 
+  .ordered-matches-wrap,
   .dashboard-shell {
-    width: 96%;
-    gap: 8px;
-    margin: 8px auto 10px;
+    width: 95%;
+    gap: 10px;
+    margin: 10px auto;
   }
 
   .panel-card,
   .section {
-    padding: 9px;
-    margin-bottom: 8px;
-    border-radius: 12px;
+    padding: 11px;
+    margin-bottom: 10px;
+    border-radius: 14px;
   }
 
   .panel-title,
   h2 {
-    font-size: 12px;
+    font-size: 14.5px;
   }
 
-  .mini-match-row {
-    padding: 5px 6px;
-    gap: 4px;
-    margin-bottom: 5px;
-    border-radius: 8px;
+  .mini-match-row,
+  .match {
+    padding: 11px 10px;
+    gap: 7px;
+    border-radius: 12px;
   }
 
-  .mini-team {
-    font-size: 10px;
-    gap: 3px;
-    max-width: 78px;
+  .mini-team,
+  .team {
+    font-size: 13.5px;
+    gap: 6px;
   }
 
-  .mini-team img {
-    width: 14px;
-    height: 14px;
+  .mini-team img,
+  .team img {
+    width: 26px;
+    height: 26px;
   }
 
   .mini-score-box {
-    min-width: 34px;
+    min-width: 68px;
+    padding: 0 4px;
   }
 
-  .mini-score {
-    font-size: 10.5px;
+  .mini-score,
+  .score {
+    font-size: 14px;
   }
 
   .mini-min {
-    font-size: 8.5px;
-  }
-
-  .team {
-    font-size: 11px;
-    max-width: 78px;
-  }
-
-  .score {
-    font-size: 14px;
+    font-size: 10.5px;
   }
 
   .news-grid-3 {
@@ -2087,8 +2131,8 @@ footer .logo {
 
   .detail-box,
   .auth-box {
-    padding: 11px;
-    margin: 4px auto;
+    padding: 12px;
+    margin: 6px auto;
   }
 
   .pitch-player {
@@ -2101,14 +2145,14 @@ footer .logo {
   }
 
   .pitch-name {
-    font-size: 8.5px;
+    font-size: 9px;
   }
 }
 </style>
 </head>
 <body>
 
-<!-- Dual Calendar Bar: Jalali + Gregorian + Live Clock -->
+<!-- Dual Calendar Top Strip (Jalali + Gregorian) -->
 <div class="dual-date-bar" aria-label="تاریخ هجری شمسی و میلادی">
   <div class="dual-date-badges">
     <span class="date-chip jalali" id="jalaliDateBadge">🗓️ هجری شمسی: در حال محاسبه...</span>
@@ -2162,41 +2206,52 @@ footer .logo {
   </nav>
 </header>
 
-<!-- HOME PAGE: Matches sit directly below header -->
+<!-- HOME PAGE: Ordered matches sit directly below header -->
 <section class="page active" id="page-home">
+  <div class="ordered-matches-wrap">
+    <div class="panel-card" style="margin-bottom:0">
+      <div class="panel-head">
+        <span class="panel-title">🔥 بازی‌های مهم امروز</span>
+        <button class="link-more" onclick="goPage('day-today')">لیست کامل امروز ←</button>
+      </div>
+      <div id="homeMatches" class="message">در حال بروزرسانی و دریافت مسابقات امروز...</div>
+    </div>
+
+    <div class="panel-card" style="margin-bottom:0">
+      <div class="panel-head">
+        <span class="panel-title">مسابقات زنده</span>
+        <span class="live-badge-dot">● Live</span>
+      </div>
+      <div id="dashLiveBox"><div class="message">⏳ در حال دریافت بازی‌های زنده...</div></div>
+      <div style="margin-top:8px;text-align:center">
+        <button class="link-more" onclick="goPage('live')">مشاهده همه مسابقات زنده ←</button>
+      </div>
+    </div>
+
+    <div class="panel-card" style="margin-bottom:0">
+      <div class="panel-head">
+        <span class="panel-title">📅 بازی‌های امروز</span>
+        <button class="link-more" onclick="goPage('day-today')">همه روزها ←</button>
+      </div>
+      <div id="dashUpcomingBox"><div class="message">⏳ در حال بارگذاری...</div></div>
+    </div>
+  </div>
+
   <div class="dashboard-shell">
-    <!-- Left Column: Live Matches & Upcoming -->
     <aside>
       <div class="panel-card">
         <div class="panel-head">
-          <span class="panel-title">مسابقات زنده</span>
-          <span class="live-badge-dot">● Live</span>
+          <span class="panel-title">🏆 جدول لیگ‌ها</span>
+          <select id="dashLeagueSelect" style="padding:4px 7px;font-size:11.5px"></select>
         </div>
-        <div id="dashLiveBox"><div class="message">⏳ در حال دریافت بازی‌های زنده...</div></div>
+        <div id="dashStandingsBox"><div class="message">⏳ در حال دریافت جدول...</div></div>
         <div style="margin-top:8px;text-align:center">
-          <button class="link-more" onclick="goPage('live')">مشاهده همه مسابقات زنده ←</button>
+          <button class="link-more" onclick="goPage('leagues')">مشاهده جدول کامل ←</button>
         </div>
-      </div>
-
-      <div class="panel-card">
-        <div class="panel-head">
-          <span class="panel-title">📅 بازی‌های امروز</span>
-          <button class="link-more" onclick="goPage('day-today')">همه روزها ←</button>
-        </div>
-        <div id="dashUpcomingBox"><div class="message">⏳ در حال بارگذاری...</div></div>
       </div>
     </aside>
 
-    <!-- Center Column: Today's Featured Matches + News + Favorites -->
     <div>
-      <div class="panel-card">
-        <div class="panel-head">
-          <span class="panel-title">🔥 بازی‌های مهم امروز</span>
-          <button class="link-more" onclick="goPage('day-today')">لیست کامل امروز ←</button>
-        </div>
-        <div id="homeMatches" class="message">در حال بروزرسانی و دریافت مسابقات امروز...</div>
-      </div>
-
       <div class="panel-card">
         <div class="panel-head">
           <span class="panel-title">📰 آخرین اخبار</span>
@@ -2216,19 +2271,7 @@ footer .logo {
       </div>
     </div>
 
-    <!-- Right Column: League Table, Top Scorers & Support Box -->
     <aside>
-      <div class="panel-card">
-        <div class="panel-head">
-          <span class="panel-title">🏆 جدول لیگ‌ها</span>
-          <select id="dashLeagueSelect" style="padding:3px 6px;font-size:11px"></select>
-        </div>
-        <div id="dashStandingsBox"><div class="message">⏳ در حال دریافت جدول...</div></div>
-        <div style="margin-top:8px;text-align:center">
-          <button class="link-more" onclick="goPage('leagues')">مشاهده جدول کامل ←</button>
-        </div>
-      </div>
-
       <div class="panel-card">
         <div class="panel-head">
           <span class="panel-title">🥇 بهترین گل‌زنان</span>
@@ -2723,6 +2766,8 @@ const TEAM_FA_NAMES = {
   "psv eindhoven": "آیندهوون",
   "feyenoord": "فاینورد",
   "benfica": "بنفیکا",
+  "famalicao": "فامالیکائو",
+  "fc famalicao": "فامالیکائو",
   "porto": "پورتو",
   "fc porto": "پورتو",
   "sporting cp": "اسپورتینگ لیسبون",
@@ -3408,6 +3453,34 @@ function populateDayLeagueSelect(key, matches) {
   sel.value = present.has(prev) ? prev : "all";
 }
 
+function horizontalMatchRowHtml(m, showTvCta = false) {
+  const isLive = m.state === "in";
+  const centerTop = m.state === "pre"
+    ? (escapeHtml(m.timeFa) || "VS")
+    : `${escapeHtml(m.home.score)} - ${escapeHtml(m.away.score)}`;
+  const centerSub = isLive
+    ? escapeHtml(m.statusText)
+    : escapeHtml(m.leagueName);
+
+  return `
+    <div class="mini-match-row ${m.important ? "important" : ""} ${isLive ? "is-live" : ""}" onclick="openMatch('${escapeHtml(m.league)}','${escapeHtml(m.id)}')">
+      <div class="mini-team home-side">
+        ${m.home.logo ? `<img src="${escapeHtml(m.home.logo)}" alt="${escapeHtml(m.home.name)}" onerror="this.style.display='none'">` : ""}
+        <span>${escapeHtml(m.home.name)}</span>
+      </div>
+      <div class="mini-score-box">
+        <div class="mini-score">${centerTop}</div>
+        <div class="mini-min ${isLive ? "live-txt" : ""}">${centerSub}</div>
+      </div>
+      <div class="mini-team away-side">
+        <span>${escapeHtml(m.away.name)}</span>
+        ${m.away.logo ? `<img src="${escapeHtml(m.away.logo)}" alt="${escapeHtml(m.away.name)}" onerror="this.style.display='none'">` : ""}
+      </div>
+    </div>
+    ${showTvCta && isLive ? `<div class="tv-cta" onclick="openMatch('${escapeHtml(m.league)}','${escapeHtml(m.id)}')">📺 پخش و آمار زنده</div>` : ""}
+  `;
+}
+
 function matchCardHtml(m, showTvCta = false) {
   const isLive = m.state === "in";
   const statusLine = m.state === "pre"
@@ -3425,14 +3498,14 @@ function matchCardHtml(m, showTvCta = false) {
         ${isLive ? `<span class="live-dot">زنده</span>` : (m.important ? `<span class="important-label">★ بازی مهم</span>` : `<span>${escapeHtml(m.dateFa || "")}</span>`)}
       </div>
       <div class="teams">
-        <div class="team">
+        <div class="team home-team">
           ${m.home.logo ? `<img src="${escapeHtml(m.home.logo)}" alt="${escapeHtml(m.home.name)}" onerror="this.style.display='none'">` : ""}
           <span>${escapeHtml(m.home.name)}</span>
         </div>
         <div class="score">${m.state === "pre" ? "VS" : `${escapeHtml(m.home.score)} - ${escapeHtml(m.away.score)}`}</div>
-        <div class="team">
-          ${m.away.logo ? `<img src="${escapeHtml(m.away.logo)}" alt="${escapeHtml(m.away.name)}" onerror="this.style.display='none'">` : ""}
+        <div class="team away-team">
           <span>${escapeHtml(m.away.name)}</span>
+          ${m.away.logo ? `<img src="${escapeHtml(m.away.logo)}" alt="${escapeHtml(m.away.name)}" onerror="this.style.display='none'">` : ""}
         </div>
       </div>
       <div class="status">${statusLine}</div>
@@ -3474,63 +3547,38 @@ async function loadHomeDashboard(silent = false) {
   try {
     const matches = await ensureDayMatches("today", todayStr, silent);
     const liveMatches = matches.filter(m => m.state === "in");
-    const upcomingOrAll = matches.filter(m => m.state !== "post").slice(0, 6);
-    const sidebarMatches = upcomingOrAll.length ? upcomingOrAll : matches.slice(0, 6);
+    const orderedToday = [...matches].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    if (homeBox) {
+      const importantToday = matches.filter(m => m.important);
+      const list = importantToday.length ? importantToday : orderedToday.slice(0, 10);
+      if (!list.length) {
+        homeBox.className = "message";
+        homeBox.textContent = "در حال حاضر مسابقه‌ای برای نمایش وجود ندارد.";
+      } else {
+        homeBox.className = "match-rows-list";
+        homeBox.innerHTML = list.map(m => horizontalMatchRowHtml(m, false)).join("");
+      }
+    }
 
     if (liveBox) {
       if (!liveMatches.length) {
-        liveBox.innerHTML = `<div class="message" style="padding:10px;font-size:11.5px">در این لحظه مسابقه زنده‌ای در حال پخش نیست.</div>`;
+        liveBox.innerHTML = `<div class="message" style="padding:10px;font-size:12px">در این لحظه مسابقه زنده‌ای در حال پخش نیست.</div>`;
       } else {
-        liveBox.innerHTML = liveMatches.slice(0, 5).map(m => `
-          <div class="mini-match-row" onclick="openMatch('${escapeHtml(m.league)}','${escapeHtml(m.id)}')">
-            <div class="mini-team">
-              ${m.home.logo ? `<img src="${escapeHtml(m.home.logo)}" alt="" onerror="this.style.display='none'">` : ""}
-              <span>${escapeHtml(m.home.name)}</span>
-            </div>
-            <div class="mini-score-box">
-              <div class="mini-score">${escapeHtml(m.home.score)} - ${escapeHtml(m.away.score)}</div>
-              <div class="mini-min">${escapeHtml(m.statusText)}</div>
-            </div>
-            <div class="mini-team">
-              ${m.away.logo ? `<img src="${escapeHtml(m.away.logo)}" alt="" onerror="this.style.display='none'">` : ""}
-              <span>${escapeHtml(m.away.name)}</span>
-            </div>
-          </div>
-        `).join("");
+        liveBox.innerHTML = `<div class="match-rows-list">${
+          liveMatches.slice(0, 6).map(m => horizontalMatchRowHtml(m, false)).join("")
+        }</div>`;
       }
     }
 
     if (upBox) {
-      if (!sidebarMatches.length) {
-        upBox.innerHTML = `<div class="message" style="padding:10px;font-size:11.5px">مسابقه‌ای ثبت نشده است.</div>`;
+      if (!orderedToday.length) {
+        upBox.innerHTML = `<div class="message" style="padding:10px;font-size:12px">مسابقه‌ای ثبت نشده است.</div>`;
       } else {
-        upBox.innerHTML = sidebarMatches.map(m => `
-          <div class="mini-match-row" onclick="openMatch('${escapeHtml(m.league)}','${escapeHtml(m.id)}')">
-            <div class="mini-team">
-              ${m.home.logo ? `<img src="${escapeHtml(m.home.logo)}" alt="" onerror="this.style.display='none'">` : ""}
-              <span>${escapeHtml(m.home.name)}</span>
-            </div>
-            <div class="mini-score-box">
-              <div class="mini-score">${m.state === "pre" ? (escapeHtml(m.timeFa) || "VS") : `${escapeHtml(m.home.score)} - ${escapeHtml(m.away.score)}`}</div>
-              <div class="mini-min" style="color:var(--muted)">${escapeHtml(m.leagueName)}</div>
-            </div>
-            <div class="mini-team">
-              ${m.away.logo ? `<img src="${escapeHtml(m.away.logo)}" alt="" onerror="this.style.display='none'">` : ""}
-              <span>${escapeHtml(m.away.name)}</span>
-            </div>
-          </div>
-        `).join("");
+        upBox.innerHTML = `<div class="match-rows-list">${
+          orderedToday.slice(0, 8).map(m => horizontalMatchRowHtml(m, false)).join("")
+        }</div>`;
       }
-    }
-
-    if (homeBox) {
-      const importantToday = matches.filter(m => m.important);
-      renderGroupedMatches(
-        homeBox,
-        importantToday.length ? importantToday : matches.slice(0, 12),
-        "در حال حاضر مسابقه‌ای برای نمایش وجود ندارد.",
-        true
-      );
     }
   } catch (e) {
     if (liveBox && !silent) liveBox.innerHTML = `<div class="message error">${escapeHtml(e.message)}</div>`;
@@ -3555,7 +3603,7 @@ async function loadDashboardStandings() {
     const data = await fetchJson(`https://site.api.espn.com/apis/v2/sports/soccer/${code}/standings`);
     const rows = extractStandingsRows(data).slice(0, 6);
     if (!rows.length) {
-      box.innerHTML = `<div class="message" style="padding:10px;font-size:11.5px">جدول این لیگ در دسترس نیست.</div>`;
+      box.innerHTML = `<div class="message" style="padding:10px;font-size:12px">جدول این لیگ در دسترس نیست.</div>`;
       return;
     }
     box.innerHTML = `
@@ -3582,7 +3630,7 @@ async function loadDashboardStandings() {
       </table>
     `;
   } catch {
-    box.innerHTML = `<div class="message" style="padding:10px;font-size:11.5px">خطا در دریافت جدول.</div>`;
+    box.innerHTML = `<div class="message" style="padding:10px;font-size:12px">خطا در دریافت جدول.</div>`;
   }
 }
 
@@ -3593,7 +3641,7 @@ async function loadDashboardScorers() {
     const data = await fetchJson("https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/statistics");
     const leaders = extractScorers(data).slice(0, 5);
     if (!leaders.length) {
-      box.innerHTML = `<div class="message" style="padding:10px;font-size:11.5px">اطلاعات گل‌زنان در دسترس نیست.</div>`;
+      box.innerHTML = `<div class="message" style="padding:10px;font-size:12px">اطلاعات گل‌زنان در دسترس نیست.</div>`;
       return;
     }
     box.innerHTML = `
@@ -3613,7 +3661,7 @@ async function loadDashboardScorers() {
       </table>
     `;
   } catch {
-    box.innerHTML = `<div class="message" style="padding:10px;font-size:11.5px">خطا در دریافت گل‌زنان.</div>`;
+    box.innerHTML = `<div class="message" style="padding:10px;font-size:12px">خطا در دریافت گل‌زنان.</div>`;
   }
 }
 
